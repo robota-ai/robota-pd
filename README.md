@@ -1,6 +1,6 @@
 # robota-sd
 
-Project page of **Robota-SD: Compressing Reasoning and Accelerating Training in Robotic Use Agents via Self-Distillation** (NVIDIA).
+Project page of **Robota-SD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Self-Distillation** (NVIDIA).
 
 https://robota-ai.github.io/robota-sd/
 
