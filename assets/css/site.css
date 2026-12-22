@@ -223,6 +223,13 @@ section{padding-block:clamp(58px,7vw,96px)}
 .terms span,.terms b{padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:all .35s;font-weight:500}
 .terms b{font-family:var(--display);font-weight:600;border-color:transparent}
 .terms .on{background:var(--g-soft);border-color:transparent;color:var(--g-text)}
+.lam{width:100%;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);border-collapse:separate;border-spacing:6px;font-size:13.5px;table-layout:fixed}
+.lam caption{text-align:left;padding:14px 0 2px 6px;font-weight:500;font-size:14px}
+.lam th{font-weight:500;color:var(--muted);text-align:center;padding:2px 4px}
+.lam tbody th{text-align:left;padding-left:0}
+.lam tbody td{text-align:center;padding:9px 6px;border:1px solid var(--line);border-radius:9px;font-family:var(--display);font-weight:600;font-size:16px;color:var(--muted)}
+.lam tbody .on{background:var(--g-soft);border-color:var(--g);color:var(--g-text)}
+.lam td span{font-size:12px;font-weight:600;color:var(--g-text);margin-left:4px}
 .mrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
 .mrow input{margin:0}
 .bkey rect{stroke-width:1.2}

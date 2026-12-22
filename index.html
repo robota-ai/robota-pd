@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#F9F7F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/nvidia.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=a96b62d5">
+<link rel="stylesheet" href="assets/css/site.css?v=56a74c74">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -124,12 +124,20 @@
         <h4>Trajectory reward</h4>
         <p>It compares how the <b>objects</b> moved, not how the arm moved: progress toward the goal, similarity of the 3D path, and how close the gripper got.</p>
         <div class="fig-slot"></div>
+        <table class="lam">
+          <caption>Weight of the Trajectory reward, &lambda;<sub>traj</sub></caption>
+          <thead><tr><td></td><th scope="col">Student fails</th><th scope="col">Student succeeds</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A teacher succeeds</th><td class="on">0.30</td><td>0</td></tr>
+            <tr><th scope="row">Every teacher fails</th><td>0</td><td>0 <span>Boost</span></td></tr>
+          </tbody>
+        </table>
         <p class="note">The teacher path is a real rollout in LIBERO. The student path is an example.</p>
       </article>
       <article class="card fcard" id="fig-boost">
         <div class="when"><span class="who t">Teachers <i class="no"></i></span><span class="who s">Student <i class="ok"></i></span></div>
         <h4>Boost</h4>
-        <p>The more often a group succeeds, the smaller each success looks after group normalization. The Boost gives it back when no teacher rollout solved the task.</p>
+        <p>The more often a group succeeds, the smaller each success looks after group normalization. The Boost gives it back when all 8 teacher rollouts finish and none of them solves the task.</p>
         <div class="fig-slot"></div>
         <label class="mrow"><span>Student successes in a group of 8</span><input class="scrub" type="range" min="1" max="7" step="1" value="1" aria-label="Number of successful student rollouts out of 8"><output>1</output></label>
         <p class="note">Idealized group from the paper, with &beta; = 0.35 and a<sub>floor</sub> = 0.25.</p>
