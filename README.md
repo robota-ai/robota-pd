@@ -4,7 +4,7 @@ Project page of **Robota-SD: Accelerating Training and Compressing Reasoning in 
 
 https://robota-ai.github.io/robota-sd/
 
-Static site, no build step. After cloning, `index.html` can be opened directly with a double-click. No server and no network connection are needed.
+Static site, no build step. The `?v=` codes behind the asset addresses in `index.html` keep browsers from mixing old and new files: change the code when you change the file. After cloning, `index.html` can be opened directly with a double-click. No server and no network connection are needed.
 
 - `index.html`: page content.
 - `assets/css/site.css`: styles, light and dark.

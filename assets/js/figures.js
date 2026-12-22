@@ -24,7 +24,9 @@
   }
   /* ---------- training compute, hero card and full evaluation: one clock, success appears when a run has spent its compute ---------- */
   [['hero-train', '.hbar'], ['compute', '.crow']].forEach(([id, sel]) => {
-    const root = $('#fig-' + id), rows = $$(sel, root), v = [5, 3.5, 13], full = Math.max(...v);
+    const root = $('#fig-' + id), rows = $$(sel, root);
+    // each bar takes its length from the GPU-hours printed on it, so label and bar cannot disagree
+    const v = rows.map(r => parseFloat($('.tr b', r).textContent.replace(/^\D+/, ''))), full = Math.max(...v);
     rows.forEach((r, i) => { const b = $('.tr b', r); b.classList.toggle('out', v[i] < full); if (v[i] < full) b.style.left = v[i] / full * 100 + '%'; });
     player(id, root, {
       dur: 6, label: 'Training compute', bar: root, ...(id === 'hero-train' ? { margin: '0px' } : {}),
