@@ -41,14 +41,14 @@
   {
     const media = $('.hero-media'), vid = $('video', media), two = [RSD.figs['hero-infer'], RSD.figs['hero-train']];
     const b = el('button', 'hero-pause', media); b.type = 'button';
-    let on = !reduce;
-    const face = () => { b.innerHTML = IC[on ? 'pause' : 'play']; b.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' the animations at the top'); };
+    const face = () => { const on = !vid.paused; b.innerHTML = IC[on ? 'pause' : 'play']; b.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' the animations at the top'); };
     if (reduce) { vid.autoplay = false; vid.pause(); }
     b.addEventListener('click', () => {
-      on = !on; face();
+      const on = vid.paused;
       if (on) vid.play().catch(() => {}); else vid.pause();
-      two.forEach(f => (on ? f.play() : f.pause()));
+      two.forEach(f => { f.user(); if (on) f.play(); else f.pause(); });
     });
+    vid.addEventListener('play', face); vid.addEventListener('pause', face);
     face();
   }
 
@@ -113,7 +113,7 @@
     const MAX = 3.75, MIN = -2.8;
     sized(slot, w => {
       slot.innerHTML = '';
-      const H = w > 420 ? Math.round(w * 340 / 440) - 12 : 280;   // as tall as the picture in the card next to it
+      const H = w > 420 && innerWidth > 900 ? Math.round(w * 340 / 440) - 12 : 280;   // as tall as the picture in the card next to it
       const s = svg('svg', { width: w, height: H, viewBox: `0 0 ${w} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Advantage of each of 8 student rollouts before and after the Boost' }, slot);
       const Y = v => 14 + (MAX - v) / (MAX - MIN) * (H - 28), x0 = 6, bw = (w - x0 - 6) / 8;
       const bars = [...Array(8)].map((_, i) => {
@@ -146,7 +146,8 @@
       draw(t) {
         if (manual != null) return paint(manual, 1);
         // successes go from 1 to 7 and each one counts for less, then the Boost lifts them
-        paint(1 + 6 * clamp((t - 0.8) / 5.6), seg(t, 7.0, 8.2));
+        const u = 6 * clamp((t - 0.8) / 5.6), n = Math.min(5, Math.floor(u));
+        paint(1 + n + seg(u - n, 0.55, 1), seg(t, 7.0, 8.2));
       },
     });
     root.insertBefore(F.bar, row);
@@ -196,9 +197,9 @@
       ['reward', 'against simulator truth', 'recognition, depth, pose'],
     ].map(([a, b, c], i) => el('li', i === 4 ? 'sc' : '', list, `<code>${a}</code><span>${b}</span><b>${c}</b>`));
     player('harness', root, {
-      dur: 12.5, label: 'Perception harness', watch: slot, bar: $('.w2-side', root), fade: slot,
+      dur: 14.1, label: 'Perception harness', watch: slot, bar: $('.w2-side', root), fade: slot,
       draw(t) {
-        const on = [0.5, 2.6, 4.9, 6.8, 10];
+        const on = [0.5, 2.6, 4.9, 6.8, 11.6];
         CG.forEach((g, i) => { g.style.opacity = seg(t, on[i] - 0.2, on[i] + 0.4); });
         [l1, l2].forEach((g, i) => { g.style.opacity = seg(t, on[i], on[i] + 0.4); });
         rays.forEach((r, i) => {
@@ -207,7 +208,7 @@
           dots[i].style.opacity = seg(t, on[i] + 0.7, on[i] + 1);
           V[i].style.setProperty('--on', seg(t, on[i], on[i] + 0.5));
         });
-        const z = seg(t, 6.7, 7.7) * (1 - seg(t, 9.7, 10.7)), k = 1 - 0.62 * z;   // k keeps marks the same size on screen
+        const z = seg(t, 6.7, 7.7) * (1 - seg(t, 11.3, 12.3)), k = 1 - 0.62 * z;   // k keeps marks the same size on screen
         set(s, { viewBox: V0.map((v, i) => lerp(v, V1[i], z).toFixed(1)).join(' ') });
         s.style.setProperty('--k', k); near.style.opacity = clamp(z * 1.6 - 0.3);
         views.style.opacity = 1 - clamp(z * 1.5);
@@ -216,11 +217,11 @@
         set(hit, { transform: `translate(${XP[0]} ${XP[1]}) scale(${Math.max(0.001, h * k * (1 + 0.05 * Math.sin(t * 5))).toFixed(3)})` });
         hit.style.opacity = h > 0 ? 1 : 0;
         l3.style.opacity = seg(t, 5.2, 5.7) * (1 - clamp(z * 3));
-        l4.style.opacity = seg(t, 8.7, 9.2) * (1 - seg(t, 9.6, 9.9));
+        l4.style.opacity = seg(t, 8.5, 8.9) * (1 - seg(t, 11.1, 11.4));
         base.style.opacity = 0.9 * seg(t, 5.2, 5.8);
         op.forEach((n, i) => { n.style.opacity = seg(t, 7.3 + i * 0.08, 7.5 + i * 0.08); });
         const bf = seg(t, 8.1, 8.9); bxp.style.opacity = bf > 0 ? 1 : 0; bxp.style.strokeDasharray = `${bf * 100} 200`;
-        calls.forEach((c, i) => { c.classList.toggle('on', t > on[i]); c.classList.toggle('now', t > on[i] && t < (on[i + 1] ?? 12.2)); });
+        calls.forEach((c, i) => { c.classList.toggle('on', t > on[i]); c.classList.toggle('now', t > on[i] && t < (on[i + 1] ?? 13.8)); });
       },
     });
   }
@@ -243,7 +244,7 @@
         const t = svg('text', { x: X(v) + (i === 1 ? 6 : 0), y: i === 0 ? y + 24 : y - 14, 'text-anchor': i === 1 ? 'start' : 'middle', class: 'tick' }, s);
         t.appendChild(document.createTextNode('L')); svg('tspan', { dy: 3, 'font-size': 9 }, t, sub); svg('tspan', { dy: -3 }, t, ' = ' + n);
       });
-      svg('text', { x: l, y: y - up - 10, class: 'lab g' }, s, 'bonus, only on success');
+      svg('text', { x: l, y: y - up - 18, class: 'lab g' }, s, 'bonus, only on success');
       svg('text', { x: r, y: y + dn + 20, 'text-anchor': 'end', class: 'lab d' }, s, 'penalty');
       svg('text', { x: l, y: y + (w < 460 ? 76 : 50), class: 'tick' }, s, 'thinking tokens in one turn');
       const mk = (v, row, cls) => ({ v, row, ok: cls === 'ours', n: svg('circle', { r: 6, class: 'bead ' + cls }, s) });
@@ -251,13 +252,12 @@
       if (F) F.draw();
     });
     F = player('price', root, {
-      dur: 9, label: 'CoT reward', watch: slot, bar: $('.w2-side', root),
+      dur: 8, label: 'CoT reward', watch: slot, bar: $('.w2-side', root),
       draw(t) {
         if (!S) return;
-        S.area.style.opacity = seg(t, 0.2, 0.9); S.pen.style.opacity = seg(t, 0.7, 1.4);
         S.b.forEach((b, i) => {
           // run out to the token count, then settle on the reward line
-          const t0 = 1.6 + i * 0.22, f = seg(t, t0, t0 + 0.9, 'out'), drop = seg(t, t0 + 0.7, t0 + 1.3);
+          const t0 = 0.6 + i * 0.22, f = seg(t, t0, t0 + 0.9, 'out'), drop = seg(t, t0 + 0.7, t0 + 1.3);
           const to = b.v <= 1024 ? S.y - (b.ok ? S.up * clamp((1024 - b.v) / 768) : 0) : S.y + S.dn * clamp((b.v - 1024) / 2048);
           set(b.n, { cx: S.X(b.v * f), cy: lerp(b.row, to, drop) });
           b.n.style.opacity = t > t0 ? 1 : 0;
@@ -371,7 +371,7 @@
   /* ---------- thinking gets shorter ---------- */
   load('cot_training').then(C => {
     const root = $('#fig-shrink'), slot = $('.fig-slot', root), y = C.tokens, N = y.length;
-    const ma = y.map((_, i) => { const a = y.slice(Math.max(0, i - 2), i + 3); return a.reduce((p, q) => p + q, 0) / a.length; });
+    const ma = y.map((_, i) => { const r = Math.min(2, i, N - 1 - i), a = y.slice(i - r, i + r + 1); return a.reduce((p, q) => p + q, 0) / a.length; });
     const grid = $('.sh-sq', root), sq = [...Array(Math.ceil(Math.max(...y) / 10))].map(() => el('i', '', grid)), first = Math.round(y[0] / 10);
     const num = $('.sh-n b', root), stp = $('.sh-n i', root);
     sq.forEach((s, i) => s.classList.toggle('was', i < first));
@@ -421,10 +421,10 @@
       rows.push($$('.sd span', d).map((n, i) => ({ n, v: v[i], f: v[i] / (i < 2 ? 1.4 : 74) })));
     });
     player('fly', root, {
-      dur: 6.5, label: 'Comparison with PEAR (low)', watch: rowsEl,
+      dur: 6, label: 'Comparison with PEAR (low)', watch: rowsEl,
       draw(t) {
         rows.forEach((b, j) => b.forEach((s, i) => {
-          const ours = i % 2 === 0, t0 = (ours ? 2.0 : 0.2) + j * 0.16, f = seg(t, t0, t0 + (ours ? 1.7 : 1.1));
+          const ours = i % 2 === 0, t0 = 0.6 + j * 0.16, f = ours ? seg(t, t0, t0 + 1.7) : 1;
           s.n.firstChild.style.width = `calc((100% - var(--lab)) * ${(f * s.f).toFixed(4)})`;
           const v = f * s.v; s.n.lastChild.textContent = f > 0 ? (i < 2 ? v.toFixed(2) + 'k' : v.toFixed(1) + '%') : '';
         }));

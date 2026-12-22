@@ -162,7 +162,7 @@
   /* when each part leaves its loose position and drops into its slot */
   const DOCK = { base: at(1, 0), teacher: at(1, 0.25), student: at(1, 0.25), task: at(1, 1.0), perc: at(1, 1.0), init: at(2, 1.1), traj: at(4, 0.1), boost: at(5, 0.9), update: at(6, 0.1), cot: at(7, 1.2) };
   /* when each rollout round starts, how long it runs, and how it ends */
-  const RUNS = [[at(3, 0.2), 2.6, A], [at(5, 0.1), 1.0, B], [at(7, 2.0), 1.6, B], [at(8, 1.0), 1.6, A], [at(9, 0.1), 1.2, A]];
+  const RUNS = [[at(3, 0.2), 2.6, A], [at(5, 0.1), 1.0, B], [at(7, 2.0), 1.6, A], [at(8, 1.0), 1.6, A], [at(9, 0.1), 1.2, A]];
 
   const text = (n, s) => { if (n.textContent !== s) n.textContent = s; };
   const swap = (t, when) => clamp(Math.abs(t - when) / 0.28);
@@ -266,18 +266,20 @@
     root.querySelector('.asm-stage').classList.toggle('done', last);
 
     // caption and step chips
-    if (draw.ch !== ch) {
+    if (draw.ch !== ch && !tw) {   // no flicker through the other steps while taking apart or putting together
       draw.ch = ch;
       root.querySelector('.asm-cap h3').textContent = CH[ch][2];
       root.querySelector('.asm-cap p').textContent = CH[ch][3];
       chips.forEach((c, i) => c.setAttribute('aria-pressed', i === ch));
       const c = chips[ch], sc = c.parentNode;
-      if (sc.scrollWidth > sc.clientWidth) sc.scrollTo({ left: c.offsetLeft - sc.clientWidth / 2 + c.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+      if (sc.scrollWidth > sc.clientWidth && performance.now() > hold) sc.scrollTo({ left: c.offsetLeft - sc.clientWidth / 2 + c.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
     }
     chips.forEach((c, i) => c.style.setProperty('--f', (clamp((t - T0[i]) / CH[i][0]) * 100).toFixed(1) + '%'));
   }
 
   const stepsEl = root.querySelector('.asm-steps');
+  let hold = 0;   // after a swipe the row of steps stays where the visitor put it
+  ['pointerdown', 'touchmove', 'wheel'].forEach(e => stepsEl.addEventListener(e, () => { hold = performance.now() + 8000; }, { passive: true }));
   const chips = CH.map((c, i) => {
     const b = el('button', 'step', stepsEl, `<span>${c[1]}</span>`);
     b.type = 'button';
@@ -288,11 +290,11 @@
     return b;
   });
 
+  let tw = 0;   // running take-apart / put-together animation
   const F = player('assembly', root, { dur: DUR, draw, label: 'Method assembly', watch: box, margin: '-30% 0px -30% 0px', fade: box });
 
   // take apart / put together: run the same timeline backwards or forwards at speed
-  let tw = 0;
-  const stopTween = () => { cancelAnimationFrame(tw); tw = 0; };
+  const stopTween = () => { if (!tw) return; cancelAnimationFrame(tw); tw = 0; F.draw(); };
   const flip = el('button', 'tl-text', F.bar, 'Take apart'); flip.type = 'button';
   const label = () => { flip.textContent = F.t > DUR * 0.45 ? 'Take apart' : 'Put together'; };
   flip.addEventListener('click', () => {
@@ -304,7 +306,7 @@
     const go = ts => {
       s ??= ts; const p = clamp((ts - s) / ms);
       F.seek(lerp(from, to, RSD.EASE.io(p)));
-      if (p < 1) tw = requestAnimationFrame(go); else { tw = 0; label(); }
+      if (p < 1) tw = requestAnimationFrame(go); else { tw = 0; F.draw(); }
     };
     tw = requestAnimationFrame(go);
   });
@@ -314,7 +316,7 @@
   RSD.sized(box, w => {
     const kind = w >= 820 ? 'wide' : 'tall';
     if (kind !== name) build(kind);
-    const s = Math.min(kind === 'wide' ? 1.15 : 1.5, w / L.vw);
+    const s = Math.min(kind === 'wide' ? 1.15 : 1.2, w / L.vw);
     const cut = kind === 'wide' ? 34 : 0;   // the wide stage has spare room at the top
     stage.style.transform = `translate(${(w - L.vw * s) / 2 - L.x0 * s}px,${-cut * s}px) scale(${s})`;
     box.style.height = (L.H - cut * 1.4) * s + 'px';

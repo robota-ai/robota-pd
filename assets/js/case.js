@@ -26,7 +26,7 @@
   let data, lanes = [], mode = 'think', rate = 100, speed = 1, playing = false, t = 0, total = 1, lastTs = null, raf = 0;
   let touched = false, away = false;   // touched: started once, by itself or by the visitor. away: paused only because it left the screen
   const sel = { m: 2, k: 0 };
-  let follow = true, shownKey = '';
+  let follow = true, shownKey = '', shownTurn = '';
 
   Promise.resolve(window.RSD_DATA && RSD_DATA.case).then(init).catch(err => {
     console.error(err);
@@ -130,7 +130,7 @@
       render(true);
     });
     const scrub = $('.scrub');
-    scrub.addEventListener('input', () => { seek(scrub.value / 1000 * total); });
+    scrub.addEventListener('input', () => { seek(Math.min(scrub.value / 1000 * total, total - END_PAD + 0.01)); });
 
     buildInspector();
     setMode('think');
@@ -211,7 +211,7 @@
   function tick(ts) {
     if (!playing) return;
     if (lastTs != null) {
-      const dt = Math.min(0.1, (ts - lastTs) / 1000) * speed;
+      const dt = Math.min(0.1, (ts - lastTs) / 1000) * (t < total - END_PAD ? speed : 1);   // the results stay equally long at every speed
       // skip through stretches where nobody moves, without jumping past the next phase change
       t = warping() ? Math.min(t + dt * FF, nextBoundary()) : t + dt;
     }
@@ -328,8 +328,12 @@
     $('.ins-next').addEventListener('click', () => { follow = false; sel.k = Math.min(data.models[sel.m].turns.length - 1, sel.k + 1); updateInspector(true); render(true); });
     $('.ins-jump').addEventListener('click', () => {
       touched = true; away = false;
-      seek(turnStart(sel.m, sel.k) + 0.001); setPlaying(true);
+      setPlaying(false); seek(turnStart(sel.m, sel.k) + 0.001);
       root.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      // start the clock once the page has arrived at the videos
+      let y = null, n = 0;
+      const go = () => { n = scrollY === y ? n + 1 : 0; y = scrollY; if (n > 5) setPlaying(true); else requestAnimationFrame(go); };
+      go();
     });
     $('.ins-follow').addEventListener('click', () => { follow = !follow; if (follow) render(true); updateInspector(true); });
   }
@@ -358,10 +362,11 @@
     $('.ins-prev').disabled = sel.k === 0;
     $('.ins-next').disabled = sel.k === m.turns.length - 1;
 
-    const last = sel.k === m.turns.length - 1;
+    const last = sel.k === m.turns.length - 1, turnKey = `${sel.m}:${sel.k}`, same = turnKey === shownTurn;   // same turn: leave text position and pictures alone
+    shownTurn = turnKey;
     $('.ins-title').textContent = `${m.name} (${m.effort}) \u00b7 turn ${sel.k + 1} of ${m.turns.length}`;
     const img = (b, cam) => `assets/case/${m.key}/keyframes/b${pad2(b)}_${cam}.jpg`;
-    $('.ins-frames').innerHTML = [
+    if (!same) $('.ins-frames').innerHTML = [
       [sel.k, 'Before this turn'],
       [sel.k + 1, last ? (m.success ? 'After this turn \u00b7 success' : 'After this turn \u00b7 step limit') : 'After this turn'],
     ].map(([b, label]) => `<figure class="frame" style="margin:0">
@@ -381,7 +386,6 @@
     $('.tokbar i').style.width = (tn.cot / maxCot * 100) + '%';
     $('.tokbar i').style.background = m.key === 'robota_fast' ? 'var(--g)' : 'var(--think)';
     const pre = $('.cot pre');
-    pre.textContent = tn.think;
-    pre.scrollTop = 0;
+    if (!same) { pre.textContent = tn.think; pre.scrollTop = 0; }
   }
 })();
