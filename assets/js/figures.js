@@ -290,7 +290,7 @@
       const arc = svg('path', { d: `M${p0[0]} ${p0[1]}C${lerp(p0[0], p1[0], .55)} ${p0[1] - 6} ${p1[0]} ${lerp(p0[1], p1[1], .2)} ${p1[0]} ${p1[1]}`, class: 'arc', pathLength: 100 }, s);
       const mark = svg('g', { transform: `translate(${p0[0]} ${p0[1]})`, class: 'tmark' }, s);
       svg('circle', { r: 5 }, mark); // the label sits above the teacher's own curve, clear of the arc and of the stage divider
-      svg('text', { x: X(0) + 6 - p0[0], y: Y(Math.max(...C.teacher[k])) - 9 - p0[1] }, mark, narrow ? 'teacher frozen' : 'teacher done, frozen');
+      svg('text', { x: X(0) + 6 - p0[0], y: Y(Math.max(...C.teacher[k])) - 9 - p0[1] }, mark, 'teacher, 0.60k');
       const join = svg('circle', { cx: p1[0], cy: p1[1], r: 6, class: 'join' }, s);
       const xr = svg('g', { class: 'ratio' }, s), xb = X(XEND) + 14, ya = Y(end(E.s2[1])), yb = Y(end(E.pear[1]));
       svg('path', { d: `M${xb - 5} ${ya + 20}H${xb}V${yb - 16}H${xb - 5}` }, xr); svg('text', { x: xb + 8, y: (ya + yb) / 2 + 8 }, xr, sr ? '2.9\u00d7' : '3.6\u00d7');
@@ -303,7 +303,7 @@
 
     const lines = [
       [0, 'All three runs start together.'],
-      [XT, 'The teacher finishes Stage 1 and is frozen. The student and PEAR keep running.'],
+      [XT, 'The Stage 1 teacher line ends at 0.60k GPU-hours. The student and PEAR keep running.'],
       [XH, 'Stage 1 of the student ends. The frozen teacher joins, and Stage 2 goes on from the same student.'],
       [XEND, 'Training success ends at 70.6% for Robota-SD-Lite and 24.7% for the PEAR reproduction. Mean episode reward ends at 0.91 and 0.25.'],
     ];
