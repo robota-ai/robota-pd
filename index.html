@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#F9F7F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/nvidia.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=56a74c74">
+<link rel="stylesheet" href="assets/css/site.css?v=276e057d">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -125,11 +125,11 @@
         <p>It compares how the <b>objects</b> moved, not how the arm moved: progress toward the goal, similarity of the 3D path, and how close the gripper got.</p>
         <div class="fig-slot"></div>
         <table class="lam">
-          <caption>Weight of the Trajectory reward, &lambda;<sub>traj</sub></caption>
+          <caption>What the teacher adds in each case</caption>
           <thead><tr><td></td><th scope="col">Student fails</th><th scope="col">Student succeeds</th></tr></thead>
           <tbody>
-            <tr><th scope="row">A teacher succeeds</th><td class="on">0.30</td><td>0</td></tr>
-            <tr><th scope="row">Every teacher fails</th><td>0</td><td>0 <span>Boost</span></td></tr>
+            <tr><th scope="row">A teacher succeeds</th><td class="on">&lambda;<sub>traj</sub> = 0.30<span>Trajectory reward</span></td><td>none</td></tr>
+            <tr><th scope="row">Every teacher fails</th><td>none</td><td class="on">&times;1.35<span>Boost on the advantage</span></td></tr>
           </tbody>
         </table>
         <p class="note">The teacher path is a real rollout in LIBERO. The student path is an example.</p>

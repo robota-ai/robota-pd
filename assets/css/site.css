@@ -229,7 +229,8 @@ section{padding-block:clamp(58px,7vw,96px)}
 .lam tbody th{text-align:left;padding-left:0}
 .lam tbody td{text-align:center;padding:9px 6px;border:1px solid var(--line);border-radius:9px;font-family:var(--display);font-weight:600;font-size:16px;color:var(--muted)}
 .lam tbody .on{background:var(--g-soft);border-color:var(--g);color:var(--g-text)}
-.lam td span{font-size:12px;font-weight:600;color:var(--g-text);margin-left:4px}
+.lam tbody td:not(.on){font-size:14px;font-weight:500}
+.lam td span{display:block;font-family:"Inter",Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.3;margin-top:2px}
 .mrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
 .mrow input{margin:0}
 .bkey rect{stroke-width:1.2}
