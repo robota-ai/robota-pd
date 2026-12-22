@@ -418,14 +418,14 @@
       if (r.length === 1) { el('div', 'fly-g', rowsEl, r[0]); return; }
       const d = el('div', 'fly-r' + (r[5] ? ' sum' : ''), rowsEl, `<div class="sd l"><span class="ours"><i></i><b></b></span><span><i></i><b></b></span></div><div class="nm">${r[0]}</div><div class="sd r"><span class="ours"><i></i><b></b></span><span><i></i><b></b></span></div>`);
       const v = [r[4], r[3], r[2], r[1]];
-      rows.push($$('.sd span', d).map((n, i) => ({ n, v: v[i], f: v[i] / (i < 2 ? 1.5 : 80) })));
+      rows.push($$('.sd span', d).map((n, i) => ({ n, v: v[i], f: v[i] / (i < 2 ? 1.4 : 74) })));
     });
     player('fly', root, {
       dur: 6.5, label: 'Comparison with PEAR (low)', watch: rowsEl,
       draw(t) {
         rows.forEach((b, j) => b.forEach((s, i) => {
           const ours = i % 2 === 0, t0 = (ours ? 2.0 : 0.2) + j * 0.16, f = seg(t, t0, t0 + (ours ? 1.7 : 1.1));
-          s.n.firstChild.style.width = `calc((100% - 60px) * ${(f * s.f).toFixed(4)})`;
+          s.n.firstChild.style.width = `calc((100% - var(--lab)) * ${(f * s.f).toFixed(4)})`;
           const v = f * s.v; s.n.lastChild.textContent = f > 0 ? (i < 2 ? v.toFixed(2) + 'k' : v.toFixed(1) + '%') : '';
         }));
       },

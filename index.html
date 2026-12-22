@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/css/site.css?v=d7e918c4">
+<link rel="stylesheet" href="assets/css/site.css?v=2b62768b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -137,7 +137,7 @@
       <article class="card fcard" id="fig-boost">
         <div class="when"><span class="who t">Teachers <i class="no"></i></span><span class="who s">Student <i class="ok"></i></span></div>
         <h4>Boost</h4>
-        <p>The more often a group succeeds, the smaller each success looks after group normalization. The Boost gives it back when all 8 teacher rollouts finish and none of them solves the task.</p>
+        <p>The more often a group succeeds, the smaller each success looks after group normalization. The Boost counters this when all 8 teacher rollouts finish and none of them solves the task.</p>
         <div class="fig-slot"></div>
         <label class="mrow"><span>Student successes in a group of 8</span><input class="scrub" type="range" min="1" max="7" step="1" value="1" aria-label="Number of successful student rollouts out of 8"><output>1</output></label>
       </article>
@@ -147,7 +147,7 @@
     <article class="card wide2 rev" id="fig-price">
       <div class="fig-slot"></div>
       <div class="w2-side">
-        <p>The <b>CoT reward</b> reads the thinking tokens of every turn. Up to <span class="nb">L<sub>0</sub> = 1,024</span> tokens there is no penalty, so needed reasoning stays. Beyond it the penalty grows until <span class="nb">L<sub>cap</sub> = 3,072</span>.</p>
+        <p>The <b>CoT reward</b> counts the thinking tokens of every turn. Up to <span class="nb">L<sub>0</sub> = 1,024</span> tokens there is no penalty, so needed reasoning stays. Beyond it the penalty grows until <span class="nb">L<sub>cap</sub> = 3,072</span>.</p>
         <p>A small bonus for short thinking is paid only when the episode succeeds. A success always outranks a failure.</p>
         <div class="keyrow"><span class="k ours">Robota-SD-Fast, 9 turns</span><span class="k">PEAR (low), 11 turns</span></div>
       </div>
@@ -157,7 +157,7 @@
     <article class="card wide2" id="fig-harness">
       <div class="fig-slot"></div>
       <div class="w2-side">
-        <p>The model points at pixels in two calibrated views, and plain geometry turns them into 3D. The <b>Perceptual reward</b> scores each pick for recognition, depth and pose.</p>
+        <p>The model points at pixels in two calibrated views, and geometry turns them into 3D. The <b>Perceptual reward</b> scores the final picks for recognition, depth and pose.</p>
         <ol class="calls"></ol>
       </div>
     </article>
@@ -203,7 +203,7 @@
     <div class="s-head">
       <span class="eyebrow">Case study</span>
       <h2>Same episode. Three agents.</h2>
-      <p class="lede">PEAR at xhigh effort succeeds with 17.3k thinking tokens. PEAR at low effort runs out of steps. <span class="nb">Robota-SD-Fast</span> at low effort succeeds with 2.1k, 8.2&times; fewer. Click any turn to read its reasoning.</p>
+      <p class="lede">PEAR at xhigh effort succeeds with 17.3k thinking tokens. PEAR at low effort runs out of steps. <span class="nb">Robota-SD-Fast</span> at low effort succeeds with 2.1k, 8.2&times; fewer than PEAR at xhigh. Click any turn to read its reasoning.</p>
       <div class="case-task"><span class="muted">Instruction</span><q>pick up the black bowl next to the cookie box and place it on the plate</q></div>
     </div>
 
@@ -214,7 +214,7 @@
           <button data-mode="think" aria-pressed="true">Think + act</button>
           <button data-mode="act" aria-pressed="false">Actions only</button>
         </div>
-        <div class="seg rate-group" role="group" aria-label="Assumed decode speed">
+        <div class="seg rate-group" role="group" aria-label="Decode speed">
           <button data-rate="50" aria-pressed="false">50 tok/s</button>
           <button data-rate="100" aria-pressed="true">100 tok/s</button>
           <button data-rate="200" aria-pressed="false">200 tok/s</button>
@@ -275,7 +275,7 @@
     <div class="s-head">
       <span class="eyebrow">Robota-SD-Lite</span>
       <h2>Same starting line. Same clock.</h2>
-      <p class="lede">The Stage 1 teacher, the Stage 1 student and our PEAR reproduction all start from zero. <span class="nb">Robota-SD-Lite</span> finishes with 2.9&times; the training success and 3.6&times; the reward of the reproduction.</p>
+      <p class="lede">The Stage 1 teacher, the Stage 1 student and our PEAR reproduction start together. <span class="nb">Robota-SD-Lite</span> finishes with 2.9&times; the training success and 3.6&times; the reward of the reproduction.</p>
     </div>
     <div class="race" id="fig-race">
       <div class="race-top">
@@ -285,7 +285,7 @@
       <p class="race-say"></p>
       <div class="race-panels">
         <figure><figcaption>Training success</figcaption><div class="fig-slot" data-k="sr"></div></figure>
-        <figure><figcaption>Training reward <small>mean episode reward</small></figcaption><div class="fig-slot" data-k="rew"></div></figure>
+        <figure><figcaption>Mean episode reward</figcaption><div class="fig-slot" data-k="rew"></div></figure>
       </div>
     </div>
 
@@ -392,9 +392,9 @@
 <script src="assets/data/cot_training.js?v=be0e02a6" defer></script>
 <script src="assets/data/case.js?v=40c325f3" defer></script>
 <script src="assets/js/engine.js?v=ee687b6e" defer></script>
-<script src="assets/js/assembly.js?v=83666c40" defer></script>
-<script src="assets/js/figures.js?v=b69a26b5" defer></script>
-<script src="assets/js/case.js?v=e6fbfc03" defer></script>
+<script src="assets/js/assembly.js?v=83c52620" defer></script>
+<script src="assets/js/figures.js?v=9eaebffe" defer></script>
+<script src="assets/js/case.js?v=51874c12" defer></script>
 <script src="assets/js/page.js?v=8549a099" defer></script>
 </body>
 </html>

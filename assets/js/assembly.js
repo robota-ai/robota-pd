@@ -21,16 +21,16 @@
 
   /* chapters: [length in seconds, short name, title, text] */
   const CH = [
-    [3.2, 'Parts', 'The parts', 'One base model, a teacher, a student, a shared starting state, five reward terms and one policy update.'],
-    [6.0, 'Stage 1', 'Two separate runs', 'Teacher and student are trained separately from the same base model. The teacher sees simulator truth. The student sees RGB and also gets the Perceptual reward.'],
-    [3.4, 'Freeze', 'Stage 2: freeze the teacher', 'The Stage 1 teacher stops changing. The Stage 1 student keeps training, and both now start each task from the exact same state.'],
-    [4.2, 'Roll out', 'Eight against eight', 'Each task runs 8 student and 8 teacher rollouts from the same start. The student learns from its own rollouts and is compared with the teacher.'],
-    [4.8, 'Trajectory', 'Teacher succeeds, student fails', 'The Trajectory reward scores each failed student rollout by how close its object motion came to the best-\u2060aligned successful teacher rollout.'],
-    [4.8, 'Boost', 'Student succeeds, every teacher fails', 'The Boost raises the advantage of that success, so the student can keep going past its teacher.'],
-    [4.4, 'Update', 'Only the student is updated', 'Rewards become advantages inside each student group. The policy takes one step, and the next round begins.'],
-    [4.8, 'Fast', 'Robota-SD-Fast: a teacher that thinks more', 'Both start from the PEAR checkpoint. The teacher thinks at xhigh effort, the student at low. The CoT reward replaces the Perceptual reward.'],
-    [4.4, 'Lite', 'Robota-SD-Lite: a teacher that sees more', 'Both start from Qwen3.8-27B with Stage 1. The teacher reads simulator truth, the student reads RGB. The Perceptual reward replaces the CoT reward.'],
-    [2.6, 'All', 'One framework, two uses', 'Change what the teacher is given and which reward terms are plugged in. The loop stays the same.'],
+    [4.0, 'Parts', 'The parts', 'A base model, a teacher, a student, four rewards, a Boost and one policy update.'],
+    [7.0, 'Stage 1', 'Two separate runs', 'Teacher and student train separately from the same base model. The teacher sees simulator truth. The student sees RGB only.'],
+    [5.4, 'Freeze', 'Stage 2: freeze the teacher', 'The teacher stops changing. The student keeps training, and both start every task from the same state.'],
+    [6.2, 'Roll out', 'Eight against eight', 'Every task runs 8 student and 8 teacher rollouts. The student learns from its own rollouts and is compared with the teacher.'],
+    [6.4, 'Trajectory', 'Teacher succeeds, student fails', 'Each failed student rollout is scored by how close its object motion came to the best-\u2060aligned successful teacher rollout.'],
+    [5.8, 'Boost', 'Student succeeds, every teacher fails', 'The Boost raises the advantage of that success, so the student can keep going past its teacher.'],
+    [5.6, 'Update', 'Only the student is updated', 'Rewards become advantages inside each student group. The policy takes one step, and the next round begins.'],
+    [7.0, 'Fast', 'Robota-SD-Fast: a teacher that thinks more', 'Both start from the PEAR checkpoint. The teacher thinks at xhigh effort, the student at low. The CoT reward replaces the Perceptual reward.'],
+    [7.0, 'Lite', 'Robota-SD-Lite: a teacher that sees more', 'Both start Stage 1 from Qwen3.8-27B. The teacher sees simulator truth, the student RGB. The Perceptual reward replaces the CoT reward.'],
+    [3.6, 'All', 'One framework, two uses', 'Change what the teacher is given and which reward terms are plugged in. The loop stays the same.'],
   ];
   const T0 = []; let acc = 0;
   CH.forEach(c => { T0.push(acc); acc += c[0]; });
@@ -181,7 +181,7 @@
       let d = seg(t, DOCK[k], DOCK[k] + 0.95, 'back');
       if (k === 'perc') d *= 1 - percOut(0.6, 1.4, 0.2, 1.0);
       if (k === 'cot') d *= 1 - cotOut(0.2, 1.0, 0, 0.8);
-      const ex = cx + (x + w / 2 - cx) * L.k[0] - w / 2, ey = Math.max(name === 'wide' ? 0 : 12, cy + (y + h / 2 - cy) * L.k[1] - h / 2);
+      const ex = cx + (x + w / 2 - cx) * L.k[0] - w / 2, ky = /p-rew/.test(PART[k].cls) ? lerp(L.k[1], 1, seg(t, at(1), at(1, 0.6))) : L.k[1], ey = Math.max(name === 'wide' ? 0 : 12, cy + (y + h / 2 - cy) * ky - h / 2);
       const bob = (1 - clamp(d)) * Math.sin(t * 1.5 + x * 0.02 + y * 0.013) * 3;
       let o = lerp(t < at(1) ? 1 : lerp(1, 0.3, seg(t, at(1), at(1, 0.6))), 1, clamp(d));
       if (k === 'base') o = lerp(o, 0.45, seg(t, at(2), at(2, 0.8)) * (1 - seg(t, at(7), at(7, 0.5))));
@@ -221,7 +221,7 @@
     // rollouts
     let R = null; RUNS.forEach(r => { if (t >= r[0]) R = r; });
     const lane = seg(t, at(3, 0), at(3, 0.8));
-    const inA = win(t, at(4, 0.9), at(4, 4.8)), inB = win(t, at(5, 1.3), at(5, 4.8));
+    const inA = win(t, at(4, 0.9), at(5)), inB = win(t, at(5, 1.3), at(6));
     ['t', 's'].forEach(b => lanes[b].forEach((q, i) => {
       q.n.style.strokeDasharray = `${lane * 100} 200`;
       q.n.style.opacity = lane > 0 ? 1 : 0;

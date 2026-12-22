@@ -266,6 +266,7 @@
       const s = stateAt(L, t);
       const turn = L.m.turns[s.k];
       const vt = (s.f + 0.5) / FPS;
+      if (follow && L.i === sel.m) sel.k = s.k;
       syncVideo(L.av, vt, s.phase === 'act');
       if (!L.el.querySelector('.screen').classList.contains('no-pip')) syncVideo(L.wr, vt, s.phase === 'act');
       else if (L.wr && !L.wr.paused) L.wr.pause();
@@ -299,8 +300,8 @@
       L.end.className = 'end-badge' + (done ? (L.m.success ? ' ok' : ' no') : '');
       L.end.textContent = done
         ? (L.m.success
-          ? `Success at ${clock(L.sched.end)} \u00b7 ${L.m.turns.length} turns \u00b7 ${fmt(L.m.cotTotal)} thinking tokens`
-          : `Failed at ${clock(L.sched.end)}: hit the ${data.maxSteps}-step limit \u00b7 ${fmt(L.m.cotTotal)} thinking tokens`)
+          ? `Success at ${clock(L.sched.end)}`
+          : `Failed at ${clock(L.sched.end)}, ${data.maxSteps}-step limit reached`)
         : '';
       L.verdict.classList.toggle('show', done);
 
@@ -310,7 +311,6 @@
       L.sTok.textContent = fmt(done ? L.m.cotTotal : tok);
       L.sStep.textContent = done ? L.m.steps : Math.floor(s.f / FRAMES_PER_STEP);
 
-      if (follow && L.i === sel.m && s.k !== sel.k) { sel.k = s.k; }
     });
     updateInspector(force);
   }
@@ -374,7 +374,7 @@
       `xyz (${st.x}, ${st.y}, ${st.z}) cm\nrpy (${st.roll}, ${st.pitch}, ${st.yaw})\ngripper width ${tn.state.gripper.width} cm`;
     $('.ins-action').textContent =
       `move (${sgn(a.x)}, ${sgn(a.y)}, ${sgn(a.z)}) cm\nrotate (${sgn(a.roll)}, ${sgn(a.pitch)}, ${sgn(a.yaw)})\n${gripText(tn.action.gripper.width) || 'gripper unchanged'}`;
-    $('.ins-tokens').textContent = `thinking ${fmt(tn.cot)} (~${(tn.cot / rate).toFixed(1)} s at ${rate} tok/s)\naction ${fmt(tn.act)}\nturn total ${fmt(tn.total)}`;
+    $('.ins-tokens').textContent = `thinking ${fmt(tn.cot)} (~${(tn.cot / rate).toFixed(1)} s at ${rate} tok/s)\naction ${fmt(tn.act)}`;
     $('.ins-steps').textContent = `${tn.steps} control steps\n(${(tn.steps / 20).toFixed(2)} s sim time)`;
     $('.cot-h .tk').textContent = `${fmt(tn.cot)} tokens`;
     const maxCot = Math.max(...data.models.flatMap(x => x.turns.map(y => y.cot)));
