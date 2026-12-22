@@ -116,7 +116,7 @@ window.RSD = (() => {
   return { reduce, clamp, lerp, seg, EASE, fmt, svg, set, el, poly, player, sized, figs, IC };
 })();
 
-/* section links, page reveal, hero video */
+/* section links, table hints */
 (() => {
   const links = [...document.querySelectorAll('.section-links a')];
   const io = new IntersectionObserver(es => es.forEach(e => {
@@ -130,5 +130,4 @@ window.RSD = (() => {
     const upd = () => { const over = c.scrollWidth > c.clientWidth + 2; c.classList.toggle('over', over); hint.classList.toggle('on', over); if (over) c.tabIndex = 0; else c.removeAttribute('tabindex'); };
     new ResizeObserver(upd).observe(c); upd();
   });
-  if (RSD.reduce) document.querySelectorAll('.hero video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
 })();

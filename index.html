@@ -4,18 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Robota-SD</title>
-<meta name="description" content="Robota-SD trains a robot-use agent next to a frozen teacher from the same model family. Robota-SD-Lite matches black-box RL on LIBERO with over 2.6x less compute. Robota-SD-Fast raises low-effort success with 2.5-2.7x fewer thinking tokens.">
+<meta name="description" content="Robota-SD trains a robot-use agent next to a frozen teacher from the same model family. Robota-SD-Fast raises low-effort success with 2.5-2.7x fewer thinking tokens. Robota-SD-Lite matches black-box RL on LIBERO with over 2.6x less compute.">
 <link rel="canonical" href="https://robota-ai.github.io/robota-sd/">
 <meta property="og:title" content="Robota-SD: Accelerating Training and Compressing Reasoning in Robotic Use Agents via Self-Distillation">
-<meta property="og:description" content="Training fast, inference fast. Over 2.6x less RL compute on LIBERO, and 2.5-2.7x fewer thinking tokens at low reasoning effort.">
+<meta property="og:description" content="Inference fast, training fast. 2.5-2.7x fewer thinking tokens at low reasoning effort, and over 2.6x less RL compute on LIBERO.">
 <meta property="og:image" content="https://robota-ai.github.io/robota-sd/assets/fig/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F9F7F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/nvidia.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -29,9 +26,9 @@
     </a>
     <div class="section-links">
       <a href="#method">Method</a>
-      <a href="#training">Training</a>
       <a href="#reasoning">Reasoning</a>
       <a href="#case">Case study</a>
+      <a href="#training">Training</a>
       <a href="#results">Results</a>
     </div>
     <span class="pill primary" aria-disabled="true">Tech Report <small>soon</small></span>
@@ -45,34 +42,33 @@
     <div class="hero-top">
       <div class="hero-copy">
         <h1>Robota-SD</h1>
-        <p class="claim">Training fast. Inference fast.</p>
-        <p class="sub">Accelerating Training and Compressing Reasoning in Robotic Use Agents via Self-Distillation</p>
+        <p class="claim"><span>Inference fast.</span> <span>Training fast.</span></p>
+        <p class="sub">Accelerating Training and Compressing Reasoning in Robotic Use Agents via <span class="nb">Self-Distillation</span></p>
       </div>
-      <div class="hero-media">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/case/robota_fast/keyframes/b05_agentview.jpg" aria-label="Robota-SD-Fast placing the black bowl on the plate in LIBERO-Spatial">
-          <source src="assets/case/robota_fast/agentview.mp4" type="video/mp4">
-        </video>
-      </div>
+      <picture class="hero-bg">
+        <source media="(max-width:640px)" srcset="assets/fig/teaser_stage2.webp" width="1348" height="760">
+        <img src="assets/fig/teaser_top.webp" alt="Teaser figure: Stage 1 trains a teacher and a student, Stage 2 distills with the frozen teacher, and the student is deployed alone." width="3200" height="1060">
+      </picture>
     </div>
     <div class="hero-claims">
-      <section class="hc" id="fig-hero-train" aria-label="Training compute on a shared GPU-hour clock">
-        <div class="hc-h"><span>Robota-SD-Lite</span><b class="hc-clock">0 GPU-h</b></div>
-        <p class="hc-big"><em>&gt;2.6&times;</em> less training compute</p>
-        <div class="hbars">
-          <div class="hbar ours"><span class="n">Robota-SD-Lite</span><span class="tr"><i></i></span><span class="v">72.7%</span></div>
-          <div class="hbar"><span class="n">PEAR Stage 1</span><span class="tr"><i></i></span><span class="v">73.6%</span></div>
-          <div class="hbar"><span class="n">PEAR LIBERO-only</span><span class="tr"><i></i></span><span class="v">81.4%</span></div>
-        </div>
-        <div class="hc-f"><span>LIBERO three-suite success against equivalent H100 GPU-hours: ~5k, 13k+, 20k+</span></div>
-      </section>
       <section class="hc" id="fig-hero-infer" aria-label="Thinking tokens per turn">
-        <div class="hc-h"><span>Robota-SD-Fast</span><b class="hc-clock">0 tokens</b></div>
+        <div class="hc-h"><span>Robota-SD-Fast</span><span>LIBERO four-suite success</span></div>
         <p class="hc-big"><em>2.5&times;</em> fewer thinking tokens</p>
         <div class="htoks">
-          <div class="htok ours"><span class="n">Robota-SD-Fast</span><span class="sq"></span><span class="v">46.3%</span></div>
-          <div class="htok"><span class="n">PEAR (low)</span><span class="sq"></span><span class="v">13.3%</span></div>
+          <div class="htok ours"><span class="n">Robota-SD-Fast<small><b>367</b> tokens a turn</small></span><span class="sq"></span><span class="v">46.3%</span></div>
+          <div class="htok"><span class="n">PEAR (low)<small><b>923</b> tokens a turn</small></span><span class="sq"></span><span class="v">13.3%</span></div>
         </div>
-        <div class="hc-f"><span>One average turn on LIBERO four-suite: 367 against 923 thinking tokens. One square is 10 tokens.</span></div>
+        <p class="hc-f">Mean thinking tokens per turn. One square is 10 tokens.</p>
+      </section>
+      <section class="hc" id="fig-hero-train" aria-label="Training compute and LIBERO success">
+        <div class="hc-h"><span>Robota-SD-Lite</span><span>LIBERO three-suite success</span></div>
+        <p class="hc-big"><em>&gt;2.6&times;</em> less training compute</p>
+        <div class="hbars">
+          <div class="hbar ours"><span class="n">Robota-SD-Lite</span><span class="tr"><i></i><b>~5k GPU-hours</b></span><span class="v">72.73%</span></div>
+          <div class="hbar"><span class="n">PEAR Stage 1</span><span class="tr"><i></i><b>13k+ GPU-hours</b></span><span class="v">73.60%</span></div>
+          <div class="hbar near"><span class="n">PEAR Stage 1, reproduced</span><span class="tr"><i></i><b>3.5k+ GPU-hours</b></span><span class="v">18.95%</span></div>
+        </div>
+        <p class="hc-f">Bar length is training compute in equivalent H100 GPU-hours. The last row is our own reproduction of PEAR Stage 1.</p>
       </section>
     </div>
   </div>
@@ -91,14 +87,14 @@
   <div class="wrap">
     <div class="s-head">
       <h2>One training loop, built from swappable parts</h2>
-      <p class="lede">Watch the framework come together, or pick a step. The last two steps swap a few parts to get Robota-SD-Lite and Robota-SD-Fast.</p>
+      <p class="lede">Watch the framework come together, or pick a step. The last steps swap a few parts to get Robota-SD-Fast and then Robota-SD-Lite.</p>
     </div>
 
     <div class="card asm" id="fig-assembly">
       <div class="asm-steps" role="group" aria-label="Assembly steps"></div>
       <div class="asm-cap" aria-live="polite"><h3></h3><p></p></div>
       <div class="asm-box"><div class="asm-stage"></div></div>
-      <noscript><img src="assets/fig/overview_static.webp" alt="Overview of Robota-SD: Stage 1 trains a teacher and a student from the base model, Stage 2 distills with the frozen teacher, and Lite and Fast are two applications." width="1600" height="911"></noscript>
+      <noscript><img src="assets/fig/overview_static.webp" alt="Overview of Robota-SD: Stage 1 trains a teacher and a student from the base model, Stage 2 distills with the frozen teacher, and Fast and Lite are two applications." width="1600" height="911"></noscript>
     </div>
 
     <div class="sub-head"><h3>The two signals a frozen teacher adds</h3></div>
@@ -120,16 +116,6 @@
       </article>
     </div>
 
-    <div class="sub-head"><h3>Robota-SD-Lite: the model does its own 3D perception</h3></div>
-    <article class="card wide2" id="fig-harness">
-      <div class="fig-slot"></div>
-      <div class="w2-side">
-        <p>The harness holds no detector, segmenter or depth network. The model points at pixels in two calibrated views, and plain geometry turns them into 3D.</p>
-        <ol class="calls"></ol>
-        <p class="note">Same calls for both branches. For the teacher, the inputs are replaced with simulator truth. The student uses its own picks, and the <b>Perceptual reward</b> scores them for recognition, depth and pose.</p>
-      </div>
-    </article>
-
     <div class="sub-head"><h3>Robota-SD-Fast: long thinking has a price</h3></div>
     <article class="card wide2 rev" id="fig-price">
       <div class="fig-slot"></div>
@@ -140,35 +126,16 @@
         <p class="note">Each dot is one real turn from the case study below. PEAR (low) failed that task, so its short turns earn no bonus. The penalty uses the mean and the worst turn, the bonus uses the episode mean.</p>
       </div>
     </article>
-  </div>
-</section>
 
-<section id="training" class="ink">
-  <div class="wrap">
-    <div class="s-head">
-      <h2>Same starting line, same clock</h2>
-      <p class="lede">The Stage 1 teacher, the Stage 1 student and our reproduction of PEAR all start from zero and spend GPU-hours at the same pace.</p>
-    </div>
-    <div class="race" id="fig-race">
-      <div class="race-top">
-        <div class="rclock"><b>0</b><span>equivalent H100 GPU-hours</span></div>
-        <div class="rkey"><span class="ks">Robota-SD-Lite student</span><span class="kt">Robota-SD-Lite teacher</span><span class="kp">PEAR Stage 1, reproduced</span></div>
+    <div class="sub-head"><h3>Robota-SD-Lite: the model does its own 3D perception</h3></div>
+    <article class="card wide2" id="fig-harness">
+      <div class="fig-slot"></div>
+      <div class="w2-side">
+        <p>The harness holds no detector, segmenter or depth network. The model points at pixels in two calibrated views, and plain geometry turns them into 3D.</p>
+        <ol class="calls"></ol>
+        <p class="note">Same calls for both branches. For the teacher, the inputs are replaced with simulator truth. The student uses its own picks, and the <b>Perceptual reward</b> scores them for recognition, depth and pose.</p>
       </div>
-      <div class="race-panels">
-        <figure><figcaption>Training success</figcaption><div class="fig-slot" data-k="sr"></div></figure>
-        <figure><figcaption>Training reward <small>mean episode reward</small></figcaption><div class="fig-slot" data-k="rew"></div></figure>
-      </div>
-      <p class="race-say" aria-live="polite"></p>
-    </div>
-    <p class="caption">All training steps from the paper's training-curve figure. Thin lines are the raw values, bold lines the same smoothing as in the paper. Training success is measured on the rollouts during training and is not the full evaluation below. The teacher and student lines share the axis because they train in parallel. Their compute adds up to ~5k for Stage 1 and Stage 2 together.</p>
-
-    <div class="evalc" id="fig-compute">
-      <div class="evalc-h"><h3>What the compute buys on the full evaluation</h3><p>LIBERO three-suite, 1,500 episodes. Bar length is training compute in equivalent H100 GPU-hours.</p></div>
-      <div class="crow ours"><span class="n">Robota-SD-Lite</span><span class="s">72.73%</span><span class="tr"><i></i><b>~5k</b></span></div>
-      <div class="crow"><span class="n">PEAR Stage 1</span><span class="s">73.60%</span><span class="tr"><i></i><b>13k+</b></span></div>
-      <div class="crow"><span class="n">PEAR LIBERO-only</span><span class="s">81.40%</span><span class="tr"><i></i><b>20k+</b></span></div>
-      <div class="crow"><span class="n">PEAR Stage 1, reproduced</span><span class="s">18.95%</span><span class="tr"><i></i><b>3.5k+</b></span></div>
-    </div>
+    </article>
   </div>
 </section>
 
@@ -207,7 +174,7 @@
       <div class="case-task"><span class="muted">Instruction</span><q>pick up the black bowl next to the cookie box and place it on the plate</q></div>
     </div>
 
-    <div class="card player" id="case-player" data-src="assets/data/case.json">
+    <div class="card player" id="case-player">
       <div class="ctrl">
         <button class="btn-round play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
         <div class="seg" role="group" aria-label="Timeline">
@@ -270,11 +237,39 @@
   </div>
 </section>
 
+<section id="training" class="ink">
+  <div class="wrap">
+    <div class="s-head">
+      <h2>Same starting line, same clock</h2>
+      <p class="lede">For Robota-SD-Lite, the Stage 1 teacher and the Stage 1 student train in parallel. They start from zero together with our reproduction of PEAR, and all three spend GPU-hours at the same pace.</p>
+    </div>
+    <div class="race" id="fig-race">
+      <div class="race-top">
+        <div class="rclock"><b>0</b><span>equivalent H100 GPU-hours</span></div>
+        <div class="rkey"><span class="ks">Robota-SD-Lite student</span><span class="kt">Robota-SD-Lite teacher</span><span class="kp">PEAR Stage 1, reproduced</span></div>
+      </div>
+      <div class="race-panels">
+        <figure><figcaption>Training success</figcaption><div class="fig-slot" data-k="sr"></div></figure>
+        <figure><figcaption>Training reward <small>mean episode reward</small></figcaption><div class="fig-slot" data-k="rew"></div></figure>
+      </div>
+      <p class="race-say" aria-live="polite"></p>
+    </div>
+    <p class="caption">All training steps from the paper's training-curve figure. Thin lines are the raw values, bold lines the same smoothing as in the paper. Training success is measured on the rollouts during training and is not the full evaluation below. The teacher and student lines share the axis because they train in parallel. Their compute adds up to ~5k for Stage 1 and Stage 2 together.</p>
+
+    <div class="evalc" id="fig-compute">
+      <div class="evalc-h"><h3>What the compute buys on the full evaluation</h3><p>LIBERO three-suite success over 1,500 episodes. Bar length is training compute in equivalent H100 GPU-hours. The last row is our own reproduction of PEAR Stage 1.</p></div>
+      <div class="crow ours"><span class="n">Robota-SD-Lite</span><span class="tr"><i></i><b>~5k GPU-hours</b></span><span class="s">72.73%</span></div>
+      <div class="crow"><span class="n">PEAR Stage 1</span><span class="tr"><i></i><b>13k+ GPU-hours</b></span><span class="s">73.60%</span></div>
+      <div class="crow near"><span class="n">PEAR Stage 1, reproduced</span><span class="tr"><i></i><b>3.5k+ GPU-hours</b></span><span class="s">18.95%</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="results">
   <div class="wrap">
     <div class="s-head">
       <h2>Full results</h2>
-      <p class="lede">All runs build on Qwen3.8-27B and train only in simulation.</p>
+      <p class="lede">All runs build on Qwen3.8-27B and train only in simulation. Robota-SD-Fast is compared suite by suite <a href="#fig-fly">above</a>. The tables below are for Robota-SD-Lite.</p>
     </div>
 
     <div class="sub-head first"><h3>LIBERO three-suite</h3><span class="muted">success (%), 500 episodes per suite</span></div>
@@ -286,7 +281,7 @@
           <tr><td>Qwen3.8-27B Base</td><td>Black-box</td><td>0</td><td>1.20</td><td>1.80</td><td>2.80</td><td>1.93</td></tr>
           <tr><td>Qwen3.8-27B Base</td><td>Explicit-self</td><td>0</td><td>6.20</td><td>11.80</td><td>14.40</td><td>10.80</td></tr>
           <tr class="grp"><td colspan="7">Black-box RL baselines</td></tr>
-          <tr><td>PEAR Stage 1 (reproduced)</td><td>Black-box</td><td>3.5k+</td><td>13.98</td><td>25.76</td><td>16.79</td><td>18.95</td></tr>
+          <tr><td>PEAR Stage 1, reproduced</td><td>Black-box</td><td>3.5k+</td><td>13.98</td><td>25.76</td><td>16.79</td><td>18.95</td></tr>
           <tr><td>PEAR Stage 1</td><td>Black-box</td><td>13k+</td><td>79.60</td><td>87.80</td><td>53.40</td><td>73.60</td></tr>
           <tr><td>PEAR LIBERO-only</td><td>Black-box</td><td>20k+</td><td>85.80</td><td>97.00</td><td>61.40</td><td><b>81.40</b></td></tr>
           <tr><td>PEAR LIBERO-only</td><td>Explicit-self</td><td>20k+</td><td>7.40</td><td>38.40</td><td>18.00</td><td>21.27</td></tr>
@@ -360,6 +355,9 @@
   </div>
 </footer>
 
+<script src="assets/data/curves.js" defer></script>
+<script src="assets/data/cot_training.js" defer></script>
+<script src="assets/data/case.js" defer></script>
 <script src="assets/js/engine.js" defer></script>
 <script src="assets/js/assembly.js" defer></script>
 <script src="assets/js/figures.js" defer></script>

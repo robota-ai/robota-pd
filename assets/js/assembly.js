@@ -28,8 +28,8 @@
     [4.8, 'Trajectory', 'Teacher succeeds, student fails', 'The Trajectory reward scores each failed student rollout by how close its object motion came to the best-aligned successful teacher rollout.'],
     [4.8, 'Boost', 'Student succeeds, every teacher fails', 'The Boost raises the advantage of that success, so the student can keep going past its teacher.'],
     [4.4, 'Update', 'Only the student is updated', 'Rewards become advantages inside the student group, the policy takes one step, and the next task begins.'],
-    [4.4, 'Lite', 'Robota-SD-Lite: a teacher that sees more', 'The teacher reads simulator truth and the student reads RGB through the same perception harness. This makes training fast.'],
     [4.8, 'Fast', 'Robota-SD-Fast: a teacher that thinks more', 'Start both from the PEAR checkpoint and skip Stage 1. The teacher thinks at xhigh effort, the student at low. The CoT reward replaces the Perceptual reward. This makes inference fast.'],
+    [4.4, 'Lite', 'Robota-SD-Lite: a teacher that sees more', 'Start from Qwen3.8-27B with Stage 1. The teacher reads simulator truth and the student reads RGB through the same perception harness. The Perceptual reward replaces the CoT reward. This makes training fast.'],
     [2.6, 'All', 'One framework, two uses', 'Change what the teacher is given and which reward terms are plugged in. The loop stays the same.'],
   ];
   const T0 = []; let acc = 0;
@@ -160,9 +160,9 @@
   const win = (t, a, b, f = 0.4) => clamp((t - a) / f) * clamp((b - t) / f);   // fades in after a, out before b
 
   /* when each part leaves its loose position and drops into its slot */
-  const DOCK = { base: at(1, 0), teacher: at(1, 0.25), student: at(1, 0.25), task: at(1, 1.0), perc: at(1, 1.0), init: at(2, 1.1), traj: at(4, 0.1), boost: at(5, 0.9), update: at(6, 0.1), cot: at(8, 1.2) };
+  const DOCK = { base: at(1, 0), teacher: at(1, 0.25), student: at(1, 0.25), task: at(1, 1.0), perc: at(1, 1.0), init: at(2, 1.1), traj: at(4, 0.1), boost: at(5, 0.9), update: at(6, 0.1), cot: at(7, 1.2) };
   /* when each rollout round starts, how long it runs, and how it ends */
-  const RUNS = [[at(3, 0.2), 2.6, A], [at(5, 0.1), 1.0, B], [at(7, 1.0), 1.6, A], [at(8, 2.0), 1.6, B], [at(9, 0.1), 1.2, A]];
+  const RUNS = [[at(3, 0.2), 2.6, A], [at(5, 0.1), 1.0, B], [at(7, 2.0), 1.6, B], [at(8, 1.0), 1.6, A], [at(9, 0.1), 1.2, A]];
 
   const text = (n, s) => { if (n.textContent !== s) n.textContent = s; };
   const swap = (t, when) => clamp(Math.abs(t - when) / 0.28);
@@ -171,17 +171,20 @@
     const ch = T0.reduce((a, s, i) => (t >= s - 1e-6 ? i : a), 0);
     const last = ch === CH.length - 1;
     const P = L.p, cx = L.W / 2, cy = L.H / 2 - (name === 'wide' ? 5 : -30);
-    const isFast = t >= at(8) && t < at(9);
+    const isFast = t >= at(7) && t < at(8);
+    // the Perceptual reward is out during Fast, the CoT reward is out during Lite, both are in at the end
+    const percOut = (a, b, c, d) => seg(t, at(7, a), at(7, b)) * (1 - seg(t, at(8, c), at(8, d))), cotOut = (a, b, c, d) => seg(t, at(8, a), at(8, b)) * (1 - seg(t, at(9, c), at(9, d)));
 
     // parts
     for (const k in P) {
       const [x, y, w, h] = P[k];
       let d = seg(t, DOCK[k], DOCK[k] + 0.95, 'back');
-      if (k === 'perc') d *= 1 - seg(t, at(8, 0.6), at(8, 1.4)) * (1 - seg(t, at(9), at(9, 0.8)));
+      if (k === 'perc') d *= 1 - percOut(0.6, 1.4, 0.2, 1.0);
+      if (k === 'cot') d *= 1 - cotOut(0.2, 1.0, 0, 0.8);
       const ex = cx + (x + w / 2 - cx) * L.k[0] - w / 2, ey = Math.max(name === 'wide' ? 0 : 12, cy + (y + h / 2 - cy) * L.k[1] - h / 2);
       const bob = (1 - clamp(d)) * Math.sin(t * 1.5 + x * 0.02 + y * 0.013) * 3;
       let o = lerp(t < at(1) ? 1 : lerp(1, 0.3, seg(t, at(1), at(1, 0.6))), 1, clamp(d));
-      if (k === 'base') o = lerp(o, 0.45, seg(t, at(2), at(2, 0.8)) * (1 - seg(t, at(8), at(8, 0.5))));
+      if (k === 'base') o = lerp(o, 0.45, seg(t, at(2), at(2, 0.8)) * (1 - seg(t, at(7), at(7, 0.5))));
       node[k].style.transform = `translate(${lerp(ex, x, d).toFixed(2)}px,${(lerp(ey, y, d) + bob).toFixed(2)}px) rotate(${(PART[k].rot * (1 - d)).toFixed(2)}deg)`;
       node[k].style.opacity = o.toFixed(3);
       node[k].classList.toggle('loose', d < 0.5);
@@ -190,8 +193,8 @@
     // connections
     const stage1 = seg(t, at(1, 0.9), at(1, 1.5)) * (1 - seg(t, at(2), at(2, 0.6)));
     const bp = seg(t, at(1, 0.8), at(1, 1.6));
-    show('bt', bp, lerp(1, 0.25, seg(t, at(2), at(2, 0.8)) * (1 - seg(t, at(8), at(8, 0.6)))));
-    show('bs', bp, lerp(1, 0.25, seg(t, at(2), at(2, 0.8)) * (1 - seg(t, at(8), at(8, 0.6)))));
+    show('bt', bp, lerp(1, 0.25, seg(t, at(2), at(2, 0.8)) * (1 - seg(t, at(7), at(7, 0.6)))));
+    show('bs', bp, lerp(1, 0.25, seg(t, at(2), at(2, 0.8)) * (1 - seg(t, at(7), at(7, 0.6)))));
     ['r_t', 'r_s', 'r_p'].forEach(k => show(k, stage1));
     const ip = seg(t, at(2, 1.9), at(2, 2.6));
     show('it', ip); show('is', ip);
@@ -199,7 +202,7 @@
     // Stage 1 progress: both runs share one clock, the teacher reaches step 158 first
     const run1 = clamp((t - at(1, 1.5)) / 3.9);
     const st = Math.min(158, Math.round(158 * run1 / 0.44)), ss = Math.round(162 * run1);
-    const frozen = seg(t, at(2, 0.2), at(2, 0.9)), fast = seg(t, at(8), at(8, 0.3)), step2 = clamp((t - at(6, 1.8)) / 1.6);
+    const frozen = seg(t, at(2, 0.2), at(2, 0.9));
     node.teacher.style.setProperty('--frz', frozen.toFixed(3));
     node.teacher.querySelector('.prog i').style.width = (st / 158 * 100) + '%';
     node.student.querySelector('.prog i').style.width = (ss / 162 * 100) + '%';
@@ -207,13 +210,13 @@
     [node.teacher, node.student].forEach(n => { n.querySelector('.prog').style.opacity = run1 > 0 ? pr : 0; });
     text(node.teacher.querySelector('.st'), t < at(1, 1.2) ? 'privileged input' : t < at(2, 0.35) ? `Stage 1, step ${st} of 158` : 'frozen, no gradient');
     text(node.student.querySelector('.st'), t < at(1, 1.2) ? 'trainable' : t < at(2, 0.35) ? `Stage 1, step ${ss} of 162` : 'keeps training');
-    const chip = (n, a, b, c) => {
-      const s = t < at(8, 0.3) ? a : t < at(9, 0.2) ? b : c;
-      text(n, s); n.style.opacity = Math.min(swap(t, at(8, 0.3)), swap(t, at(9, 0.2)));
+    const chip = (n, lite, fast, all) => {
+      const s = t < at(7, 0.3) ? lite : t < at(8, 0.3) ? fast : t < at(9, 0.2) ? lite : all;
+      text(n, s); n.style.opacity = Math.min(swap(t, at(7, 0.3)), swap(t, at(8, 0.3)), swap(t, at(9, 0.2)));
     };
-    chip(node.teacher.querySelector('.chip2'), 'simulator truth', 'xhigh effort', 'truth or xhigh');
-    chip(node.student.querySelector('.chip2'), 'RGB only', 'low effort', 'RGB or low');
-    chip(node.base.querySelector('.v'), 'Qwen3.8-27B', 'PEAR', 'Qwen3.8 / PEAR');
+    chip(node.teacher.querySelector('.chip2'), 'simulator truth', 'xhigh effort', 'xhigh or truth');
+    chip(node.student.querySelector('.chip2'), 'RGB only', 'low effort', 'low or RGB');
+    chip(node.base.querySelector('.v'), 'Qwen3.8-27B', 'PEAR', 'PEAR / Qwen3.8');
 
     // rollouts
     let R = null; RUNS.forEach(r => { if (t >= r[0]) R = r; });
@@ -245,10 +248,10 @@
     const loopOn = seg(t, at(6, 0.2), at(6, 0.9));
     ['task', 'perc', 'traj', 'cot', 'boost'].forEach(k => {
       let on = loopOn;
-      if (k === 'perc') on *= 1 - seg(t, at(8, 0.4), at(8, 0.8)) * (1 - seg(t, at(9, 0.5), at(9, 0.9)));
-      if (k === 'cot') on *= seg(t, at(8, 1.9), at(8, 2.4));
+      if (k === 'perc') on *= 1 - percOut(0.4, 0.8, 1.0, 1.5);
+      if (k === 'cot') on *= seg(t, at(7, 1.9), at(7, 2.4)) * (1 - cotOut(0, 0.4, 0.6, 1.0));
       show('o_' + k, on, 0.8); show('u_' + k, seg(on, 0.4, 1, 'lin'), 0.8);
-      node[k].classList.toggle('hot', (k === 'traj' && inA > 0.5) || (k === 'boost' && inB > 0.5) || (k === 'cot' && isFast && t > at(8, 2)) || (k === 'perc' && t > at(7, 0.6) && t < at(8)));
+      node[k].classList.toggle('hot', (k === 'traj' && inA > 0.5) || (k === 'boost' && inB > 0.5) || (k === 'cot' && isFast && t > at(7, 2)) || (k === 'perc' && t > at(8, 1.2) && t < at(9)));
     });
     const lp = seg(t, at(6, 1.1), at(6, 2.4));
     show('loop', lp);

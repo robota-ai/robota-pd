@@ -1,0 +1,2 @@
+window.RSD_DATA = window.RSD_DATA || {};
+RSD_DATA.cot_training = {"note":"Mean thinking tokens per turn of the low-effort student at training steps 1 to 40 (inset of the paper's Robota-SD-Fast figure). The page draws the raw values and their 5-step moving average.","tokens":[763.65,773.53,914.32,909.09,841.83,871.92,843.04,629.8,830.2,725.25,636.0,963.37,581.96,499.76,492.09,508.87,591.02,506.36,597.66,618.87,515.5,432.07,433.39,374.46,457.95,403.4,393.52,426.38,447.15,445.99,426.62,353.53,269.72,306.77,281.06,344.68,287.8,327.29,284.32,339.65]};

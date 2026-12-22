@@ -2,43 +2,38 @@
 (() => {
   const { clamp, lerp, seg, svg, set, el, poly, player, sized, fmt } = RSD;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const json = p => fetch(p).then(r => { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); });
+  // data comes from plain scripts, so the page also runs when index.html is opened straight from disk
+  const load = k => window.RSD_DATA && RSD_DATA[k] ? Promise.resolve(RSD_DATA[k]) : Promise.reject(new Error('assets/data/' + k + '.js is missing'));
 
-  /* ---------- hero: compute on one clock ---------- */
+  /* ---------- hero: one turn of thinking, one square per 10 tokens ---------- */
   {
-    const root = $('#fig-hero-train'), bars = $$('.hbar', root), lim = [5, 13, 20], lab = ['~5k', '13k+', '20k+'];
-    const clock = $('.hc-clock', root);
-    bars.forEach((b, i) => { $('.tr', b).insertAdjacentHTML('beforeend', `<b>${lab[i]}</b>`); });
-    player('hero-train', root, {
-      dur: 6.4, label: 'Training compute', margin: '0px', bar: root,
-      draw(t) {
-        const k = clamp((t - 0.5) / 5) * 20;
-        clock.textContent = (k >= 20 ? '20k+' : k < 1 ? fmt(k * 1000) : k.toFixed(1) + 'k') + ' GPU-h';
-        bars.forEach((b, i) => {
-          $('i', b).style.width = Math.min(k, lim[i]) / 20 * 100 + '%';
-          b.classList.toggle('done', k >= lim[i]);
-        });
-      },
-    });
-  }
-  /* ---------- hero: one turn of thinking ---------- */
-  {
-    const root = $('#fig-hero-infer'), rows = $$('.htok', root), n = [367, 923];
-    const clock = $('.hc-clock', root);
+    const root = $('#fig-hero-infer'), rows = $$('.htok', root), n = [367, 923], cnt = rows.map(r => $('.n b', r));
     const sq = rows.map((r, i) => [...Array(Math.round(n[i] / 10))].map(() => el('i', '', $('.sq', r))));
     player('hero-infer', root, {
       dur: 6.4, label: 'Thinking tokens', margin: '0px', bar: root,
       draw(t) {
-        const k = clamp((t - 0.5) / 5) * 923;
-        clock.textContent = fmt(k) + ' tokens';
+        const k = clamp((t - 0.5) / 5) * 923;   // both turns think at the same pace, each count stops at its own length
         rows.forEach((r, i) => {
-          const on = Math.round(Math.min(k, n[i]) / 10);
+          const v = Math.min(k, n[i]), on = Math.round(v / 10);
+          cnt[i].textContent = fmt(v);
           sq[i].forEach((s, j) => s.classList.toggle('on', j < on));
           r.classList.toggle('done', k >= n[i]);
         });
       },
     });
   }
+  /* ---------- training compute, hero card and full evaluation: one clock, success appears when a run has spent its compute ---------- */
+  [['hero-train', '.hbar'], ['compute', '.crow']].forEach(([id, sel]) => {
+    const root = $('#fig-' + id), rows = $$(sel, root), v = [5, 13, 3.5], full = Math.max(...v);
+    rows.forEach((r, i) => { const b = $('.tr b', r); b.classList.toggle('out', v[i] < full); if (v[i] < full) b.style.left = v[i] / full * 100 + '%'; });
+    player(id, root, {
+      dur: 6, label: 'Training compute', bar: root, ...(id === 'hero-train' ? { margin: '0px' } : {}),
+      draw(t) {
+        const k = clamp((t - 0.5) / 4.8) * full;
+        rows.forEach((r, i) => { $('i', r).style.width = Math.min(k, v[i]) / full * 100 + '%'; r.classList.toggle('done', k >= v[i]); });
+      },
+    });
+  });
 
   /* ---------- Trajectory reward ---------- */
   {
@@ -255,7 +250,7 @@
   }
 
   /* ---------- training race ---------- */
-  json('assets/data/curves.json').then(C => {
+  load('curves').then(C => {
     const root = $('#fig-race'), slots = $$('.fig-slot', root), big = $('.rclock b', root), say = $('.race-say', root);
     const ema = y => { const o = [y[0]]; for (let i = 1; i < y.length; i++) o.push(C.alpha * y[i] + (1 - C.alpha) * o[i - 1]); return o; };
     const end = a => a[a.length - 1];
@@ -354,20 +349,8 @@
     F.draw();
   }).catch(e => { console.error(e); $('#fig-race .race-say').textContent = 'The curve data failed to load.'; });
 
-  /* ---------- compute on the full evaluation ---------- */
-  {
-    const root = $('#fig-compute'), rows = $$('.crow', root), v = [5, 13, 20, 3.5];
-    player('compute', root, {
-      dur: 4.5, label: 'Training compute',
-      draw(t) {
-        const k = seg(t, 0.2, 4.0, 'lin') * 20;
-        rows.forEach((r, i) => { const f = Math.min(k, v[i]) / 20 * 100; $('i', r).style.width = f + '%'; $('.tr b', r).style.left = f + '%'; r.classList.toggle('done', k >= v[i]); });
-      },
-    });
-  }
-
   /* ---------- thinking gets shorter ---------- */
-  json('assets/data/cot_training.json').then(C => {
+  load('cot_training').then(C => {
     const root = $('#fig-shrink'), slot = $('.fig-slot', root), y = C.tokens, N = y.length;
     const ma = y.map((_, i) => { const a = y.slice(Math.max(0, i - 2), i + 3); return a.reduce((p, q) => p + q, 0) / a.length; });
     const grid = $('.sh-sq', root), sq = [...Array(Math.ceil(Math.max(...y) / 10))].map(() => el('i', '', grid)), first = Math.round(y[0] / 10);

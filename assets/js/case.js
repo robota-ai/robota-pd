@@ -27,7 +27,7 @@
   const sel = { m: 2, k: 0 };
   let follow = true, shownKey = '';
 
-  fetch(root.dataset.src).then(r => r.json()).then(init).catch(err => {
+  Promise.resolve(window.RSD_DATA && RSD_DATA.case).then(init).catch(err => {
     console.error(err);
     root.insertAdjacentHTML('beforeend', `<p class="muted">Case data failed to load (${err}).</p>`);
   });
