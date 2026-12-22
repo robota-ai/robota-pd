@@ -12,6 +12,7 @@ Static site, no build step. The `?v=` codes behind the asset addresses in `index
 - `assets/js/assembly.js`: the method, taken apart and put together.
 - `assets/js/figures.js`: thinking length, training race, reward close-ups and comparisons.
 - `assets/js/case.js`: side-by-side case player and turn inspector.
+- `assets/js/page.js`: film band, reveal on scroll and the copy button.
 - `assets/data/curves.js`: per-step points of the paper's training-curve figure.
 - `assets/data/cot_training.js`: thinking tokens per turn over the 40 training steps of Robota-SD-Fast.
 - `assets/data/case.js`: per-turn reasoning, robot state, actions and token counts of the LIBERO-Spatial case (task 6, trial 15).

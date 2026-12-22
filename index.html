@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#F9F7F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/nvidia.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css?v=a678200c">
+<link rel="stylesheet" href="assets/css/site.css?v=a96b62d5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -79,15 +79,34 @@
   </p>
   <p class="affil"><span>NVIDIA</span><span><sup>*</sup> Equal contribution</span><span><sup>&dagger;</sup> Corresponding author</span></p>
 
+  <div class="quick">
+    <p>One self-distillation loop, two applications.</p>
+    <div class="chips">
+      <a class="chip fill" href="#reasoning">See results</a>
+      <a class="chip" href="#method">How it works</a>
+      <a class="chip" href="#case">Watch the case study</a>
+      <a class="chip" href="#cite">Cite</a>
+    </div>
+  </div>
+
   <div class="tldr">
+    <span class="tl-k">TL;DR</span>
     <p>Robota-SD trains a student next to a <b>frozen teacher from the same model family</b>. Both start every task from the same simulator state. When the teacher succeeds and the student fails, a <b>Trajectory reward</b> shows the student how the objects should have moved. When the student succeeds and the teacher fails, a <b>Boost</b> makes that update stronger. Training runs in simulation, with no human demonstrations and no outside frontier model.</p>
+  </div>
+
+  <div class="stats" role="group" aria-label="Key results">
+    <div><b>46.3%</b><h3>LIBERO success at low effort</h3><p>Robota-SD-Fast on four suites, up from 13.3% for PEAR (low)</p></div>
+    <div><b>29.3%</b><h3>Zero-shot on RoboDojo</h3><p>Robota-SD-Fast, up from 17.7%, with 2.7&times; fewer thinking tokens</p></div>
+    <div><b>8.2&times;</b><h3>Fewer thinking tokens than xhigh</h3><p>Robota-SD-Fast against PEAR (xhigh) on one episode that both solve</p></div>
+    <div><b>2.85 cm</b><h3>Zero-shot 3D error on real images</h3><p>Robota-SD-Lite on BOP YCB-Video, down from 3.30 cm for PEAR</p></div>
   </div>
 </header>
 
 <section id="method">
   <div class="wrap">
     <div class="s-head">
-      <h2>One training loop, built from swappable parts</h2>
+      <span class="eyebrow">Method</span>
+      <h2>One training loop, built from swappable parts.</h2>
       <p class="lede">Watch the framework come together, or pick a step. The last steps swap a few parts to get Robota-SD-Fast and then Robota-SD-Lite.</p>
     </div>
 
@@ -143,7 +162,8 @@
 <section id="reasoning">
   <div class="wrap">
     <div class="s-head">
-      <h2>The thinking gets shorter, the score goes up</h2>
+      <span class="eyebrow">Robota-SD-Fast</span>
+      <h2>The thinking gets shorter. The score goes up.</h2>
       <p class="lede">Robota-SD-Fast starts from PEAR and trains for 40 steps, about 0.2k equivalent H100 GPU-hours. The teacher is the same checkpoint at xhigh effort.</p>
     </div>
     <div class="card shrink" id="fig-shrink">
@@ -167,10 +187,19 @@
   </div>
 </section>
 
+<div class="film">
+  <div class="film-wall" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="film-t">Nine turns.<br>2.1k thinking tokens.</p>
+    <p class="film-s">One LIBERO-Spatial episode, solved by <span class="nb">Robota-SD-Fast</span> at low effort.</p>
+  </div>
+</div>
+
 <section id="case">
   <div class="wrap">
     <div class="s-head">
-      <h2>Same episode, three agents</h2>
+      <span class="eyebrow">Case study</span>
+      <h2>Same episode. Three agents.</h2>
       <p class="lede">One LIBERO-Spatial episode, replayed from the logged actions of each model. PEAR at xhigh effort succeeds after 17.3k thinking tokens. PEAR at low effort runs out of steps. Robota-SD-Fast at low effort succeeds with 2.1k, 8.2&times; fewer than xhigh.</p>
       <div class="case-task"><span class="muted">Instruction</span><q>pick up the black bowl next to the cookie box and place it on the plate</q></div>
     </div>
@@ -195,10 +224,12 @@
         </div>
         <div class="seg"><button data-wrist aria-pressed="true">Wrist camera</button></div>
         <span class="ff" hidden>12&times; while every agent is thinking</span>
-        <span class="clock" aria-live="off">0:00</span>
       </div>
       <div class="lanes"></div>
-      <input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Seek the shared timeline">
+      <div class="seekrow">
+        <input class="scrub" type="range" min="0" max="1000" value="0" aria-label="Seek the shared timeline">
+        <span class="clock" aria-live="off">0:00</span>
+      </div>
       <div class="legend">
         <span><i class="lt"></i>thinking</span><span><i class="la"></i>executing the action</span>
         <span>Click any turn on a strip to jump there and open it below.</span>
@@ -241,7 +272,8 @@
 <section id="training" class="ink">
   <div class="wrap">
     <div class="s-head">
-      <h2>Same starting line, same clock</h2>
+      <span class="eyebrow">Robota-SD-Lite</span>
+      <h2>Same starting line. Same clock.</h2>
       <p class="lede">For Robota-SD-Lite, the Stage 1 teacher and the Stage 1 student train in parallel. They start from zero together with our reproduction of PEAR, and all three spend GPU-hours at the same pace.</p>
     </div>
     <div class="race" id="fig-race">
@@ -269,7 +301,8 @@
 <section id="results">
   <div class="wrap">
     <div class="s-head">
-      <h2>Full results</h2>
+      <span class="eyebrow">Results</span>
+      <h2>Full results.</h2>
       <p class="lede">All runs build on Qwen3.8-27B and train only in simulation. Robota-SD-Fast is compared suite by suite <a href="#fig-fly">above</a>. The tables below are for Robota-SD-Lite.</p>
     </div>
 
@@ -334,7 +367,7 @@
 
 <section id="cite">
   <div class="wrap">
-    <div class="s-head"><h2>Citation</h2></div>
+    <div class="s-head bib-head"><h2>Citation</h2><button class="chip copy" type="button" hidden>Copy BibTeX</button></div>
     <pre class="card bib" tabindex="0">@misc{wu2026robotasd,
   title  = {Robota-SD: Compressing Reasoning and Accelerating Training in
             Robotic Use Agents via Self-Distillation},
@@ -363,5 +396,6 @@
 <script src="assets/js/assembly.js?v=ee90137a" defer></script>
 <script src="assets/js/figures.js?v=2102e2f5" defer></script>
 <script src="assets/js/case.js?v=417c2ba4" defer></script>
+<script src="assets/js/page.js?v=8549a099" defer></script>
 </body>
 </html>
