@@ -278,7 +278,7 @@ section{padding-block:clamp(58px,7vw,96px)}
 .race{border:1px solid var(--line);border-radius:var(--radius);background:#121310;padding:clamp(14px,2vw,26px)}
 .race-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 30px;flex-wrap:wrap}
 .rclock{display:flex;align-items:baseline;gap:10px}
-.rclock b{font-family:var(--display);font-weight:700;font-size:clamp(44px,5.6vw,72px);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;min-width:3.05ch;text-align:right}
+.rclock b{flex:none;font-family:var(--display);font-weight:700;font-size:clamp(44px,5.6vw,72px);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums;min-width:3.05ch;text-align:right}
 .rclock span{color:var(--muted);font-size:15px}
 .rkey{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;font-weight:500}
 .rkey span{display:inline-flex;align-items:center;gap:8px}

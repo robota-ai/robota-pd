@@ -313,7 +313,8 @@
       draw(t) {
         // one clock for every line: the same number of GPU-hours at every moment
         const x = clamp((t - T0) / RUN) * XEND, fin = seg(t, T0 + RUN + 0.1, T0 + RUN + 0.8);
-        big.textContent = fmt(Math.round(x * 100) * 10);
+        // the counter is the total of Robota-SD-Lite: the student so far plus the Stage 1 teacher
+        big.textContent = fmt(Math.round((x + Math.min(x, XT)) * 100) * 10);
         let l = lines[0][1]; lines.forEach(q => { if (x >= q[0] - 1e-6) l = q[1]; }); if (say.textContent !== l) say.textContent = l;
         for (const k in S) {
           const s = S[k], E = s.E, px = s.X(x);
