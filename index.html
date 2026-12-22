@@ -65,10 +65,10 @@
         <p class="hc-big"><em>&gt;2.6&times;</em> less training compute</p>
         <div class="hbars">
           <div class="hbar ours"><span class="n">Robota-SD-Lite</span><span class="tr"><i></i><b>~5k GPU-hours</b></span><span class="v">72.73%</span></div>
-          <div class="hbar"><span class="n">PEAR Stage 1</span><span class="tr"><i></i><b>13k+ GPU-hours</b></span><span class="v">73.60%</span></div>
           <div class="hbar near"><span class="n">PEAR Stage 1, reproduced</span><span class="tr"><i></i><b>3.5k+ GPU-hours</b></span><span class="v">18.95%</span></div>
+          <div class="hbar"><span class="n">PEAR Stage 1</span><span class="tr"><i></i><b>13k+ GPU-hours</b></span><span class="v">73.60%</span></div>
         </div>
-        <p class="hc-f">Bar length is training compute in equivalent H100 GPU-hours. The last row is our own reproduction of PEAR Stage 1.</p>
+        <p class="hc-f">Bar length is training compute in equivalent H100 GPU-hours. The reproduced row is our own run of PEAR Stage 1.</p>
       </section>
     </div>
   </div>
@@ -257,10 +257,10 @@
     <p class="caption">All training steps from the paper's training-curve figure. Thin lines are the raw values, bold lines the same smoothing as in the paper. Training success is measured on the rollouts during training and is not the full evaluation below. The teacher and student lines share the axis because they train in parallel. Their compute adds up to ~5k for Stage 1 and Stage 2 together.</p>
 
     <div class="evalc" id="fig-compute">
-      <div class="evalc-h"><h3>What the compute buys on the full evaluation</h3><p>LIBERO three-suite success over 1,500 episodes. Bar length is training compute in equivalent H100 GPU-hours. The last row is our own reproduction of PEAR Stage 1.</p></div>
+      <div class="evalc-h"><h3>What the compute buys on the full evaluation</h3><p>LIBERO three-suite success over 1,500 episodes. Bar length is training compute in equivalent H100 GPU-hours. The reproduced row is our own run of PEAR Stage 1.</p></div>
       <div class="crow ours"><span class="n">Robota-SD-Lite</span><span class="tr"><i></i><b>~5k GPU-hours</b></span><span class="s">72.73%</span></div>
-      <div class="crow"><span class="n">PEAR Stage 1</span><span class="tr"><i></i><b>13k+ GPU-hours</b></span><span class="s">73.60%</span></div>
       <div class="crow near"><span class="n">PEAR Stage 1, reproduced</span><span class="tr"><i></i><b>3.5k+ GPU-hours</b></span><span class="s">18.95%</span></div>
+      <div class="crow"><span class="n">PEAR Stage 1</span><span class="tr"><i></i><b>13k+ GPU-hours</b></span><span class="s">73.60%</span></div>
     </div>
   </div>
 </section>
