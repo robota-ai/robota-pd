@@ -9,7 +9,7 @@
   const CONTROL_HZ = 20;       // LIBERO control rate
   const MOTION = FRAMES_PER_STEP * CONTROL_HZ / FPS;  // video seconds per wall-clock second: robot motion plays in real time
   const FF = 12;               // fast-forward factor while every unfinished agent is thinking
-  const END_PAD = 2.5;         // wall-clock seconds kept after the last rollout ends
+  const END_PAD = 3;           // seconds the last frame stays before the player starts over
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const scope = root.closest('section') || document;
@@ -24,6 +24,7 @@
   const gripText = (g, pre = '') => g < 0 ? `${pre}close gripper ${Math.abs(g)} cm` : g > 0 ? `${pre}open gripper ${g} cm` : '';
 
   let data, lanes = [], mode = 'think', rate = 100, speed = 1, playing = false, t = 0, total = 1, lastTs = null, raf = 0;
+  let touched = false, away = false;   // touched: started once, by itself or by the visitor. away: paused only because it left the screen
   const sel = { m: 2, k: 0 };
   let follow = true, shownKey = '';
 
@@ -110,7 +111,7 @@
     });
 
     // Controls
-    $('.play').addEventListener('click', () => setPlaying(!playing));
+    $('.play').addEventListener('click', () => { touched = true; away = false; setPlaying(!playing); });
     scope.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
     scope.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => {
       rate = +b.dataset.rate;
@@ -136,8 +137,10 @@
 
     if (!reduceMotion && 'IntersectionObserver' in window) {
       const io = new IntersectionObserver(es => {
-        if (es.some(e => e.isIntersecting)) { io.disconnect(); if (t === 0) setPlaying(true); }
-      }, { rootMargin: '-35% 0px -35% 0px' });
+        const on = es[es.length - 1].isIntersecting;
+        if (on && (away || (!touched && t === 0))) { touched = true; away = false; setPlaying(true); }
+        else if (!on && playing) { setPlaying(false); away = true; }
+      }, { rootMargin: '-25% 0px -25% 0px' });
       io.observe(lanesEl);
     }
   }
@@ -145,7 +148,6 @@
   function setMode(next) {
     mode = next;
     scope.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
-    $('.mode-note').hidden = mode !== 'think';
     $('.rate-group').hidden = mode !== 'think';
     const keep = lanes.length && lanes[0].sched ? stateAt(lanes[sel.m], t) : null;
     lanes.forEach(L => { L.sched = schedule(L.m); });
@@ -214,7 +216,10 @@
       t = warping() ? Math.min(t + dt * FF, nextBoundary()) : t + dt;
     }
     lastTs = ts;
-    if (t >= total) { t = total; setPlaying(false); return; }
+    if (t >= total) {
+      if (reduceMotion) { t = total; setPlaying(false); return; }
+      t = 0; lastTs = ts; render(true);
+    }
     render(false);
     raf = requestAnimationFrame(tick);
   }
@@ -254,7 +259,7 @@
     const pct = t / total * 100;
     scrub.value = Math.round(t / total * 1000);
     scrub.style.setProperty('--p', pct + '%');
-    $('.clock').textContent = `${mode === 'think' ? 'est. wall-clock' : 'sim time'} ${clock(t)} / ${clock(total)}`;
+    $('.clock').textContent = `${clock(t)} / ${clock(total)} ${mode === 'think' ? `at ${rate} tok/s` : 'sim time'}`;
     $('.ff').hidden = !warping();
 
     lanes.forEach(L => {
@@ -321,7 +326,11 @@
     });
     $('.ins-prev').addEventListener('click', () => { follow = false; sel.k = Math.max(0, sel.k - 1); updateInspector(true); render(true); });
     $('.ins-next').addEventListener('click', () => { follow = false; sel.k = Math.min(data.models[sel.m].turns.length - 1, sel.k + 1); updateInspector(true); render(true); });
-    $('.ins-jump').addEventListener('click', () => { seek(turnStart(sel.m, sel.k) + 0.001); });
+    $('.ins-jump').addEventListener('click', () => {
+      touched = true; away = false;
+      seek(turnStart(sel.m, sel.k) + 0.001); setPlaying(true);
+      root.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
     $('.ins-follow').addEventListener('click', () => { follow = !follow; if (follow) render(true); updateInspector(true); });
   }
 

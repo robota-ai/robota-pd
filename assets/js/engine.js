@@ -39,17 +39,20 @@ window.RSD = (() => {
 
   const figs = {};
 
-  /* opt: dur, draw(t), still (time shown when motion is reduced), bar (append controls to this element) */
+  /* Every figure loops: the last frame rests, then the figure runs back to its start (or fades over) and plays again.
+     opt: dur, draw(t), still (time shown when motion is reduced), bar (append controls to this element, null for none),
+     fade (this element fades over at the restart) */
+  const REST = 2.6, BACK = 0.9;
   function player(id, root, opt) {
-    const P = { id, dur: opt.dur, t: 0, playing: false, started: false };
-    let raf = 0, last = null, inView = false, autoPaused = false;
+    const P = { id, dur: opt.dur, t: 0, playing: false, started: false, back: false, runs: 0 };
+    let raf = 0, last = null, inView = false, autoPaused = false, idle = 0;
 
     const bar = el('div', 'tl' + (opt.dark ? ' dark' : ''));
     const btn = el('button', 'tl-btn', bar); btn.type = 'button';
     const range = el('input', 'scrub', bar);
     Object.assign(range, { type: 'range', min: 0, max: 1000, step: 1, value: 0 });
     range.setAttribute('aria-label', (opt.label || 'Animation') + ' position');
-    (opt.bar || root).appendChild(bar);
+    if (opt.bar !== null) (opt.bar || root).appendChild(bar);
     P.bar = bar;
 
     function chrome() {
@@ -64,27 +67,41 @@ window.RSD = (() => {
       range.value = Math.round(f * 1000);
       range.style.setProperty('--p', (f * 100).toFixed(2) + '%');
     }
+    const veil = v => { if (opt.fade) opt.fade.style.opacity = v; };
+    const calm = () => { P.back = false; idle = 0; veil(''); };
     P.draw = () => { opt.draw(P.t, P); chrome(); };
-    P.seek = t => { P.t = clamp(t, 0, P.dur); P.draw(); };
+    P.seek = t => { calm(); P.t = clamp(t, 0, P.dur); P.draw(); };
     P.frac = f => { P.pause(); P.seek(f * P.dur); };
     function tick(ts) {
       if (!P.playing) return;
-      if (last != null) P.t = Math.min(P.dur, P.t + Math.min(0.06, (ts - last) / 1000));
+      const dt = last == null ? 0 : Math.min(0.06, (ts - last) / 1000);
       last = ts;
-      if (P.t >= P.dur) { P.playing = false; P.draw(); return; }
-      P.draw();
+      if (!P.back && P.t < P.dur) {
+        P.t = Math.min(P.dur, P.t + dt); P.draw();
+        if (opt.fade && P.runs) veil(P.t < 0.4 ? P.t / 0.4 : '');
+        if (P.t >= P.dur) { P.runs++; idle = 0; if (reduce) { P.playing = false; chrome(); return; } }
+      } else {
+        idle += dt;
+        const p = clamp((idle - REST) / BACK);
+        if (p > 0) {
+          P.back = true;
+          if (opt.fade) veil(1 - clamp(p * 2.2)); else { P.t = P.dur * (1 - EASE.io(p)); P.draw(); }
+          if (p >= 1) { P.back = false; idle = 0; P.t = 0; P.draw(); }
+        }
+      }
       raf = requestAnimationFrame(tick);
     }
     P.play = () => {
+      calm();
       if (P.t >= P.dur - 1e-3) P.t = 0;
       P.started = true; P.playing = true; last = null; autoPaused = false;
       cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); P.draw();
     };
-    P.pause = () => { P.playing = false; cancelAnimationFrame(raf); chrome(); };
+    P.pause = () => { P.playing = false; calm(); cancelAnimationFrame(raf); chrome(); };
     P.user = () => { P.started = true; autoPaused = false; };
 
     btn.addEventListener('click', () => (P.playing ? P.pause() : P.play()));
-    range.addEventListener('input', () => { P.user(); P.pause(); P.seek(range.value / 1000 * P.dur); });
+    range.addEventListener('input', () => { const f = range.value / 1000; P.user(); P.pause(); P.seek(f * P.dur); });   // read first: pause() redraws the bar
 
     // starts when the figure reaches the middle of the screen, pauses while it is away
     new IntersectionObserver(es => {

@@ -8,7 +8,7 @@ Static site, no build step. The `?v=` codes behind the asset addresses in `index
 
 - `index.html`: page content.
 - `assets/css/site.css`: styles, light and dark.
-- `assets/js/engine.js`: small timeline engine. Every figure is a function of its own time, with play, replay and scrubbing, and a still state for reduced motion.
+- `assets/js/engine.js`: small timeline engine. Every figure is a function of its own time. It loops while it is on screen, can be paused and scrubbed, and has a still state for reduced motion.
 - `assets/js/assembly.js`: the method, taken apart and put together.
 - `assets/js/figures.js`: thinking length, training race, reward close-ups and comparisons.
 - `assets/js/case.js`: side-by-side case player and turn inspector.
@@ -17,4 +17,5 @@ Static site, no build step. The `?v=` codes behind the asset addresses in `index
 - `assets/data/cot_training.js`: thinking tokens per turn over the 40 training steps of Robota-SD-Fast.
 - `assets/data/case.js`: per-turn reasoning, robot state, actions and token counts of the LIBERO-Spatial case (task 6, trial 15).
 - `assets/case/<model>/`: front and wrist camera videos and per-turn keyframes, re-rendered in LIBERO from the logged actions.
+- `assets/img/icon.svg`, `icon-48.png`, `icon-180.png`: the tab and home-screen icon.
 - `assets/fonts/`: Inter and Inter Tight, under the SIL Open Font License (`OFL.txt`).

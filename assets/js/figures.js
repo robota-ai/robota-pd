@@ -1,6 +1,6 @@
 /* Data figures and close-ups. Numbers are the paper's; curves come from assets/data. */
 (() => {
-  const { clamp, lerp, seg, svg, set, el, poly, player, sized, fmt } = RSD;
+  const { clamp, lerp, seg, svg, set, el, poly, player, sized, fmt, reduce, IC } = RSD;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   // data comes from plain scripts, so the page also runs when index.html is opened straight from disk
   const load = k => window.RSD_DATA && RSD_DATA[k] ? Promise.resolve(RSD_DATA[k]) : Promise.reject(new Error('assets/data/' + k + '.js is missing'));
@@ -10,7 +10,7 @@
     const root = $('#fig-hero-infer'), rows = $$('.htok', root), n = [367, 923], cnt = rows.map(r => $('.n b', r));
     const sq = rows.map((r, i) => [...Array(Math.round(n[i] / 10))].map(() => el('i', '', $('.sq', r))));
     player('hero-infer', root, {
-      dur: 6.4, label: 'Thinking tokens', margin: '0px', bar: root,
+      dur: 6.4, label: 'Thinking tokens', margin: '0px', bar: null,
       draw(t) {
         const k = clamp((t - 0.5) / 5) * 923;   // both turns think at the same pace, each count stops at its own length
         rows.forEach((r, i) => {
@@ -29,13 +29,28 @@
     const v = rows.map(r => parseFloat($('.tr', r).dataset.k || $('.tr b', r).textContent.replace(/^\D+/, ''))), full = Math.max(...v);
     rows.forEach((r, i) => { const b = $('.tr b', r); b.classList.toggle('out', v[i] < full); if (v[i] < full) b.style.left = v[i] / full * 100 + '%'; });
     player(id, root, {
-      dur: 6, label: 'Training compute', bar: root, ...(id === 'hero-train' ? { margin: '0px' } : {}),
+      dur: 6.4, label: 'Training compute', ...(id === 'hero-train' ? { margin: '0px', bar: null } : { bar: root }),
       draw(t) {
-        const k = clamp((t - 0.5) / 4.8) * full;
+        const k = clamp((t - 0.5) / 5) * full;
         rows.forEach((r, i) => { $('i', r).style.width = Math.min(k, v[i]) / full * 100 + '%'; r.classList.toggle('done', k >= v[i]); });
       },
     });
   });
+
+  /* ---------- one pause button for the robot video and the two hero cards ---------- */
+  {
+    const media = $('.hero-media'), vid = $('video', media), two = [RSD.figs['hero-infer'], RSD.figs['hero-train']];
+    const b = el('button', 'hero-pause', media); b.type = 'button';
+    let on = !reduce;
+    const face = () => { b.innerHTML = IC[on ? 'pause' : 'play']; b.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' the animations at the top'); };
+    if (reduce) { vid.autoplay = false; vid.pause(); }
+    b.addEventListener('click', () => {
+      on = !on; face();
+      if (on) vid.play().catch(() => {}); else vid.pause();
+      two.forEach(f => (on ? f.play() : f.pause()));
+    });
+    face();
+  }
 
   /* ---------- Trajectory reward ---------- */
   {
@@ -98,7 +113,7 @@
     const MAX = 3.75, MIN = -2.8;
     sized(slot, w => {
       slot.innerHTML = '';
-      const H = w > 420 ? 372 : 280;
+      const H = w > 420 ? Math.round(w * 340 / 440) - 12 : 280;   // as tall as the picture in the card next to it
       const s = svg('svg', { width: w, height: H, viewBox: `0 0 ${w} ${H}`, class: 'chart', role: 'img', 'aria-label': 'Advantage of each of 8 student rollouts before and after the Boost' }, slot);
       const Y = v => 14 + (MAX - v) / (MAX - MIN) * (H - 28), x0 = 6, bw = (w - x0 - 6) / 8;
       const bars = [...Array(8)].map((_, i) => {
@@ -176,12 +191,12 @@
     const calls = [
       ['locate', 'pick (521, 562) in cam_high', 'one ray'],
       ['locate', 'pick (697, 395) in cam_right_wrist', 'a second ray'],
-      ['geometry', 'least-squares meeting point', 'xyz, reprojection 0.7 and 1.5'],
+      ['locate', 'least-squares meeting point of both rays', 'xyz, reprojection 0.7 and 1.5'],
       ['measure', 'outline of the rim at height h', '0.101 \u00d7 0.099 m, axis 73.6\u00b0'],
-      ['score', 'against simulator truth', 'recognition, depth, pose'],
+      ['reward', 'against simulator truth', 'recognition, depth, pose'],
     ].map(([a, b, c], i) => el('li', i === 4 ? 'sc' : '', list, `<code>${a}</code><span>${b}</span><b>${c}</b>`));
     player('harness', root, {
-      dur: 12.5, label: 'Perception harness', watch: slot, bar: $('.w2-side', root),
+      dur: 12.5, label: 'Perception harness', watch: slot, bar: $('.w2-side', root), fade: slot,
       draw(t) {
         const on = [0.5, 2.6, 4.9, 6.8, 10];
         CG.forEach((g, i) => { g.style.opacity = seg(t, on[i] - 0.2, on[i] + 0.4); });
@@ -215,11 +230,11 @@
     const root = $('#fig-price'), slot = $('.fig-slot', root);
     const FASTT = [529, 440, 291, 142, 61, 36, 278, 196, 130], LOW = [1565, 1771, 1560, 441, 241, 690, 350, 1986, 1485, 1107, 2183];
     let S = null, F;
-    const H = 330;
+    const H = 310;
     sized(slot, w => {
       slot.innerHTML = '';
       const s = svg('svg', { width: w, height: H, viewBox: `0 0 ${w} ${H}`, class: 'chart', role: 'img', 'aria-label': 'CoT reward against thinking tokens per turn' }, slot);
-      const l = 14, r = w - 18, max = 3500, X = v => l + v / max * (r - l), y = 206, up = 62, dn = 84;
+      const l = 14, r = w - 18, max = 3500, X = v => l + v / max * (r - l), y = 140, up = 56, dn = 140;
       const area = svg('path', { d: `M${X(0)} ${y}V${y - up}H${X(256)}L${X(1024)} ${y}Z`, class: 'a-ok' }, s);
       const pen = svg('path', { d: `M${X(1024)} ${y}L${X(3072)} ${y + dn}H${X(max)}V${y}Z`, class: 'a-no' }, s);
       svg('line', { x1: l, x2: r, y1: y, y2: y, class: 'axis' }, s);
@@ -230,9 +245,9 @@
       });
       svg('text', { x: l, y: y - up - 10, class: 'lab g' }, s, 'bonus, only on success');
       svg('text', { x: r, y: y + dn + 20, 'text-anchor': 'end', class: 'lab d' }, s, 'penalty');
-      svg('text', { x: l, y: H - 6, class: 'tick' }, s, 'thinking tokens in one turn');
+      svg('text', { x: l, y: y + (w < 460 ? 76 : 50), class: 'tick' }, s, 'thinking tokens in one turn');
       const mk = (v, row, cls) => ({ v, row, ok: cls === 'ours', n: svg('circle', { r: 6, class: 'bead ' + cls }, s) });
-      S = { X, y, up, dn, area, pen, b: [...FASTT.map(v => mk(v, 34, 'ours')), ...LOW.map(v => mk(v, 74, 'pear'))] };
+      S = { X, y, up, dn, area, pen, b: [...FASTT.map(v => mk(v, 18, 'ours')), ...LOW.map(v => mk(v, 42, 'pear'))] };
       if (F) F.draw();
     });
     F = player('price', root, {
@@ -265,7 +280,7 @@
     slots.forEach(slot => sized(slot, w => {
       const k = slot.dataset.k, sr = k === 'sr', narrow = w < 460;
       slot.innerHTML = '';
-      const H = narrow ? 300 : 380, m = { l: 42, r: narrow ? 62 : 104, t: 30, b: 34 }, top = sr ? 100 : 1.18;
+      const H = narrow ? 316 : 396, m = { l: 42, r: narrow ? 62 : 104, t: 30, b: 54 }, top = sr ? 100 : 1.18;
       const X = v => m.l + v / DOM * (w - m.l - m.r), Y = v => m.t + (1 - v / top) * (H - m.t - m.b);
       const s = svg('svg', { width: w, height: H, viewBox: `0 0 ${w} ${H}`, class: 'chart', role: 'img', 'aria-label': (sr ? 'Training success' : 'Training reward') + ' against equivalent H100 GPU-hours' }, slot);
       const id = 'clip-' + k, cr = svg('rect', { x: 0, y: 0, width: 0, height: H }, svg('clipPath', { id }, svg('defs', {}, s)));
@@ -274,7 +289,8 @@
         svg('line', { x1: m.l, x2: X(DOM), y1: Y(v), y2: Y(v), class: v ? 'grid' : 'axis' }, s);
         svg('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', class: 'tick' }, s, sr ? v + '%' : v ? v.toFixed(2) : '0');
       });
-      [0, 1, 2, 3, 4].forEach(v => svg('text', { x: X(v), y: H - 12, 'text-anchor': 'middle', class: 'tick' }, s, v ? v + 'k' : '0'));
+      [0, 1, 2, 3, 4].forEach(v => svg('text', { x: X(v), y: H - 33, 'text-anchor': 'middle', class: 'tick' }, s, v ? v + 'k' : '0'));
+      svg('text', { x: X(DOM / 2), y: H - 8, 'text-anchor': 'middle', class: 'tick' }, s, 'equivalent H100 GPU-hours');
       const st = [[XH / 2, 'Stage 1'], [(XH + DOM) / 2, 'Stage 2']].map(([v, n]) => svg('text', { x: X(v), y: 18, 'text-anchor': 'middle', class: 'stage' }, s, n));
       const div = svg('line', { x1: X(XH), x2: X(XH), y1: m.t, y2: H - m.b, class: 'divider' }, s);
       const g = svg('g', { 'clip-path': `url(#${id})` }, s);
@@ -290,7 +306,7 @@
       const arc = svg('path', { d: `M${p0[0]} ${p0[1]}C${lerp(p0[0], p1[0], .55)} ${p0[1] - 6} ${p1[0]} ${lerp(p0[1], p1[1], .2)} ${p1[0]} ${p1[1]}`, class: 'arc', pathLength: 100 }, s);
       const mark = svg('g', { transform: `translate(${p0[0]} ${p0[1]})`, class: 'tmark' }, s);
       svg('circle', { r: 5 }, mark); // the label sits above the teacher's own curve, clear of the arc and of the stage divider
-      svg('text', { x: X(0) + 6 - p0[0], y: Y(Math.max(...C.teacher[k])) - 9 - p0[1] }, mark, 'teacher, 0.60k');
+      svg('text', { x: X(0) + 6 - p0[0], y: Y(Math.max(...C.teacher[k])) - 9 - p0[1] }, mark, 'teacher, 0.6k');
       const join = svg('circle', { cx: p1[0], cy: p1[1], r: 6, class: 'join' }, s);
       const xr = svg('g', { class: 'ratio' }, s), xb = X(XEND) + 14, ya = Y(end(E.s2[1])), yb = Y(end(E.pear[1]));
       svg('path', { d: `M${xb - 5} ${ya + 20}H${xb}V${yb - 16}H${xb - 5}` }, xr); svg('text', { x: xb + 8, y: (ya + yb) / 2 + 8 }, xr, sr ? '2.9\u00d7' : '3.6\u00d7');
@@ -303,19 +319,19 @@
 
     const lines = [
       [0, 'All three runs start together.'],
-      [XT, 'The Stage 1 teacher line ends at 0.60k GPU-hours. The student and PEAR keep running.'],
+      [XT, 'The Stage 1 teacher passes 74% training success in about 0.6k GPU-hours. The student and PEAR keep running.'],
       [XH, 'Stage 1 of the student ends. The frozen teacher joins, and Stage 2 goes on from the same student.'],
       [XEND, 'Training success ends at 70.6% for Robota-SD-Lite and 24.7% for the PEAR reproduction. Mean episode reward ends at 0.91 and 0.25.'],
     ];
     const NAME = { student: 'Student', pear: 'PEAR', teacher: 'Teacher', frozen: 'Teacher' };
     F = player('race', root, {
       dur: DUR, label: 'Training race', watch: $('.race-panels', root), bar: root,
-      draw(t) {
+      draw(t, me) {
         // one clock for every line: the same number of GPU-hours at every moment
         const x = clamp((t - T0) / RUN) * XEND, fin = seg(t, T0 + RUN + 0.1, T0 + RUN + 0.8);
         // the counter is the total of Robota-SD-Lite: the student so far plus the Stage 1 teacher
-        big.textContent = fmt(Math.round((x + Math.min(x, XT)) * 100) * 10);
-        let l = lines[0][1]; lines.forEach(q => { if (x >= q[0] - 1e-6) l = q[1]; }); if (say.textContent !== l) say.textContent = l;
+        big.textContent = fmt(Math.round((x + Math.min(x, XT)) * 100) * 10); big.classList.toggle('end', x >= XEND);
+        let l = lines[0][1]; lines.forEach(q => { if (x >= q[0] - 1e-6) l = q[1]; }); if (!(me && me.back) && say.textContent !== l) say.textContent = l;
         for (const k in S) {
           const s = S[k], E = s.E, px = s.X(x);
           set(s.cr, { width: px + 0.5 }); set(s.now, { x1: px, x2: px }); s.now.style.opacity = 0.5 * clamp((t - T0) * 4) * (1 - fin);

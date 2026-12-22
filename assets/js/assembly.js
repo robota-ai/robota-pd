@@ -22,14 +22,14 @@
   /* chapters: [length in seconds, short name, title, text] */
   const CH = [
     [3.2, 'Parts', 'The parts', 'One base model, a teacher, a student, a shared starting state, five reward terms and one policy update.'],
-    [6.0, 'Stage 1', 'Two runs in parallel', 'Teacher and student are trained separately from the same base model. The teacher gets simulator-truth inputs and the Task reward. The student gets RGB only, with the Task and Perceptual rewards.'],
+    [6.0, 'Stage 1', 'Two separate runs', 'Teacher and student are trained separately from the same base model. The teacher sees simulator truth. The student sees RGB and also gets the Perceptual reward.'],
     [3.4, 'Freeze', 'Stage 2: freeze the teacher', 'The Stage 1 teacher stops changing. The Stage 1 student keeps training, and both now start each task from the exact same state.'],
-    [4.2, 'Roll out', 'Eight against eight', 'Each task runs 8 student and 8 teacher rollouts. The teacher rollouts carry no gradient. They are only there to compare against.'],
-    [4.8, 'Trajectory', 'Teacher succeeds, student fails', 'The Trajectory reward scores each failed student rollout by how close its object motion came to the best-aligned successful teacher rollout.'],
+    [4.2, 'Roll out', 'Eight against eight', 'Each task runs 8 student and 8 teacher rollouts from the same start. The student learns from its own rollouts and is compared with the teacher.'],
+    [4.8, 'Trajectory', 'Teacher succeeds, student fails', 'The Trajectory reward scores each failed student rollout by how close its object motion came to the best-\u2060aligned successful teacher rollout.'],
     [4.8, 'Boost', 'Student succeeds, every teacher fails', 'The Boost raises the advantage of that success, so the student can keep going past its teacher.'],
-    [4.4, 'Update', 'Only the student is updated', 'Rewards become advantages inside the student group, the policy takes one step, and the next task begins.'],
-    [4.8, 'Fast', 'Robota-SD-Fast: a teacher that thinks more', 'Start both from the PEAR checkpoint and skip Stage 1. The teacher thinks at xhigh effort, the student at low. The CoT reward replaces the Perceptual reward. This makes inference fast.'],
-    [4.4, 'Lite', 'Robota-SD-Lite: a teacher that sees more', 'Start from Qwen3.8-27B with Stage 1. The teacher reads simulator truth and the student reads RGB through the same perception harness. The Perceptual reward replaces the CoT reward. This makes training fast.'],
+    [4.4, 'Update', 'Only the student is updated', 'Rewards become advantages inside each student group. The policy takes one step, and the next round begins.'],
+    [4.8, 'Fast', 'Robota-SD-Fast: a teacher that thinks more', 'Both start from the PEAR checkpoint. The teacher thinks at xhigh effort, the student at low. The CoT reward replaces the Perceptual reward.'],
+    [4.4, 'Lite', 'Robota-SD-Lite: a teacher that sees more', 'Both start from Qwen3.8-27B with Stage 1. The teacher reads simulator truth, the student reads RGB. The Perceptual reward replaces the CoT reward.'],
     [2.6, 'All', 'One framework, two uses', 'Change what the teacher is given and which reward terms are plugged in. The loop stays the same.'],
   ];
   const T0 = []; let acc = 0;
@@ -52,12 +52,12 @@
   /* resting place of every part, for a wide and a tall stage */
   const LAY = {
     wide: {
-      W: 1180, H: 600, k: [1.17, 1.22],
+      W: 1180, H: 600, k: [1.07, 1.22], x0: 66, vw: 1048,
       p: { base: [102, 240, 112, 110], teacher: [262, 78, 200, 148], student: [262, 364, 200, 148], init: [310, 243, 104, 104],
         task: [744, 151, 162, 48], perc: [744, 211, 162, 48], traj: [744, 271, 162, 48], cot: [744, 331, 162, 48], boost: [744, 391, 162, 48], update: [958, 240, 122, 110] },
     },
     tall: {
-      W: 360, H: 622, k: [1, 1.03],
+      W: 360, H: 588, k: [1, 1.03], x0: 0, vw: 360,
       p: { base: [96, 10, 168, 46], teacher: [6, 92, 166, 138], student: [188, 92, 166, 138], init: [145, 244, 70, 70],
         task: [6, 392, 166, 46], perc: [188, 392, 166, 46], traj: [6, 446, 166, 46], cot: [188, 446, 166, 46], boost: [6, 500, 166, 46], update: [188, 500, 154, 62] },
     },
@@ -201,7 +201,7 @@
 
     // Stage 1 progress: both runs share one clock, the teacher reaches step 158 first
     const run1 = clamp((t - at(1, 1.5)) / 3.9);
-    const st = Math.min(158, Math.round(158 * run1 / 0.44)), ss = Math.round(162 * run1);
+    const st = Math.min(158, Math.round(158 * run1 / 0.28)), ss = Math.round(162 * run1);
     const frozen = seg(t, at(2, 0.2), at(2, 0.9));
     node.teacher.style.setProperty('--frz', frozen.toFixed(3));
     node.teacher.querySelector('.prog i').style.width = (st / 158 * 100) + '%';
@@ -288,7 +288,7 @@
     return b;
   });
 
-  const F = player('assembly', root, { dur: DUR, draw, label: 'Method assembly', watch: box, margin: '-30% 0px -30% 0px' });
+  const F = player('assembly', root, { dur: DUR, draw, label: 'Method assembly', watch: box, margin: '-30% 0px -30% 0px', fade: box });
 
   // take apart / put together: run the same timeline backwards or forwards at speed
   let tw = 0;
@@ -314,9 +314,9 @@
   RSD.sized(box, w => {
     const kind = w >= 820 ? 'wide' : 'tall';
     if (kind !== name) build(kind);
-    const s = Math.min(kind === 'wide' ? 1.1 : 1.5, w / L.W);
+    const s = Math.min(kind === 'wide' ? 1.15 : 1.5, w / L.vw);
     const cut = kind === 'wide' ? 34 : 0;   // the wide stage has spare room at the top
-    stage.style.transform = `translate(${Math.max(0, (w - L.W * s) / 2)}px,${-cut * s}px) scale(${s})`;
+    stage.style.transform = `translate(${(w - L.vw * s) / 2 - L.x0 * s}px,${-cut * s}px) scale(${s})`;
     box.style.height = (L.H - cut * 1.4) * s + 'px';
     draw.ch = -1; F.draw();
   });
