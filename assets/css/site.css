@@ -53,7 +53,10 @@ p{margin:0}
 .pill.primary{background:var(--g);border-color:var(--g);color:#000}
 .pill[aria-disabled="true"]{opacity:.55;cursor:default}
 .pill small{font-weight:500;opacity:.8}
-@media(max-width:900px){.section-links{display:none}.bar .pill:not(.primary){display:none}.bar .pill.primary{margin-left:auto}}
+a.pill{text-decoration:none}
+a.pill:hover{border-color:var(--g);color:var(--g-text)}
+@media(max-width:900px){.section-links{display:none}.bar .pill.primary{margin-left:auto}}
+@media(max-width:520px){.bar .pill[aria-disabled="true"]{display:none}.bar a.pill{margin-left:auto}}
 
 /* Hero */
 .hero{padding-top:22px}
