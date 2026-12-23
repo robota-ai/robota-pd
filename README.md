@@ -1,6 +1,6 @@
-# robota-sd
+# Robota-PD
 
-Project page of **Robota-SD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Self-Distillation** (NVIDIA).
+Project page of **Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation** (NVIDIA).
 
 https://robota-ai.github.io/robota-sd/
 
@@ -14,7 +14,7 @@ Static site, no build step. The `?v=` codes behind the asset addresses in `index
 - `assets/js/case.js`: side-by-side case player and turn inspector.
 - `assets/js/page.js`: film band, reveal on scroll and the copy button.
 - `assets/data/curves.js`: per-step points of the paper's training-curve figure.
-- `assets/data/cot_training.js`: thinking tokens per turn over the 40 training steps of Robota-SD-Fast.
+- `assets/data/cot_training.js`: thinking tokens per turn over the 40 training steps of Robota-PD-Fast.
 - `assets/data/case.js`: per-turn reasoning, robot state, actions and token counts of the LIBERO-Spatial case (task 6, trial 15).
 - `assets/case/<model>/`: front and wrist camera videos and per-turn keyframes, re-rendered in LIBERO from the logged actions.
 - `assets/img/icon.svg`, `icon-48.png`, `icon-180.png`: the tab and home-screen icon.

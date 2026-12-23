@@ -2,7 +2,7 @@
 (() => {
   const { el, reduce } = RSD;
 
-  // film band: every keyframe of the Robota-SD-Fast case episode, front and wrist camera
+  // film band: every keyframe of the Robota-PD-Fast case episode, front and wrist camera
   const wall = document.querySelector('.film-wall');
   if (wall) {
     const id = i => String(i).padStart(2, '0'), dir = 'assets/case/robota_fast/keyframes/';

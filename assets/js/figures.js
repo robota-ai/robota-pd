@@ -321,7 +321,7 @@
       [0, 'All three runs start together.'],
       [XT, 'The Stage 1 teacher passes 74% training success in about 0.6k GPU-hours. The student and PEAR keep running.'],
       [XH, 'Stage 1 of the student ends. The frozen teacher joins, and Stage 2 goes on from the same student.'],
-      [XEND, 'Training success ends at 70.6% for Robota-SD-Lite and 24.7% for the PEAR reproduction. Mean episode reward ends at 0.91 and 0.25.'],
+      [XEND, 'Training success ends at 70.6% for Robota-PD-Lite and 24.7% for the PEAR reproduction. Mean episode reward ends at 0.91 and 0.25.'],
     ];
     const NAME = { student: 'Student', pear: 'PEAR', teacher: 'Teacher', frozen: 'Teacher' };
     F = player('race', root, {
@@ -329,7 +329,7 @@
       draw(t, me) {
         // one clock for every line: the same number of GPU-hours at every moment
         const x = clamp((t - T0) / RUN) * XEND, fin = seg(t, T0 + RUN + 0.1, T0 + RUN + 0.8);
-        // the counter is the total of Robota-SD-Lite: the student so far plus the Stage 1 teacher
+        // the counter is the total of Robota-PD-Lite: the student so far plus the Stage 1 teacher
         big.textContent = fmt(Math.round((x + Math.min(x, XT)) * 100) * 10); big.classList.toggle('end', x >= XEND);
         let l = lines[0][1]; lines.forEach(q => { if (x >= q[0] - 1e-6) l = q[1]; }); if (!(me && me.back) && say.textContent !== l) say.textContent = l;
         for (const k in S) {

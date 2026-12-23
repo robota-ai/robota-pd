@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Robota-SD</title>
-<meta name="description" content="Robota-SD is self-distillation within a pure RL framework for robot-use agents. Robota-SD-Fast raises low-effort success with 2.5-2.7x fewer thinking tokens. Robota-SD-Lite performs on par with PEAR Stage 1 on LIBERO with over 2.7x less compute, and general capabilities are preserved.">
+<title>Robota-PD</title>
+<meta name="description" content="Robota-PD is privileged distillation within a pure RL framework for robot-use agents. Robota-PD-Fast raises low-effort success with 2.5-2.7x fewer thinking tokens. Robota-PD-Lite performs on par with PEAR Stage 1 on LIBERO with over 2.7x less compute, and general capabilities are preserved.">
 <link rel="canonical" href="https://robota-ai.github.io/robota-sd/">
-<meta property="og:title" content="Robota-SD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Self-Distillation">
-<meta property="og:description" content="Self-distillation within pure RL. 2.5-2.7x fewer thinking tokens at low reasoning effort, over 2.7x less RL compute on LIBERO, and general capabilities preserved.">
+<meta property="og:title" content="Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation">
+<meta property="og:description" content="Privileged distillation within pure RL. 2.5-2.7x fewer thinking tokens at low reasoning effort, over 2.7x less RL compute on LIBERO, and general capabilities preserved.">
 <meta property="og:image" content="https://robota-ai.github.io/robota-sd/assets/fig/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F9F7F2" media="(prefers-color-scheme: light)">
@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/css/site.css?v=09e0f8d4">
+<link rel="stylesheet" href="assets/css/site.css?v=355a56b6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -23,8 +23,8 @@
 
 <nav class="nav" aria-label="Primary">
   <div class="bar">
-    <a class="brand" href="#top" aria-label="Robota-SD home">
-      <img src="assets/img/nvidia.svg" alt="NVIDIA" width="83" height="24"><span class="sep" aria-hidden="true"></span>Robota-SD
+    <a class="brand" href="#top" aria-label="Robota-PD home">
+      <img src="assets/img/nvidia.svg" alt="NVIDIA" width="83" height="24"><span class="sep" aria-hidden="true"></span>Robota-PD
     </a>
     <div class="section-links">
       <a href="#method">Method</a>
@@ -43,30 +43,30 @@
   <div class="hero-card">
     <div class="hero-top">
       <div class="hero-copy">
-        <h1>Robota-SD</h1>
+        <h1>Robota-PD</h1>
         <p class="claim"><span>Inference fast.</span> <span>Training fast.</span></p>
-        <p class="sub">Compressing Reasoning and Accelerating Training in <span class="nb">Robot-Use</span> Agents via <span class="nb">Self-Distillation</span></p>
+        <p class="sub">Compressing Reasoning and Accelerating Training in <span class="nb">Robot-Use</span> Agents via <span class="nb">Privileged Distillation</span></p>
       </div>
       <div class="hero-media">
-        <video autoplay muted loop playsinline preload="metadata" poster="assets/case/robota_fast/keyframes/b05_agentview.jpg" aria-label="Robota-SD-Fast placing the black bowl on the plate in LIBERO-Spatial">
+        <video autoplay muted loop playsinline preload="metadata" poster="assets/case/robota_fast/keyframes/b05_agentview.jpg" aria-label="Robota-PD-Fast placing the black bowl on the plate in LIBERO-Spatial">
           <source src="assets/case/robota_fast/agentview.mp4" type="video/mp4">
         </video>
       </div>
     </div>
     <div class="hero-claims">
       <section class="hc" id="fig-hero-infer" aria-label="Thinking tokens per turn">
-        <div class="hc-h"><span>Robota-SD-Fast</span><span>LIBERO four-suite success</span></div>
+        <div class="hc-h"><span>Robota-PD-Fast</span><span>LIBERO four-suite success</span></div>
         <p class="hc-big"><em>2.5&times;</em> fewer thinking tokens</p>
         <div class="htoks">
-          <div class="htok ours"><span class="n">Robota-SD-Fast<small><b>367</b> tokens a turn</small></span><span class="sq"></span><span class="v">46.3%</span></div>
+          <div class="htok ours"><span class="n">Robota-PD-Fast<small><b>367</b> tokens a turn</small></span><span class="sq"></span><span class="v">46.3%</span></div>
           <div class="htok"><span class="n">PEAR (low)<small><b>923</b> tokens a turn</small></span><span class="sq"></span><span class="v">13.3%</span></div>
         </div>
       </section>
       <section class="hc" id="fig-hero-train" aria-label="Training compute and LIBERO success">
-        <div class="hc-h"><span>Robota-SD-Lite</span><span>LIBERO three-suite success</span></div>
+        <div class="hc-h"><span>Robota-PD-Lite</span><span>LIBERO three-suite success</span></div>
         <p class="hc-big"><em>&gt;2.7&times;</em> less compute than PEAR Stage 1</p>
         <div class="hbars">
-          <div class="hbar ours"><span class="n">Robota-SD-Lite</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="v">72.73%</span></div>
+          <div class="hbar ours"><span class="n">Robota-PD-Lite</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="v">72.73%</span></div>
           <div class="hbar near"><span class="n">PEAR Stage 1, reproduced</span><span class="tr" data-k="4.02"><i></i><b>4k+ H100 GPU-h</b></span><span class="v">17.53%</span></div>
           <div class="hbar"><span class="n">PEAR Stage 1</span><span class="tr"><i></i><b>13k+ H100 GPU-h</b></span><span class="v">73.60%</span></div>
         </div>
@@ -91,14 +91,14 @@
 
   <div class="tldr">
     <span class="tl-k">TL;DR</span>
-    <p><span class="nb">Robota-SD</span> is self-distillation within a <b>pure RL framework</b>. It shortens the thinking of an existing agent, trains a PEAR-style agent faster, and keeps the general capabilities of the base model. A student trains next to a <b>frozen teacher from the same model family</b>, and both start every task from the same simulator state. When the teacher succeeds and the student fails, a <b>Trajectory reward</b> shows the student how the objects should have moved. When the student succeeds and the teacher fails, a <b>Boost</b> makes that update stronger. The teacher acts only through rewards and advantages.</p>
+    <p><span class="nb">Robota-PD</span> is privileged distillation within a <b>pure RL framework</b>. It shortens the thinking of an existing agent, trains a PEAR-style agent faster, and keeps the general capabilities of the base model. A student trains next to a <b>frozen teacher from the same model family</b>. The teacher holds a privilege: xhigh over low reasoning effort, or simulator truth over RGB. Teacher and student start every task from the same simulator state. When the teacher succeeds and the student fails, a <b>Trajectory reward</b> shows the student how the objects should have moved. When the student succeeds and the teacher fails, a <b>Boost</b> makes that update stronger. The teacher acts only through rewards and advantages.</p>
   </div>
 
   <div class="stats" role="group" aria-label="Key results">
-    <div><b>46.3%</b><h3>LIBERO success at low effort</h3><p><span class="nb">Robota-SD-Fast</span> on four suites, up from 13.3% for PEAR (low)</p></div>
-    <div><b>29.3%</b><h3>Zero-shot on RoboDojo</h3><p><span class="nb">Robota-SD-Fast</span>, up from 17.7%, with 2.7&times; fewer thinking tokens</p></div>
-    <div><b>89.0%</b><h3>Text-reasoning average</h3><p><span class="nb">Robota-SD-Lite</span> on four benchmarks, up from 87.2% for the base model</p></div>
-    <div><b>2.85 cm</b><h3>Zero-shot 3D error on real images</h3><p><span class="nb">Robota-SD-Lite</span> on BOP YCB-Video, down from 3.30 cm for PEAR</p></div>
+    <div><b>46.3%</b><h3>LIBERO success at low effort</h3><p><span class="nb">Robota-PD-Fast</span> on four suites, up from 13.3% for PEAR (low)</p></div>
+    <div><b>29.3%</b><h3>Zero-shot on RoboDojo</h3><p><span class="nb">Robota-PD-Fast</span>, up from 17.7%, with 2.7&times; fewer thinking tokens</p></div>
+    <div><b>89.0%</b><h3>Text-reasoning average</h3><p><span class="nb">Robota-PD-Lite</span> on four benchmarks, up from 87.2% for the base model</p></div>
+    <div><b>2.85 cm</b><h3>Zero-shot 3D error on real images</h3><p><span class="nb">Robota-PD-Lite</span> on BOP YCB-Video, down from 3.30 cm for PEAR</p></div>
   </div>
 </header>
 
@@ -107,17 +107,17 @@
     <div class="s-head">
       <span class="eyebrow">Method</span>
       <h2>One training loop, built from swappable parts.</h2>
-      <p class="lede">Watch the framework come together, or pick a step. The last steps swap a few parts to get <span class="nb">Robota-SD-Fast</span> and then <span class="nb">Robota-SD-Lite</span>.</p>
+      <p class="lede">Watch the framework come together, or pick a step. The last steps swap a few parts to get <span class="nb">Robota-PD-Fast</span> and then <span class="nb">Robota-PD-Lite</span>.</p>
     </div>
 
     <div class="card asm" id="fig-assembly">
       <div class="asm-steps" role="group" aria-label="Assembly steps"></div>
       <div class="asm-cap"><h3></h3><p></p></div>
       <div class="asm-box"><div class="asm-stage"></div></div>
-      <noscript><img src="assets/fig/overview_static.webp" alt="Overview of Robota-SD: Stage 1 trains a teacher and a student from the base model, Stage 2 distills with the frozen teacher, and Fast and Lite are two applications." width="1600" height="907"></noscript>
+      <noscript><img src="assets/fig/overview_static.webp" alt="Overview of Robota-PD: a frozen teacher with a privilege, xhigh effort or simulator truth, and a student with low effort or RGB start from the same state. The rewards and the Boost feed the policy update, and only the student is updated." width="1600" height="843"></noscript>
     </div>
 
-    <div class="sub-head"><h3>The two signals a frozen teacher adds</h3></div>
+    <div class="sub-head"><h3>The two signals the privileged teacher adds</h3></div>
     <div class="card lamcard">
       <table class="lam">
         <thead><tr><td></td><th scope="col">Student fails</th><th scope="col">Student succeeds</th></tr></thead>
@@ -143,17 +143,17 @@
       </article>
     </div>
 
-    <div class="sub-head"><h3>Robota-SD-Fast: long thinking has a price</h3></div>
+    <div class="sub-head"><h3>Robota-PD-Fast: long thinking has a price</h3></div>
     <article class="card wide2 rev" id="fig-price">
       <div class="fig-slot"></div>
       <div class="w2-side">
         <p>The <b>CoT reward</b> counts the thinking tokens of every turn. Up to <span class="nb">L<sub>0</sub> = 1,024</span> tokens there is no penalty, so needed reasoning stays. Beyond it the penalty grows until <span class="nb">L<sub>cap</sub> = 3,072</span>.</p>
         <p>A small bonus for short thinking is paid only when the episode succeeds. A success always outranks a failure.</p>
-        <div class="keyrow"><span class="k ours">Robota-SD-Fast, 9 turns</span><span class="k">PEAR (low), 11 turns</span></div>
+        <div class="keyrow"><span class="k ours">Robota-PD-Fast, 9 turns</span><span class="k">PEAR (low), 11 turns</span></div>
       </div>
     </article>
 
-    <div class="sub-head"><h3>Robota-SD-Lite: the model does its own 3D perception</h3></div>
+    <div class="sub-head"><h3>Robota-PD-Lite: the model does its own 3D perception</h3></div>
     <article class="card wide2" id="fig-harness">
       <div class="fig-slot"></div>
       <div class="w2-side">
@@ -167,9 +167,9 @@
 <section id="reasoning">
   <div class="wrap">
     <div class="s-head">
-      <span class="eyebrow">Robota-SD-Fast</span>
+      <span class="eyebrow">Robota-PD-Fast</span>
       <h2>The thinking gets shorter. <span class="nb">The score goes up.</span></h2>
-      <p class="lede"><span class="nb">Robota-SD-Fast</span> starts from PEAR and trains for 40 steps, about 0.2k equivalent H100 GPU-hours. The teacher is the same checkpoint at xhigh effort.</p>
+      <p class="lede"><span class="nb">Robota-PD-Fast</span> starts from PEAR and trains for 40 steps, about 0.2k equivalent H100 GPU-hours. The teacher is the same checkpoint, and xhigh effort is its privilege over the low-effort student.</p>
     </div>
     <div class="card shrink" id="fig-shrink">
       <div class="sh-l">
@@ -183,7 +183,7 @@
     </div>
 
     <div class="card fly" id="fig-fly">
-      <div class="fly-h"><h4>Against PEAR at the same low effort</h4><div class="keyrow"><span class="k ours">Robota-SD-Fast</span><span class="k">PEAR (low)</span></div></div>
+      <div class="fly-h"><h4>Against PEAR at the same low effort</h4><div class="keyrow"><span class="k ours">Robota-PD-Fast</span><span class="k">PEAR (low)</span></div></div>
       <div class="fly-ax"><span>Thinking tokens per turn</span><span></span><span>Task success</span></div>
       <div class="fly-rows"></div>
     </div>
@@ -194,7 +194,7 @@
   <div class="film-wall" aria-hidden="true"></div>
   <div class="wrap">
     <p class="film-t">Nine turns.<br>2.1k thinking tokens.</p>
-    <p class="film-s">One LIBERO-Spatial episode, solved by <span class="nb">Robota-SD-Fast</span> at low effort.</p>
+    <p class="film-s">One LIBERO-Spatial episode, solved by <span class="nb">Robota-PD-Fast</span> at low effort.</p>
   </div>
 </div>
 
@@ -203,7 +203,7 @@
     <div class="s-head">
       <span class="eyebrow">Case study</span>
       <h2>Same episode. Three agents.</h2>
-      <p class="lede">PEAR at xhigh effort succeeds with 17.3k thinking tokens. PEAR at low effort runs out of steps. <span class="nb">Robota-SD-Fast</span> at low effort succeeds with 2.1k, 8.2&times; fewer than PEAR at xhigh. Click any turn to read its reasoning.</p>
+      <p class="lede">PEAR at xhigh effort succeeds with 17.3k thinking tokens. PEAR at low effort runs out of steps. <span class="nb">Robota-PD-Fast</span> at low effort succeeds with 2.1k, 8.2&times; fewer than PEAR at xhigh. Click any turn to read its reasoning.</p>
       <div class="case-task"><span class="muted">Instruction</span><q>pick up the black bowl next to the cookie box and place it on the plate</q></div>
     </div>
 
@@ -273,14 +273,14 @@
 <section id="training" class="ink">
   <div class="wrap">
     <div class="s-head">
-      <span class="eyebrow">Robota-SD-Lite</span>
+      <span class="eyebrow">Robota-PD-Lite</span>
       <h2><span class="nb">Same starting line.</span> <span class="nb">Same clock.</span></h2>
-      <p class="lede">The Stage 1 teacher, the Stage 1 student and our PEAR reproduction start together. <span class="nb">Robota-SD-Lite</span> finishes with 2.9&times; the training success and 3.6&times; the reward of the reproduction.</p>
+      <p class="lede">Simulator truth is the privilege of the <span class="nb">Stage 1</span> teacher over the RGB-only <span class="nb">Stage 1</span> student. Both start together with our PEAR reproduction. <span class="nb">Robota-PD-Lite</span> finishes with 2.9&times; the training success and 3.6&times; the reward of the reproduction.</p>
     </div>
     <div class="race" id="fig-race">
       <div class="race-top">
         <div class="rclock"><b>0</b><span>equivalent H100 GPU-hours, incl. teacher</span></div>
-        <div class="rkey"><span class="ks">Robota-SD-Lite student</span><span class="kt">Robota-SD-Lite teacher</span><span class="kp">PEAR Stage 1, reproduced</span></div>
+        <div class="rkey"><span class="ks">Robota-PD-Lite student</span><span class="kt">Robota-PD-Lite teacher</span><span class="kp">PEAR Stage 1, reproduced</span></div>
       </div>
       <p class="race-say"></p>
       <div class="race-panels">
@@ -291,7 +291,7 @@
 
     <div class="evalc" id="fig-compute">
       <div class="evalc-h"><h3>What the compute buys on the full evaluation</h3><p>LIBERO three-suite success, 1,500 episodes</p></div>
-      <div class="crow ours"><span class="n">Robota-SD-Lite</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="s">72.73%</span></div>
+      <div class="crow ours"><span class="n">Robota-PD-Lite</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="s">72.73%</span></div>
       <div class="crow near"><span class="n">PEAR Stage 1, reproduced</span><span class="tr" data-k="4.02"><i></i><b>4k+ H100 GPU-h</b></span><span class="s">17.53%</span></div>
       <div class="crow"><span class="n">PEAR Stage 1</span><span class="tr"><i></i><b>13k+ H100 GPU-h</b></span><span class="s">73.60%</span></div>
     </div>
@@ -303,7 +303,7 @@
     <div class="s-head">
       <span class="eyebrow">Results</span>
       <h2>Full results.</h2>
-      <p class="lede"><span class="nb">Robota-SD-Lite</span> builds on Qwen3.8-27B and trains with pure RL in simulation.</p>
+      <p class="lede"><span class="nb">Robota-PD-Lite</span> builds on Qwen3.8-27B and trains with pure RL in simulation.</p>
     </div>
 
     <div class="sub-head first"><h3>LIBERO three-suite</h3><span class="muted">success (%), 500 episodes per suite</span></div>
@@ -319,7 +319,7 @@
           <tr><td>PEAR Stage 1</td><td>Black-box</td><td>13k+</td><td>79.60</td><td>87.80</td><td>53.40</td><td>73.60</td></tr>
           <tr><td>PEAR LIBERO-only</td><td>Black-box</td><td>20k+</td><td>85.80</td><td>97.00</td><td>61.40</td><td><b>81.40</b></td></tr>
           <tr><td>PEAR LIBERO-only</td><td>Explicit-self</td><td>20k+</td><td>7.40</td><td>38.40</td><td>18.00</td><td>21.27</td></tr>
-          <tr class="grp"><td colspan="7">Robota-SD-Lite (ours)</td></tr>
+          <tr class="grp"><td colspan="7">Robota-PD-Lite (ours)</td></tr>
           <tr class="ours"><td>Stage 1, teacher</td><td>Explicit-self</td><td>~0.6k</td><td>73.40</td><td>85.80</td><td>56.80</td><td>72.00</td></tr>
           <tr class="ours"><td>Stage 1, student</td><td>Explicit-self</td><td>~2k</td><td>49.60</td><td>48.80</td><td>40.60</td><td>46.33</td></tr>
           <tr class="ours"><td><b>Stage 2</b></td><td>Explicit-self</td><td>4k+</td><td>72.80</td><td>81.40</td><td><b>64.00</b></td><td><b>72.73</b></td></tr>
@@ -336,7 +336,7 @@
         <tbody>
           <tr><td>Qwen3.8-27B Base</td><td>0.7880</td><td>0.8217</td><td>0.8066</td><td>0.7356</td><td>89.8%</td><td>83.8%</td><td><b>0.95</b></td><td>1.72</td><td>1.51</td><td>3.11</td><td>99.8%</td><td>7.94</td></tr>
           <tr><td>PEAR (LIBERO-only)</td><td>0.7756</td><td>0.8096</td><td>0.7965</td><td>0.7207</td><td>91.8%</td><td>85.8%</td><td>1.08</td><td>1.89</td><td>1.57</td><td>3.30</td><td>99.8%</td><td>7.84</td></tr>
-          <tr class="ours"><td><b>Robota-SD-Lite</b></td><td><b>0.7938</b></td><td><b>0.8280</b></td><td><b>0.8102</b></td><td><b>0.7432</b></td><td><b>92.0%</b></td><td><b>86.1%</b></td><td>0.97</td><td><b>1.58</b></td><td><b>1.48</b></td><td><b>2.85</b></td><td><b>100.0%</b></td><td><b>6.96</b></td></tr>
+          <tr class="ours"><td><b>Robota-PD-Lite</b></td><td><b>0.7938</b></td><td><b>0.8280</b></td><td><b>0.8102</b></td><td><b>0.7432</b></td><td><b>92.0%</b></td><td><b>86.1%</b></td><td>0.97</td><td><b>1.58</b></td><td><b>1.48</b></td><td><b>2.85</b></td><td><b>100.0%</b></td><td><b>6.96</b></td></tr>
         </tbody>
       </table>
     </div>
@@ -344,7 +344,7 @@
     <div class="sub-head"><h3>General capabilities are preserved</h3><span class="muted">nine text and multimodal benchmarks, accuracy (%)</span></div>
     <div class="card tablecard">
       <table class="t">
-        <thead><tr><th>Benchmark</th><th>Qwen3.8-27B</th><th>PEAR</th><th>Robota-SD-Lite</th></tr></thead>
+        <thead><tr><th>Benchmark</th><th>Qwen3.8-27B</th><th>PEAR</th><th>Robota-PD-Lite</th></tr></thead>
         <tbody>
           <tr class="grp"><td colspan="4">Text reasoning</td></tr>
           <tr><td>AIME 2024</td><td>98.3</td><td>98.5</td><td><b>100.0</b></td></tr>
@@ -368,9 +368,9 @@
 <section id="cite">
   <div class="wrap">
     <div class="s-head bib-head"><h2>Citation</h2><button class="chip copy" type="button" hidden>Copy BibTeX</button></div>
-    <pre class="card bib" tabindex="0">@misc{wu2026robotasd,
-  title  = {Robota-SD: Compressing Reasoning and Accelerating Training in
-            Robot-Use Agents via Self-Distillation},
+    <pre class="card bib" tabindex="0">@misc{wu2026robotapd,
+  title  = {Robota-PD: Compressing Reasoning and Accelerating Training in
+            Robot-Use Agents via Privileged Distillation},
   author = {Wu, Peiran and Liu, Yunze and Wang, Jing and Ge, Haonan and
             Gu, Yuchao and Cao, Jin and Liu, Yunong and Zhang, Zhuoyang and
             He, Wenkun and Wu, Yecheng and Niu, Dantong and Dong, Zhen and
@@ -384,17 +384,17 @@
 
 <footer>
   <div class="wrap">
-    <span>Robota-SD, NVIDIA</span>
+    <span>Robota-PD, NVIDIA</span>
   </div>
 </footer>
 
 <script src="assets/data/curves.js?v=173b3e70" defer></script>
-<script src="assets/data/cot_training.js?v=be0e02a6" defer></script>
-<script src="assets/data/case.js?v=40c325f3" defer></script>
+<script src="assets/data/cot_training.js?v=21bd8d72" defer></script>
+<script src="assets/data/case.js?v=21b37aab" defer></script>
 <script src="assets/js/engine.js?v=ee687b6e" defer></script>
-<script src="assets/js/assembly.js?v=1ae1f5e1" defer></script>
-<script src="assets/js/figures.js?v=8da49275" defer></script>
+<script src="assets/js/assembly.js?v=675844fb" defer></script>
+<script src="assets/js/figures.js?v=9349397c" defer></script>
 <script src="assets/js/case.js?v=5518bbb8" defer></script>
-<script src="assets/js/page.js?v=8549a099" defer></script>
+<script src="assets/js/page.js?v=63637e45" defer></script>
 </body>
 </html>

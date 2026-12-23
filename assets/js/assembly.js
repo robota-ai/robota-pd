@@ -21,16 +21,16 @@
 
   /* chapters: [length in seconds, short name, title, text] */
   const CH = [
-    [4.0, 'Parts', 'The parts', 'A base model, a teacher, a student, four rewards, a Boost and one policy update.'],
-    [7.0, 'Stage 1', 'Two separate runs', 'Teacher and student train separately from the same base model. The teacher sees simulator truth. The student sees RGB only.'],
+    [4.0, 'Parts', 'The parts', 'A base model, a privileged teacher, a student, four rewards, a Boost and one policy update.'],
+    [7.0, 'Stage 1', 'Two separate runs', 'Teacher and student train separately from the same base model. The teacher is privileged with simulator truth. The student sees RGB only.'],
     [5.4, 'Freeze', 'Stage 2: freeze the teacher', 'The teacher stops changing. The student keeps training, and both start every task from the same state.'],
     [6.2, 'Roll out', 'Eight against eight', 'Every task runs 8 student and 8 teacher rollouts. The student learns from its own rollouts and is compared with the teacher.'],
     [6.4, 'Trajectory', 'Teacher succeeds, student fails', 'Each failed student rollout is scored by how close its object motion came to the best-\u2060aligned successful teacher rollout.'],
     [5.8, 'Boost', 'Student succeeds, every teacher fails', 'The Boost raises the advantage of that success, so the student can keep going past its teacher.'],
     [5.6, 'Update', 'Only the student is updated', 'Rewards become advantages inside each student group. The policy takes one step, and the next round begins.'],
-    [7.0, 'Fast', 'Robota-SD-Fast: a teacher that thinks more', 'Both start from the PEAR checkpoint. The teacher thinks at xhigh effort, the student at low. The CoT reward replaces the Perceptual reward.'],
-    [7.0, 'Lite', 'Robota-SD-Lite: a teacher that sees more', 'Both start Stage 1 from Qwen3.8-27B. The teacher sees simulator truth, the student RGB. The Perceptual reward replaces the CoT reward.'],
-    [3.6, 'All', 'One framework, two uses', 'Change what the teacher is given and which reward terms are plugged in. The loop stays the same.'],
+    [7.0, 'Fast', 'Robota-PD-Fast: a teacher that thinks more', 'The privilege is xhigh over low effort. Both start from the PEAR checkpoint, and the CoT reward replaces the Perceptual reward.'],
+    [7.0, 'Lite', 'Robota-PD-Lite: a teacher that sees more', 'The privilege is simulator truth over RGB. Both start Stage 1 from Qwen3.8-27B, and the Perceptual reward replaces the CoT reward.'],
+    [3.6, 'All', 'One framework, two uses', 'Change the privilege of the teacher and the reward terms that are plugged in. The loop stays the same.'],
   ];
   const T0 = []; let acc = 0;
   CH.forEach(c => { T0.push(acc); acc += c[0]; });
@@ -39,8 +39,8 @@
 
   const PART = {
     base: { cls: 'p-base', html: `${ICON.base}<b>Base model</b><small class="v"></small>`, rot: -3 },
-    teacher: { cls: 'p-pol p-t', html: `<div class="ph"><span class="ico">${ICON.teacher}</span><b>Teacher</b><i class="sym">&pi;<sub>T</sub></i></div><span class="chip2"></span><div class="stat"><span class="st"></span></div><div class="prog"><i></i></div><span class="frz">${ICON.snow}</span>`, rot: 2 },
-    student: { cls: 'p-pol p-s', html: `<div class="ph"><span class="ico">${ICON.student}</span><b>Student</b><i class="sym">&pi;<sub>&theta;</sub></i></div><span class="chip2"></span><div class="stat"><span class="st"></span></div><div class="prog"><i></i></div>`, rot: -2 },
+    teacher: { cls: 'p-pol p-t', html: `<div class="ph"><span class="ico">${ICON.teacher}</span><b>Teacher</b><i class="sym">&pi;<sub>T</sub></i></div><small class="pv">privilege</small><span class="chip2"></span><div class="stat"><span class="st"></span></div><div class="prog"><i></i></div><span class="frz">${ICON.snow}</span>`, rot: 2 },
+    student: { cls: 'p-pol p-s', html: `<div class="ph"><span class="ico">${ICON.student}</span><b>Student</b><i class="sym">&pi;<sub>&theta;</sub></i></div><small class="pv">deploys with</small><span class="chip2"></span><div class="stat"><span class="st"></span></div><div class="prog"><i></i></div>`, rot: -2 },
     init: { cls: 'p-init', html: `<img src="assets/fig/scene_start.webp" alt="" width="768" height="768"><span>same start</span>`, rot: 3 },
     task: { cls: 'p-rew', html: `${ICON.task}<span><b>Task</b><small>success, 0 or 1</small></span>`, rot: 2 },
     perc: { cls: 'p-rew', html: `${ICON.perc}<span><b>Perceptual</b><small>3D picks vs. truth</small></span><em>Lite</em>`, rot: -2 },
@@ -208,7 +208,7 @@
     node.student.querySelector('.prog i').style.width = (ss / 162 * 100) + '%';
     const pr = 1 - seg(t, at(2), at(2, 0.5));
     [node.teacher, node.student].forEach(n => { n.querySelector('.prog').style.opacity = run1 > 0 ? pr : 0; });
-    text(node.teacher.querySelector('.st'), t < at(1, 1.2) ? 'privileged input' : t < at(2, 0.35) ? `Stage 1, step ${st} of 158` : 'frozen, no gradient');
+    text(node.teacher.querySelector('.st'), t < at(1, 1.2) ? 'trains in Stage 1' : t < at(2, 0.35) ? `Stage 1, step ${st} of 158` : 'frozen, no gradient');
     text(node.student.querySelector('.st'), t < at(1, 1.2) ? 'trainable' : t < at(2, 0.35) ? `Stage 1, step ${ss} of 162` : 'keeps training');
     const chip = (n, lite, fast, all) => {
       const s = t < at(7, 0.3) ? lite : t < at(8, 0.3) ? fast : t < at(9, 0.2) ? lite : all;
