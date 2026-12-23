@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/css/site.css?v=355a56b6">
+<link rel="stylesheet" href="assets/css/site.css?v=546d4b23">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -67,7 +67,7 @@
         <p class="hc-big"><em>&gt;2.7&times;</em> less compute than PEAR Stage 1</p>
         <div class="hbars">
           <div class="hbar ours"><span class="n">Robota-PD-Lite</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="v">72.73%</span></div>
-          <div class="hbar near"><span class="n">PEAR Stage 1, reproduced</span><span class="tr" data-k="4.02"><i></i><b>4k+ H100 GPU-h</b></span><span class="v">28.40%</span></div>
+          <div class="hbar near"><span class="n">PEAR Stage 1, reproduced</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="v">33.87%</span></div>
           <div class="hbar"><span class="n">PEAR Stage 1</span><span class="tr"><i></i><b>13k+ H100 GPU-h</b></span><span class="v">73.60%</span></div>
         </div>
       </section>
@@ -275,7 +275,7 @@
     <div class="s-head">
       <span class="eyebrow">Robota-PD-Lite</span>
       <h2><span class="nb">Same starting line.</span> <span class="nb">Same clock.</span></h2>
-      <p class="lede">Simulator truth is the privilege of the <span class="nb">Stage 1</span> teacher over the RGB-only <span class="nb">Stage 1</span> student. Both start together with our PEAR reproduction. <span class="nb">Robota-PD-Lite</span> finishes with 2.9&times; the training success and 3.6&times; the reward of the reproduction.</p>
+      <p class="lede">Simulator truth is the privilege of the <span class="nb">Stage 1</span> teacher over the RGB-only <span class="nb">Stage 1</span> student. Both start together with our PEAR reproduction. <span class="nb">Robota-PD-Lite</span> finishes with 2.0&times; the training success and 2.6&times; the reward of the reproduction, at the same compute of about 4.7k GPU-hours.</p>
     </div>
     <div class="race" id="fig-race">
       <div class="race-top">
@@ -292,7 +292,7 @@
     <div class="evalc" id="fig-compute">
       <div class="evalc-h"><h3>What the compute buys on the full evaluation</h3><p>LIBERO three-suite success, 1,500 episodes</p></div>
       <div class="crow ours"><span class="n">Robota-PD-Lite</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="s">72.73%</span></div>
-      <div class="crow near"><span class="n">PEAR Stage 1, reproduced</span><span class="tr" data-k="4.02"><i></i><b>4k+ H100 GPU-h</b></span><span class="s">28.40%</span></div>
+      <div class="crow near"><span class="n">PEAR Stage 1, reproduced</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="s">33.87%</span></div>
       <div class="crow"><span class="n">PEAR Stage 1</span><span class="tr"><i></i><b>13k+ H100 GPU-h</b></span><span class="s">73.60%</span></div>
     </div>
   </div>
@@ -315,7 +315,7 @@
           <tr><td>Qwen3.8-27B Base</td><td>Black-box</td><td>0</td><td>1.20</td><td>1.80</td><td>2.80</td><td>1.93</td></tr>
           <tr><td>Qwen3.8-27B Base</td><td>Explicit-self</td><td>0</td><td>6.20</td><td>11.80</td><td>14.40</td><td>10.80</td></tr>
           <tr class="grp"><td colspan="7">Black-box RL baselines</td></tr>
-          <tr><td>PEAR Stage 1, reproduced</td><td>Black-box</td><td>4k+</td><td>33.20</td><td>24.40</td><td>27.60</td><td>28.40</td></tr>
+          <tr><td>PEAR Stage 1, reproduced</td><td>Black-box</td><td>4k+</td><td>39.20</td><td>30.00</td><td>32.40</td><td>33.87</td></tr>
           <tr><td>PEAR Stage 1</td><td>Black-box</td><td>13k+</td><td>79.60</td><td>87.80</td><td>53.40</td><td>73.60</td></tr>
           <tr><td>PEAR LIBERO-only</td><td>Black-box</td><td>20k+</td><td>85.80</td><td>97.00</td><td>61.40</td><td><b>81.40</b></td></tr>
           <tr><td>PEAR LIBERO-only</td><td>Explicit-self</td><td>20k+</td><td>7.40</td><td>38.40</td><td>18.00</td><td>21.27</td></tr>
@@ -388,12 +388,12 @@
   </div>
 </footer>
 
-<script src="assets/data/curves.js?v=173b3e70" defer></script>
+<script src="assets/data/curves.js?v=7a08458c" defer></script>
 <script src="assets/data/cot_training.js?v=21bd8d72" defer></script>
 <script src="assets/data/case.js?v=21b37aab" defer></script>
 <script src="assets/js/engine.js?v=ee687b6e" defer></script>
 <script src="assets/js/assembly.js?v=675844fb" defer></script>
-<script src="assets/js/figures.js?v=9349397c" defer></script>
+<script src="assets/js/figures.js?v=28932cdf" defer></script>
 <script src="assets/js/case.js?v=5518bbb8" defer></script>
 <script src="assets/js/page.js?v=63637e45" defer></script>
 </body>

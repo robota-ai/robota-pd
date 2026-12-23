@@ -271,7 +271,7 @@
     const root = $('#fig-race'), slots = $$('.fig-slot', root), big = $('.rclock b', root), say = $('.race-say', root);
     const ema = y => { const o = [y[0]]; for (let i = 1; i < y.length; i++) o.push(C.alpha * y[i] + (1 - C.alpha) * o[i - 1]); return o; };
     const end = a => a[a.length - 1];
-    const XEND = Math.max(end(C.student2.x), end(C.pear.x)), XT = end(C.teacher.x), XH = C.stage2_x, DOM = 4.27;
+    const XEND = Math.max(end(C.student2.x), end(C.pear.x)), XT = end(C.teacher.x), XH = C.stage2_x, XS = end(C.student2.x), DOM = 4.86;
     const S = {};
     const lineAt = (x, y, q) => { if (q <= x[0]) return y[0]; if (q >= end(x)) return end(y); let a = 0, b = x.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (x[m] <= q) a = m; else b = m; } return lerp(y[a], y[b], (q - x[a]) / (x[b] - x[a])); };
     let F;
@@ -284,14 +284,14 @@
       const X = v => m.l + v / DOM * (w - m.l - m.r), Y = v => m.t + (1 - v / top) * (H - m.t - m.b);
       const s = svg('svg', { width: w, height: H, viewBox: `0 0 ${w} ${H}`, class: 'chart', role: 'img', 'aria-label': (sr ? 'Training success' : 'Training reward') + ' against equivalent H100 GPU-hours' }, slot);
       const id = 'clip-' + k, cr = svg('rect', { x: 0, y: 0, width: 0, height: H }, svg('clipPath', { id }, svg('defs', {}, s)));
-      const band = svg('rect', { x: X(XH), y: m.t, width: X(DOM) - X(XH), height: H - m.t - m.b, class: 'band2' }, s);
+      const band = svg('rect', { x: X(XH), y: m.t, width: X(XS) - X(XH), height: H - m.t - m.b, class: 'band2' }, s);
       (sr ? [0, 25, 50, 75, 100] : [0, 0.25, 0.5, 0.75, 1]).forEach(v => {
         svg('line', { x1: m.l, x2: X(DOM), y1: Y(v), y2: Y(v), class: v ? 'grid' : 'axis' }, s);
         svg('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', class: 'tick' }, s, sr ? v + '%' : v ? v.toFixed(2) : '0');
       });
       [0, 1, 2, 3, 4].forEach(v => svg('text', { x: X(v), y: H - 33, 'text-anchor': 'middle', class: 'tick' }, s, v ? v + 'k' : '0'));
       svg('text', { x: X(DOM / 2), y: H - 8, 'text-anchor': 'middle', class: 'tick' }, s, 'equivalent H100 GPU-hours');
-      const st = [[XH / 2, 'Stage 1'], [(XH + DOM) / 2, 'Stage 2']].map(([v, n]) => svg('text', { x: X(v), y: 18, 'text-anchor': 'middle', class: 'stage' }, s, n));
+      const st = [[XH / 2, 'Stage 1'], [(XH + XS) / 2, 'Stage 2']].map(([v, n]) => svg('text', { x: X(v), y: 18, 'text-anchor': 'middle', class: 'stage' }, s, n));
       const div = svg('line', { x1: X(XH), x2: X(XH), y1: m.t, y2: H - m.b, class: 'divider' }, s);
       const g = svg('g', { 'clip-path': `url(#${id})` }, s);
       const P = (x, y) => poly(x.map((v, i) => [X(v), Y(y[i])]));
@@ -309,11 +309,13 @@
       svg('text', { x: X(0) + 6 - p0[0], y: Y(Math.max(...C.teacher[k])) - 9 - p0[1] }, mark, 'teacher, 0.6k');
       const join = svg('circle', { cx: p1[0], cy: p1[1], r: 6, class: 'join' }, s);
       const xr = svg('g', { class: 'ratio' }, s), xb = X(XEND) + 14, ya = Y(end(E.s2[1])), yb = Y(end(E.pear[1]));
-      svg('path', { d: `M${xb - 5} ${ya + 20}H${xb}V${yb - 16}H${xb - 5}` }, xr); svg('text', { x: xb + 8, y: (ya + yb) / 2 + 8 }, xr, sr ? '2.9\u00d7' : '3.6\u00d7');
+      svg('path', { d: `M${xb - 5} ${ya + 20}H${xb}V${yb - 16}H${xb - 5}` }, xr); svg('text', { x: xb + 8, y: (ya + yb) / 2 + 8 }, xr, sr ? '2.0\u00d7' : '2.6\u00d7');
+      // once Robota-PD-Lite is done, its final level is carried on to the label
+      const hold = svg('line', { x1: X(XS), x2: X(XS), y1: ya, y2: ya, class: 'hold' }, s);
       const now = svg('line', { y1: m.t, y2: H - m.b, class: 'now' }, s);
       const heads = {};
       ['pear', 'teacher', 'frozen', 'student'].forEach(c => { if (c !== 'frozen' || sr) heads[c] = { d: svg('circle', { r: 5, class: 'hd ' + c }, s), t: svg('text', { class: 'hl ' + c }, s) }; });
-      S[k] = { X, Y, cr, div, band, st, arc, mark, join, heads, xr, now, E, sr, narrow };
+      S[k] = { X, Y, cr, div, band, st, arc, mark, join, heads, xr, now, hold, E, sr, narrow };
       if (F) F.draw();
     }));
 
@@ -321,7 +323,8 @@
       [0, 'All three runs start together.'],
       [XT, 'The Stage 1 teacher passes 74% training success in about 0.6k GPU-hours. The student and PEAR keep running.'],
       [XH, 'Stage 1 of the student ends. The frozen teacher joins, and Stage 2 goes on from the same student.'],
-      [XEND, 'Training success ends at 70.6% for Robota-PD-Lite and 24.7% for the PEAR reproduction. Mean episode reward ends at 0.91 and 0.25.'],
+      [XS, 'Robota-PD-Lite is done after about 4.7k GPU-hours, teacher included. The PEAR reproduction runs on to the same total.'],
+      [XEND, 'Training success ends at 70.6% for Robota-PD-Lite and 35.1% for the PEAR reproduction. Mean episode reward ends at 0.91 and 0.35.'],
     ];
     const NAME = { student: 'Student', pear: 'PEAR', teacher: 'Teacher', frozen: 'Teacher' };
     F = player('race', root, {
@@ -330,11 +333,12 @@
         // one clock for every line: the same number of GPU-hours at every moment
         const x = clamp((t - T0) / RUN) * XEND, fin = seg(t, T0 + RUN + 0.1, T0 + RUN + 0.8);
         // the counter is the total of Robota-PD-Lite: the student so far plus the Stage 1 teacher
-        big.textContent = fmt(Math.round((x + Math.min(x, XT)) * 100) * 10); big.classList.toggle('end', x >= XEND);
+        big.textContent = fmt(Math.round((Math.min(x, XS) + Math.min(x, XT)) * 100) * 10); big.classList.toggle('end', x >= XEND);
         let l = lines[0][1]; lines.forEach(q => { if (x >= q[0] - 1e-6) l = q[1]; }); if (!(me && me.back) && say.textContent !== l) say.textContent = l;
         for (const k in S) {
           const s = S[k], E = s.E, px = s.X(x);
           set(s.cr, { width: px + 0.5 }); set(s.now, { x1: px, x2: px }); s.now.style.opacity = 0.5 * clamp((t - T0) * 4) * (1 - fin);
+          set(s.hold, { x2: Math.max(px, s.X(XS)) }); s.hold.style.opacity = x > XS ? 1 : 0;
           const h2 = clamp((x - XH) / 0.12), ap = clamp((x - (XH - 0.42)) / 0.42);
           s.div.style.opacity = lerp(0.3, 1, h2); s.band.style.opacity = h2;
           s.st[0].classList.toggle('on', x < XH); s.st[1].classList.toggle('on', x >= XH);
@@ -352,7 +356,7 @@
             const h = s.heads[c], v = q[c], vis = v != null;
             h.d.style.opacity = h.t.style.opacity = vis ? 1 : 0;
             if (!vis) continue;
-            const hx = c === 'pear' ? Math.min(px, s.X(end(E.pear[0]))) : px, hy = s.Y(v);
+            const hx = Math.min(px, s.X(c === 'pear' ? end(E.pear[0]) : XS)), hy = s.Y(v);
             set(h.d, { cx: hx, cy: hy });
             h.t.textContent = (s.narrow ? '' : NAME[c] + ' ') + (s.sr ? v.toFixed(1) + '%' : v.toFixed(2));
             L.push({ n: h.t, y: hy, x: px + 10, w: c === 'student' ? 1 : 0 });
