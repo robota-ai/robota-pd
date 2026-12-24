@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/css/site.css?v=546d4b23">
+<link rel="stylesheet" href="assets/css/site.css?v=dbbc2b32">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -106,18 +106,22 @@
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">Method</span>
-      <h2>One training loop, built from swappable parts.</h2>
-      <p class="lede">Watch the framework come together, or pick a step. The last steps swap a few parts to get <span class="nb">Robota-PD-Fast</span> and then <span class="nb">Robota-PD-Lite</span>.</p>
+      <h2>One algorithm. <span class="nb">Two uses.</span></h2>
+      <p class="lede">Privileged distillation is the loop they share. <span class="nb">Robota-PD-Fast</span> uses it to shorten the thinking of an existing agent, <span class="nb">Robota-PD-Lite</span> to train a new one faster.</p>
     </div>
 
-    <div class="card asm" id="fig-assembly">
-      <div class="asm-steps" role="group" aria-label="Assembly steps"></div>
-      <div class="asm-cap"><h3></h3><p></p></div>
-      <div class="asm-box"><div class="asm-stage"></div></div>
-      <noscript><img src="assets/fig/overview_static.webp" alt="Overview of Robota-PD: a frozen teacher with a privilege, xhigh effort or simulator truth, and a student with low effort or RGB start from the same state. The rewards and the Boost feed the policy update, and only the student is updated." width="1600" height="843"></noscript>
+    <div class="sub-head m-head">
+      <span class="num" aria-hidden="true">1</span><h3>The PD algorithm</h3>
+      <p>PD stands for privileged distillation. A student trains next to a frozen teacher that can think longer or see more. Where their results differ, the student gets an extra signal.</p>
+    </div>
+    <div class="card mf" id="fig-pd">
+      <div class="mf-steps" role="group" aria-label="Steps of the PD algorithm"></div>
+      <div class="mf-cap"></div>
+      <div class="mf-box"><div class="mf-stage" role="img" aria-label="Training loop of privileged distillation. From the same start, a frozen teacher with a privilege and a student without it do eight rollouts each. The rewards of the student rollouts become advantages, and one policy update changes only the student. The Trajectory reward enters at the rewards, the Boost at the advantages."></div></div>
+      <noscript><p>From the same start, a frozen teacher with a privilege and a student without it do 8 rollouts each. A failed student rollout earns a Trajectory reward when a teacher succeeds. A student success earns a Boost when every teacher fails. The rewards become advantages, one policy update changes only the student, and the loop goes round.</p></noscript>
     </div>
 
-    <div class="sub-head"><h3>The two signals the privileged teacher adds</h3></div>
+    <div class="sub-head minor"><h4>The two signals the privileged teacher adds</h4></div>
     <div class="card lamcard">
       <table class="lam">
         <thead><tr><td></td><th scope="col">Student fails</th><th scope="col">Student succeeds</th></tr></thead>
@@ -143,7 +147,18 @@
       </article>
     </div>
 
-    <div class="sub-head"><h3>Robota-PD-Fast: long thinking has a price</h3></div>
+    <div class="sub-head m-head">
+      <span class="num" aria-hidden="true">2</span><h3>Robota-PD-Fast: <span class="nb">shorter thinking</span></h3>
+      <p>The privilege is xhigh over low reasoning effort. The student learns to solve the tasks at low effort, and a CoT reward puts a price on every long turn.</p>
+    </div>
+    <div class="card mf" id="fig-fast">
+      <div class="mf-steps" role="group" aria-label="Steps of Robota-PD-Fast"></div>
+      <div class="mf-cap"></div>
+      <div class="mf-box"><div class="mf-stage" role="img" aria-label="Robota-PD-Fast. Teacher and student start from the PEAR checkpoint. The frozen teacher thinks at xhigh effort, the student at low effort. With the CoT reward, an average student turn falls from 764 to 340 thinking tokens in 40 training steps, and LIBERO four-suite success at low effort rises from 13.3% to 46.3%."></div></div>
+      <noscript><p>Teacher and student both start from the PEAR checkpoint. The frozen teacher thinks at xhigh effort, the student at low effort. The CoT reward takes the place of the Perceptual reward. Over 40 training steps an average student turn falls from 764 to 340 thinking tokens, and LIBERO four-suite success at low effort rises from 13.3% to 46.3%.</p></noscript>
+    </div>
+
+    <div class="sub-head minor"><h4>Long thinking has a price</h4></div>
     <article class="card wide2 rev" id="fig-price">
       <div class="fig-slot"></div>
       <div class="w2-side">
@@ -153,7 +168,18 @@
       </div>
     </article>
 
-    <div class="sub-head"><h3>Robota-PD-Lite: the model does its own 3D perception</h3></div>
+    <div class="sub-head m-head">
+      <span class="num" aria-hidden="true">3</span><h3>Robota-PD-Lite: <span class="nb">two-stage training</span></h3>
+      <p>The privilege is simulator truth over RGB. First teacher and student train separately. Then the teacher is frozen, and the student goes on against it.</p>
+    </div>
+    <div class="card mf" id="fig-stages">
+      <div class="mf-steps" role="group" aria-label="Steps of the two-stage training"></div>
+      <div class="mf-cap"></div>
+      <div class="mf-box"><div class="mf-stage" role="img" aria-label="Two-stage training of Robota-PD-Lite, from left to right. Stage 1: teacher and student train separately from Qwen3.8-27B, the teacher with simulator truth for 158 steps and 0.6k GPU-hours, the student from RGB for 162 steps and 2k GPU-hours. Stage 2: the teacher is frozen and the student trains against it for 219 steps, 4.7k GPU-hours in total. The student then works alone from RGB."></div></div>
+      <noscript><p>Stage 1: teacher and student train separately from Qwen3.8-27B, the teacher with simulator truth for 158 steps and 0.6k GPU-hours, the student from RGB for 162 steps and 2k GPU-hours. Stage 2: the teacher is frozen, and the student goes on against it for 219 steps. After about 4.7k GPU-hours in total, the student works alone from RGB.</p></noscript>
+    </div>
+
+    <div class="sub-head minor"><h4>The model does its own 3D perception</h4></div>
     <article class="card wide2" id="fig-harness">
       <div class="fig-slot"></div>
       <div class="w2-side">
@@ -392,7 +418,7 @@
 <script src="assets/data/cot_training.js?v=21bd8d72" defer></script>
 <script src="assets/data/case.js?v=21b37aab" defer></script>
 <script src="assets/js/engine.js?v=ee687b6e" defer></script>
-<script src="assets/js/assembly.js?v=675844fb" defer></script>
+<script src="assets/js/method.js?v=eda01b77" defer></script>
 <script src="assets/js/figures.js?v=28932cdf" defer></script>
 <script src="assets/js/case.js?v=5518bbb8" defer></script>
 <script src="assets/js/page.js?v=63637e45" defer></script>
