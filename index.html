@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/css/site.css?v=c9e38b04">
+<link rel="stylesheet" href="assets/css/site.css?v=5e0c3f8d">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -353,6 +353,49 @@
       </table>
     </div>
 
+    <div class="sub-head"><h3>LIBERO four-suite</h3><span class="muted">success (%), 500 episodes per suite, &dagger; official Stage 1 weights</span></div>
+    <div class="card tablecard">
+      <table class="t">
+        <thead><tr><th>Model</th><th>Perception</th><th>Eq. H100 GPU-h</th><th>Spatial</th><th>Object</th><th>Goal</th><th>Long</th><th>Overall</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="8">Trained on three suites, zero-shot on LIBERO-Long</td></tr>
+          <tr><td>PEAR LIBERO-only<sup>&dagger;</sup></td><td>Black-box</td><td>13k+</td><td>79.6</td><td>87.8</td><td>53.4</td><td>38.6</td><td>64.9</td></tr>
+          <tr class="ours"><td>Robota-PD-Lite, three-suite</td><td>Explicit-self</td><td>4k+</td><td>72.8</td><td>81.4</td><td>64.0</td><td>33.4</td><td>62.9</td></tr>
+          <tr class="grp"><td colspan="8">Trained on all four suites</td></tr>
+          <tr><td>PEAR LIBERO-only</td><td>Black-box</td><td>20k+</td><td>85.8</td><td>97.0</td><td>61.4</td><td>53.2</td><td><b>74.4</b></td></tr>
+          <tr class="ours"><td><b>Robota-PD-Lite, four-suite</b></td><td>Explicit-self</td><td>6k+</td><td>77.0</td><td>91.0</td><td><b>69.0</b></td><td>48.0</td><td><b>71.3</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-head"><h3>Robustness under perturbation</h3><span class="muted">success (%), 10,029 episodes on LIBERO-Plus, 7,999 on LIBERO-Pro</span></div>
+    <div class="card rob" id="fig-robust">
+      <div class="keyrow"><span class="pe"><i></i>PEAR LIBERO-only, 20k+ GPU-h</span><span class="us"><i></i>Robota-PD-Lite, four-suite, 6k+ GPU-h</span></div>
+      <div class="rob-g">
+        <div class="rob-c">
+          <h4>Overall <small>and the drop from clean LIBERO</small></h4>
+          <div class="rrow"><span class="n">LIBERO</span><div><span class="rb pe" style="--v:74.4"><i></i><b>74.4</b></span><span class="rb us" style="--v:71.3"><i></i><b>71.3</b></span></div></div>
+          <div class="rrow"><span class="n">LIBERO-Plus</span><div><span class="rb pe" style="--v:62.2"><i></i><b>62.2</b><em>&minus;12.2</em></span><span class="rb us" style="--v:61.3"><i></i><b>61.3</b><em>&minus;10.0</em></span></div></div>
+          <div class="rrow"><span class="n">LIBERO-Pro</span><div><span class="rb pe" style="--v:62.1"><i></i><b>62.1</b><em>&minus;12.3</em></span><span class="rb us" style="--v:61.7"><i></i><b>61.7</b><em>&minus;9.6</em></span></div></div>
+          <h4>LIBERO-Pro <small>four perturbation types</small></h4>
+          <div class="rrow"><span class="n">Task</span><div><span class="rb pe" style="--v:57.4"><i></i><b>57.4</b></span><span class="rb us" style="--v:62.0"><i></i><b>62.0</b><em>+4.6</em></span></div></div>
+          <div class="rrow"><span class="n">Position</span><div><span class="rb pe" style="--v:57.5"><i></i><b>57.5</b></span><span class="rb us" style="--v:58.4"><i></i><b>58.4</b><em>+0.9</em></span></div></div>
+          <div class="rrow"><span class="n">Semantic</span><div><span class="rb pe" style="--v:73.3"><i></i><b>73.3</b></span><span class="rb us" style="--v:70.8"><i></i><b>70.8</b></span></div></div>
+          <div class="rrow"><span class="n">Object</span><div><span class="rb pe" style="--v:60.2"><i></i><b>60.2</b></span><span class="rb us" style="--v:55.7"><i></i><b>55.7</b></span></div></div>
+        </div>
+        <div class="rob-c">
+          <h4>LIBERO-Plus <small>seven perturbation dimensions</small></h4>
+          <div class="rrow"><span class="n">Background</span><div><span class="rb pe" style="--v:70.8"><i></i><b>70.8</b></span><span class="rb us" style="--v:65.6"><i></i><b>65.6</b></span></div></div>
+          <div class="rrow"><span class="n">Lighting</span><div><span class="rb pe" style="--v:69.8"><i></i><b>69.8</b></span><span class="rb us" style="--v:63.3"><i></i><b>63.3</b></span></div></div>
+          <div class="rrow"><span class="n">Language</span><div><span class="rb pe" style="--v:68.4"><i></i><b>68.4</b></span><span class="rb us" style="--v:65.0"><i></i><b>65.0</b></span></div></div>
+          <div class="rrow"><span class="n">Camera</span><div><span class="rb pe" style="--v:67.5"><i></i><b>67.5</b></span><span class="rb us" style="--v:65.6"><i></i><b>65.6</b></span></div></div>
+          <div class="rrow"><span class="n">Layout</span><div><span class="rb pe" style="--v:65.4"><i></i><b>65.4</b></span><span class="rb us" style="--v:64.2"><i></i><b>64.2</b></span></div></div>
+          <div class="rrow"><span class="n">Noise</span><div><span class="rb pe" style="--v:60.0"><i></i><b>60.0</b></span><span class="rb us" style="--v:46.0"><i></i><b>46.0</b></span></div></div>
+          <div class="rrow"><span class="n">Initial state</span><div><span class="rb pe" style="--v:37.9"><i></i><b>37.9</b></span><span class="rb us" style="--v:61.7"><i></i><b>61.7</b><em>+23.8</em></span></div></div>
+        </div>
+      </div>
+    </div>
+
     <div class="sub-head"><h3>Zero-shot 3D perception on real images</h3><span class="muted">BOP YCB-Video, 500 stereo pairs</span></div>
     <div class="card tablecard">
       <table class="t">
@@ -417,9 +460,9 @@
 <script src="assets/data/curves.js?v=7a08458c" defer></script>
 <script src="assets/data/cot_training.js?v=21bd8d72" defer></script>
 <script src="assets/data/case.js?v=21b37aab" defer></script>
-<script src="assets/js/engine.js?v=ee687b6e" defer></script>
+<script src="assets/js/engine.js?v=ae16fa5a" defer></script>
 <script src="assets/js/method.js?v=eda01b77" defer></script>
-<script src="assets/js/figures.js?v=28932cdf" defer></script>
+<script src="assets/js/figures.js?v=d2981646" defer></script>
 <script src="assets/js/case.js?v=5518bbb8" defer></script>
 <script src="assets/js/page.js?v=63637e45" defer></script>
 </body>

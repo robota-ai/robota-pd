@@ -591,7 +591,7 @@ section{padding-block:clamp(68px,8.6vw,124px)}
 .seekrow .clock{margin:0;flex:none}
 .rclock b{text-align:left;min-width:0}
 .rclock b.end{font-variant-numeric:normal}
-.t:has(th:nth-child(7)):not(:has(th:nth-child(8))) :is(th,td:not([colspan])):nth-child(2){text-align:left;font-variant-numeric:normal}
+.t:has(th:nth-child(7)):not(:has(th:nth-child(9))) :is(th,td:not([colspan])):nth-child(2){text-align:left;font-variant-numeric:normal}
 .bib-head{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;max-width:none;text-align:left}
 #cite{padding-block:clamp(52px,6vw,84px)}
 
@@ -629,3 +629,25 @@ table.t{font-size:14px}.t th,.t td{padding:9px 7px}
 .t:not(:has(th:nth-child(5))) .grp+tr td:last-child{border-radius:10px 10px 0 0}
 .t:not(:has(th:nth-child(5))) .avg td:last-child{border-radius:0 0 10px 10px}
 }
+
+/* robustness: pairs of bars on one scale, 0 to 100% */
+.rob{padding:clamp(18px,2.4vw,32px)}
+.rob .keyrow{margin:0 0 clamp(20px,2.4vw,30px);gap:8px 24px;font-size:14.5px}
+.rob .keyrow i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;background:var(--pear)}
+.rob .keyrow .us i,.rb.us i{background:var(--g)}
+.rob-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.4vw,60px)}
+.rob-c{display:flex;flex-direction:column;min-width:0}
+.rob-c h4{font-size:19px;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.rob-c .rrow~h4{margin-top:22px}
+.rob-c h4 small{font:500 13.5px/1.3 var(--body);letter-spacing:-.005em;color:var(--muted);margin-left:6px}
+.rrow{flex:1;display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;align-items:center;padding:8px 0}
+.rrow .n{font-size:15px;font-weight:500;color:var(--ink-2)}
+.rb{display:flex;align-items:center;gap:8px;height:20px;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rb i{flex:none;width:calc(var(--v)*1%);height:14px;border-radius:3px 5px 5px 3px;background:var(--pear)}
+.rb b{font-weight:500}.rb.us b{font-weight:700;color:var(--g-text)}
+.rb em{font:600 12px/18px var(--body);padding:0 6px;border-radius:6px;background:var(--teacher-soft);color:var(--muted)}
+.rb.us em{background:var(--g-soft);color:var(--g-text)}
+.rob .tl{margin-top:clamp(16px,2vw,24px)}
+@media(max-width:900px){.rob-g{grid-template-columns:1fr}}
+@media(max-width:600px){.rrow{grid-template-columns:86px minmax(0,1fr);gap:10px}.rrow .n{font-size:14px}.rb{gap:6px;font-size:13.5px}.rb em{padding:0 5px;font-size:11.5px}}
+@media(max-width:380px){.rrow{grid-template-columns:74px minmax(0,1fr);gap:8px}.rrow .n{font-size:13px}.rb em{padding:0 4px;font-size:11px}}

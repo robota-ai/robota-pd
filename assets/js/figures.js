@@ -37,6 +37,15 @@
     });
   });
 
+  /* ---------- robustness: the bars grow row by row, the numbers ride at their ends ---------- */
+  {
+    const root = $('#fig-robust'), bars = $$('.rb', root).map((n, i) => [$('i', n), parseFloat(n.style.getPropertyValue('--v')), 0.15 + 0.08 * (i >> 1)]);
+    player('robust', root, {
+      dur: 2.8, rest: 9, label: 'Robustness', bar: root,
+      draw(t) { bars.forEach(([b, v, a]) => { b.style.width = v * seg(t, a, a + 1.3, 'out') + '%'; }); },
+    });
+  }
+
   /* ---------- one pause button for the robot video and the two hero cards ---------- */
   {
     const media = $('.hero-media'), vid = $('video', media), two = [RSD.figs['hero-infer'], RSD.figs['hero-train']];

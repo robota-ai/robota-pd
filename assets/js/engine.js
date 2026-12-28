@@ -41,7 +41,7 @@ window.RSD = (() => {
 
   /* Every figure loops: the last frame rests, then the figure runs back to its start (or fades over) and plays again.
      opt: dur, draw(t), still (time shown when motion is reduced), bar (append controls to this element, null for none),
-     fade (this element fades over at the restart) */
+     fade (this element fades over at the restart), rest (seconds the last frame stays) */
   const REST = 2.6, BACK = 0.9;
   function player(id, root, opt) {
     const P = { id, dur: opt.dur, t: 0, playing: false, started: false, back: false, runs: 0 };
@@ -82,7 +82,7 @@ window.RSD = (() => {
         if (P.t >= P.dur) { P.runs++; idle = 0; if (reduce) { P.playing = false; chrome(); return; } }
       } else {
         idle += dt;
-        const p = clamp((idle - REST) / BACK);
+        const p = clamp((idle - (opt.rest ?? REST)) / BACK);
         if (p > 0) {
           P.back = true;
           if (opt.fade) veil(1 - clamp(p * 2.2)); else { P.t = P.dur * (1 - EASE.io(p)); P.draw(); }
