@@ -22,20 +22,20 @@
       },
     });
   }
-  /* ---------- training compute, hero card and full evaluation: one clock, success appears when a run has spent its compute ---------- */
-  [['hero-train', '.hbar'], ['compute', '.crow']].forEach(([id, sel]) => {
-    const root = $('#fig-' + id), rows = $$(sel, root);
+  /* ---------- hero: training compute, one clock, success appears when a run has spent its compute ---------- */
+  {
+    const root = $('#fig-hero-train'), rows = $$('.hbar', root);
     // bar length: the exact GPU-hours (thousands) in data-k where the label is rounded (4k+), otherwise the number printed on the bar
     const v = rows.map(r => parseFloat($('.tr', r).dataset.k || $('.tr b', r).textContent.replace(/^\D+/, ''))), full = Math.max(...v);
     rows.forEach((r, i) => { const b = $('.tr b', r); b.classList.toggle('out', v[i] < full); if (v[i] < full) b.style.left = v[i] / full * 100 + '%'; });
-    player(id, root, {
-      dur: 6.4, label: 'Training compute', ...(id === 'hero-train' ? { margin: '0px', bar: null } : { bar: root }),
+    player('hero-train', root, {
+      dur: 6.4, label: 'Training compute', margin: '0px', bar: null,
       draw(t) {
         const k = clamp((t - 0.5) / 5) * full;
         rows.forEach((r, i) => { $('i', r).style.width = Math.min(k, v[i]) / full * 100 + '%'; r.classList.toggle('done', k >= v[i]); });
       },
     });
-  });
+  }
 
   /* ---------- robustness: the bars grow row by row, the numbers ride at their ends ---------- */
   {

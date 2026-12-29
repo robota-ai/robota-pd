@@ -24,7 +24,7 @@
 
   // cards and headings rise into place once
   if (!reduce) {
-    const items = document.querySelectorAll('.tldr, .stats > div, main > section .s-head, main > section .sub-head, main > section .card, .race, .evalc, .film .wrap');
+    const items = document.querySelectorAll('.tldr, .stats > div, main > section .s-head, main > section .sub-head, main > section .card, .race, .film .wrap');
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -8% 0px' });
