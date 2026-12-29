@@ -283,7 +283,9 @@
     const end = a => a[a.length - 1];
     // the Stage 1 teacher's compute comes first, so the student starts where the teacher ends
     const XT = end(C.teacher.x), XH = XT + C.stage2_x, FULL = 72.0;
-    const run = (x, y) => ({ x, y, e: ema(y) });
+    // spread of the single steps around the smoothed line: one standard deviation in a 15-step window, as in the paper
+    const win = (a, i, k = 7) => a.slice(Math.max(0, i - k), i + k + 1), avg = a => a.reduce((p, q) => p + q, 0) / a.length;
+    const run = (x, y) => { const e = ema(y), d = y.map((v, i) => (v - e[i]) ** 2), sd = d.map((_, i) => Math.sqrt(avg(win(d, i)))); return { x, y, e, sd: sd.map((_, i) => avg(win(sd, i))) }; };
     const R = {
       pear: run(C.pear.x, C.pear.sr), teacher: run(C.teacher.x, C.teacher.sr),
       student: run([...C.student1.x, ...C.student2.x].map(v => v + XT), [...C.student1.sr, ...C.student2.sr]),
@@ -315,7 +317,7 @@
       });
       const div = [XT, XH].map(v => svg('line', { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, class: 'divider' }, s));
       const g = svg('g', { 'clip-path': 'url(#clip-race)' }, s), P = (x, y) => poly(x.map((v, i) => [X(v), Y(y[i])]));
-      for (const c in R) svg('path', { d: P(R[c].x, R[c].y), class: 'raw ' + c }, g);
+      for (const c in R) { const { x, e, sd } = R[c], up = x.map((v, i) => [X(v), Y(Math.min(100, e[i] + sd[i]))]), lo = x.map((v, i) => [X(v), Y(Math.max(0, e[i] - sd[i]))]); svg('path', { d: poly([...up, ...lo.reverse()]) + 'Z', class: 'spread ' + c }, g); }
       svg('line', { x1: X(XT), x2: X(XS), y1: Y(FULL), y2: Y(FULL), class: 'bold frozen' }, g);
       for (const c in R) svg('path', { d: P(R[c].x, R[c].e), class: 'bold ' + c }, g);
       const fl = svg('text', { x: X(XT) + 8, y: Y(FULL) - 9, class: 'hl frozen' }, s, narrow ? 'frozen teacher, 72.0%' : 'frozen teacher, 72.0% on the full evaluation');

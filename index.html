@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/css/site.css?v=7da937a5">
+<link rel="stylesheet" href="assets/css/site.css?v=7266472a">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -80,7 +80,7 @@
   <p class="affil"><span>NVIDIA</span><span><sup>*</sup> Equal contribution</span><span><sup>&dagger;</sup> Corresponding author</span></p>
 
   <div class="quick">
-    <p>Privileged distillation for <span class="nb">robot-use</span> agents, trained with RL in simulation.</p>
+    <p>Privileged distillation within pure RL, for <span class="nb">robot-use</span> agents.</p>
     <div class="chips">
       <a class="chip fill" href="#reasoning">See results</a>
       <a class="chip" href="#method">How it works</a>
@@ -121,13 +121,13 @@
       <noscript><p>From the same start, a frozen teacher with a privilege and a student without it do 8 rollouts each. A failed student rollout earns a Trajectory reward when a teacher succeeds. A student success earns a Boost when every teacher fails. The rewards become advantages, and one policy update changes only the student. Then the next step begins.</p></noscript>
     </div>
 
-    <div class="sub-head minor"><h4>When the student gets an extra signal</h4></div>
+    <div class="sub-head minor"><h4>Extra signals where the two outcomes differ</h4></div>
     <div class="card lamcard">
       <table class="lam">
-        <thead><tr><td></td><th scope="col">Student fails</th><th scope="col">Student succeeds</th></tr></thead>
+        <thead><tr><td></td><th scope="col">Student succeeds</th><th scope="col">Student fails</th></tr></thead>
         <tbody>
-          <tr><th scope="row">A teacher succeeds</th><td class="on"><b>Trajectory reward</b><span>&lambda;<sub>traj</sub> = 0.30</span></td><td>none</td></tr>
-          <tr><th scope="row">Every teacher fails</th><td>none</td><td class="on"><b>Beyond-teacher Boost</b><span>&times;1.35 on the advantage</span></td></tr>
+          <tr><th scope="row">Any teacher succeeds</th><td>Task reward only</td><td class="on"><b>Trajectory reward</b><span>credit for moving objects like the teacher</span></td></tr>
+          <tr><th scope="row">All teachers fail</th><td class="on"><b>Beyond-teacher Boost</b><span>a stronger update for this success</span></td><td>no extra signal</td></tr>
         </tbody>
       </table>
     </div>
@@ -209,7 +209,7 @@
     </div>
 
     <div class="card fly" id="fig-fly">
-      <div class="fly-h"><h4>Against PEAR at the same low effort</h4><div class="keyrow"><span class="k ours">Robota-PD-Fast</span><span class="k">PEAR (low)</span></div></div>
+      <div class="fly-h"><h4>Against PEAR at the same low effort <small>measured in our evaluation; the PEAR paper reports 21.9% for PEAR (low) on LIBERO</small></h4><div class="keyrow"><span class="k ours">Robota-PD-Fast</span><span class="k">PEAR (low)</span></div></div>
       <div class="fly-ax"><span>Thinking tokens per turn &darr;</span><span></span><span>Success rate &uarr;</span></div>
       <div class="fly-rows"></div>
     </div>
@@ -455,7 +455,7 @@
 <script src="assets/data/case.js?v=21b37aab" defer></script>
 <script src="assets/js/engine.js?v=ae16fa5a" defer></script>
 <script src="assets/js/method.js?v=11fa8076" defer></script>
-<script src="assets/js/figures.js?v=de63aa9e" defer></script>
+<script src="assets/js/figures.js?v=83edec77" defer></script>
 <script src="assets/js/case.js?v=5518bbb8" defer></script>
 <script src="assets/js/page.js?v=a97941cc" defer></script>
 </body>

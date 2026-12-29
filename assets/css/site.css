@@ -339,6 +339,8 @@ section{padding-block:clamp(58px,7vw,96px)}
 @media(max-width:1160px){.race-say{min-height:2.9em}}
 @media(max-width:520px){.race-say{min-height:5.8em}}
 @media(max-width:900px){.race-panels{grid-template-columns:1fr}}
+.race .bold{stroke-width:2.2}.race .bold.teacher,.race .bold.pear{stroke-width:1.8}.race .bold.frozen{stroke-width:1.4}.spread{opacity:.2}.spread.student{fill:var(--g)}.spread.teacher{fill:var(--teacher)}.spread.pear{fill:var(--pear)}
+.fly-h small{font:400 13.5px var(--body);letter-spacing:0;color:var(--muted);margin-left:8px}
 .raw{fill:none;stroke-width:1;opacity:.3}.bold{fill:none;stroke-width:3;stroke-linejoin:round}
 .raw.student,.bold.student{stroke:var(--g)}.raw.teacher,.bold.teacher,.bold.frozen{stroke:var(--teacher)}
 .raw.pear,.bold.pear{stroke:var(--pear)}
