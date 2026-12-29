@@ -352,9 +352,9 @@
     });
 
     const lines = [
-      [0, 'The Stage 1 teacher trains first on this axis. It passes 74% training success in about 0.6k GPU-hours.'],
-      [XT, 'The teacher is frozen. The student trains on its own from RGB and levels off at about 35%.'],
-      [XH, 'Stage 2: the student goes on against the frozen teacher and rises again.'],
+      [0, 'The compute of the teacher is counted first. It passes 74% training success in about 0.6k GPU-hours.'],
+      [XT, 'The student trains separately from RGB and levels off at about 35%.'],
+      [XH, 'In Stage 2, the student continues against the frozen teacher, and its success rises again.'],
       [XEND, 'After about 4.7k GPU-hours in total, training success is 70.6% for Robota-PD-Lite and 35.1% for the PEAR reproduction.'],
     ];
     const NAME = { student: 'Student', pear: 'PEAR', teacher: 'Teacher' };

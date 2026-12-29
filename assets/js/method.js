@@ -133,12 +133,12 @@
 
     figure('pd', 'PD algorithm', {
       steps: [
-        [3.2, 'Start', 'Same task, same start', 'The frozen teacher has a privilege: it thinks longer or sees more.'],
+        [3.2, 'Start', 'Same task, same start', 'The frozen teacher thinks longer or sees more than the student.'],
         [3.0, 'Roll out', 'Eight rollouts each', 'The Task reward is 1 for a success and 0 for a failure.'],
         [4.2, 'Trajectory', 'Teacher succeeds, student fails', 'The Trajectory reward gives a failed rollout credit for moving the objects like the teacher did.'],
         [3.4, 'Update', 'Only the student is updated', 'Rewards become advantages inside the group of 8. The teacher stays frozen.'],
         [4.8, 'Boost', 'Student succeeds, every teacher fails', 'The Boost multiplies the advantage of that success by 1.35.'],
-        [3.0, 'Loop', 'The loop goes round', 'The teacher acts only through rewards and advantages.'],
+        [3.0, 'Loop', 'The next step begins', 'The student never copies the text of the teacher. It learns only from its own rollouts.'],
       ],
       parts: {
         init: ['p-init', '<img src="assets/fig/scene_start.webp" alt="" width="768" height="768"><img src="assets/case/robota_fast/keyframes/b00_agentview.jpg" alt="" width="640" height="640"><span>same start</span>'],
@@ -273,8 +273,8 @@
     figure('fast', 'Robota-PD-Fast', {
       steps: [
         [3.2, 'Checkpoint', 'One checkpoint, two efforts', 'Teacher and student both start from PEAR. The teacher is frozen.'],
-        [4.0, 'Effort', 'The privilege is xhigh effort', 'The teacher thinks longer before it acts. The student runs at low effort.'],
-        [4.2, 'CoT reward', 'A price on long thinking', 'The CoT reward replaces the Perceptual reward. It counts the thinking tokens of every turn.'],
+        [4.0, 'Effort', 'The teacher thinks at xhigh effort', 'The student runs at low effort.'],
+        [4.2, 'CoT reward', 'A penalty on long thinking', 'The CoT reward counts the thinking tokens of every turn. It takes the place of the Perceptual reward.'],
         [4.8, '40 steps', 'Thinking gets shorter', 'Over 40 training steps, an average student turn falls from 764 to 340 thinking tokens.'],
         [3.6, 'Result', 'Success goes up', 'At low effort, LIBERO <span class="nb">four-suite</span> success rises from 13.3% for PEAR to 46.3% for <span class="nb">Robota-PD-Fast.</span>'],
       ],
@@ -375,8 +375,8 @@
       steps: [
         [2.8, 'Base model', 'One base model, two runs', 'Teacher and student both start from Qwen3.8-27B.'],
         [5.2, 'Stage 1', 'Stage 1: they train separately', 'The teacher gets simulator truth as its privilege. The student sees RGB only.'],
-        [3.4, 'Freeze', 'The teacher is frozen', 'It stops learning and moves on to Stage 2 as the reference.'],
-        [5.2, 'Stage 2', 'Stage 2: the student goes on', 'Both try the same tasks from the same start. Where only one succeeds, the student gets a Trajectory reward or a Boost.'],
+        [3.4, 'Freeze', 'The teacher is frozen', 'It stops learning and serves as the reference in Stage 2.'],
+        [5.2, 'Stage 2', 'Stage 2: the student continues', 'Both try the same tasks from the same start. Where only one succeeds, the student gets a Trajectory reward or a Boost.'],
         [3.6, 'Result', 'The student works alone, from RGB', '72.73% on LIBERO <span class="nb">three-suite,</span> level with its teacher, for about 4.7k GPU-hours in total.'],
       ],
       parts: {
