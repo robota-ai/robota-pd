@@ -331,7 +331,7 @@ section{padding-block:clamp(58px,7vw,96px)}
 .rkey span{display:inline-flex;align-items:center;gap:8px}
 .rkey span::before{content:"";width:20px;height:4px;border-radius:4px;background:var(--g)}
 .rkey .kt::before{background:var(--teacher)}.rkey .kp::before{background:var(--pear)}
-.race-panels{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);margin-top:20px}
+.race-panels{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(12px,2vw,28px);margin-top:20px}
 .race-panels figure{margin:0;min-width:0}
 .race-panels figcaption{font-family:var(--display);font-weight:600;font-size:18px;margin-bottom:6px}
 .race-panels small{font:400 13.5px var(--body);color:var(--muted);margin-left:6px}
@@ -340,19 +340,16 @@ section{padding-block:clamp(58px,7vw,96px)}
 @media(max-width:520px){.race-say{min-height:5.8em}}
 @media(max-width:900px){.race-panels{grid-template-columns:1fr}}
 .raw{fill:none;stroke-width:1;opacity:.3}.bold{fill:none;stroke-width:3;stroke-linejoin:round}
-.raw.student,.bold.student{stroke:var(--g)}.raw.teacher,.bold.teacher,.raw.frozen,.bold.frozen{stroke:var(--teacher)}
+.raw.student,.bold.student{stroke:var(--g)}.raw.teacher,.bold.teacher,.bold.frozen{stroke:var(--teacher)}
 .raw.pear,.bold.pear{stroke:var(--pear)}
-.raw.teacher,.raw.frozen{opacity:.18}.bold.teacher{stroke-width:2.4}.bold.frozen{stroke-width:2;stroke-dasharray:6 5}
+.raw.teacher{opacity:.18}.bold.teacher{stroke-width:2.4}.bold.frozen{stroke-width:2;stroke-dasharray:6 5}
 .band2{fill:color-mix(in srgb,var(--g) 9%,transparent);opacity:0}
 .divider{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 5}
-.stage{fill:var(--muted);font-size:13px;font-weight:600;opacity:.55}.stage.on{fill:#fff;opacity:1}
+.band1{fill:color-mix(in srgb,var(--teacher) 7%,transparent)}
+.stage{fill:var(--muted);font-size:13px;font-weight:600;opacity:.55}.stage .sub{font-size:12px;font-weight:400}.stage.on{fill:#fff;opacity:1}
 .now{stroke:#fff;stroke-width:1;opacity:0}
-.hold{stroke:#8CD40A;stroke-width:1.5;stroke-dasharray:2 5;opacity:0}
 .hd{stroke:var(--card);stroke-width:2}.hd.student{fill:#8CD40A}.hd.teacher,.hd.frozen{fill:var(--teacher)}.hd.pear{fill:var(--pear)}
 .hl{font-size:13px;font-weight:600}.hl.student{fill:#8CD40A}.hl.teacher,.hl.frozen{fill:var(--teacher)}.hl.pear{fill:var(--pear)}
-.arc{fill:none;stroke:var(--teacher);stroke-width:1.8;opacity:0}
-.tmark{opacity:0}.tmark circle{fill:#0B0C09;stroke:var(--teacher);stroke-width:2.2}.tmark text{fill:var(--teacher);font-size:12px;font-weight:600}
-.join{fill:none;stroke:#8CD40A;stroke-width:2.5;opacity:0}
 .ratio{opacity:0}.ratio path{fill:none;stroke:#8CD40A;stroke-width:1.6}.ratio text{fill:#8CD40A;font:700 25px var(--display);letter-spacing:-.03em}
 .evalc{margin-top:54px}
 .evalc-h p{color:var(--muted);font-size:15px;margin:8px 0 20px}
