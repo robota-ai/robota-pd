@@ -203,7 +203,7 @@
       ['locate', 'pick (697, 395) in cam_right_wrist', 'a second ray'],
       ['locate', 'least-squares meeting point of both rays', 'xyz, reprojection 0.7 and 1.5'],
       ['measure', 'outline of the rim at height h', '0.101 \u00d7 0.099 m, axis 73.6\u00b0'],
-      ['reward', 'against simulator truth', 'recognition, depth, pose'],
+      ['reward', 'against simulator ground truth', 'recognition, depth, pose'],
     ].map(([a, b, c], i) => el('li', i === 4 ? 'sc' : '', list, `<code>${a}</code><span>${b}</span><b>${c}</b>`));
     player('harness', root, {
       dur: 14.1, label: 'Perception harness', watch: slot, bar: $('.w2-side', root), fade: slot,

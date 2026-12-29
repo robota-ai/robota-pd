@@ -170,20 +170,20 @@
 
     <div class="sub-head m-head">
       <span class="num" aria-hidden="true">3</span><h3>Robota-PD-Lite: <span class="nb">two-stage training</span></h3>
-      <p>The teacher sees simulator truth and the student only RGB. They first train separately. Then the teacher is frozen, and the student continues against it.</p>
+      <p>The teacher sees simulator ground truth and the student only RGB. They first train separately. Then the teacher is frozen, and the student continues against it.</p>
     </div>
     <div class="card mf" id="fig-stages">
       <div class="mf-steps" role="group" aria-label="Steps of the two-stage training"></div>
       <div class="mf-cap"></div>
-      <div class="mf-box"><div class="mf-stage" role="img" aria-label="Two-stage training of Robota-PD-Lite, from left to right. Stage 1: teacher and student train separately from Qwen3.8-27B, the teacher with simulator truth for 158 steps and 0.6k GPU-hours, the student from RGB for 162 steps and 2k GPU-hours. Stage 2: the teacher is frozen and the student trains against it for 219 steps, 4.7k GPU-hours in total. The student then works alone from RGB."></div></div>
-      <noscript><p>Stage 1: teacher and student train separately from Qwen3.8-27B, the teacher with simulator truth for 158 steps and 0.6k GPU-hours, the student from RGB for 162 steps and 2k GPU-hours. Stage 2: the teacher is frozen, and the student continues against it for 219 steps. After about 4.7k GPU-hours in total, the student works alone from RGB.</p></noscript>
+      <div class="mf-box"><div class="mf-stage" role="img" aria-label="Two-stage training of Robota-PD-Lite, from left to right. Stage 1: teacher and student train separately from Qwen3.8-27B, the teacher with simulator ground truth for 158 steps and 0.6k GPU-hours, the student from RGB for 162 steps and 2k GPU-hours. Stage 2: the teacher is frozen and the student trains against it for 219 steps, 4.7k GPU-hours in total. The student then works alone from RGB."></div></div>
+      <noscript><p>Stage 1: teacher and student train separately from Qwen3.8-27B, the teacher with simulator ground truth for 158 steps and 0.6k GPU-hours, the student from RGB for 162 steps and 2k GPU-hours. Stage 2: the teacher is frozen, and the student continues against it for 219 steps. After about 4.7k GPU-hours in total, the student works alone from RGB.</p></noscript>
     </div>
 
     <div class="sub-head minor"><h4>Perception harness</h4></div>
     <article class="card wide2" id="fig-harness">
       <div class="fig-slot"></div>
       <div class="w2-side">
-        <p>The model points at pixels in two calibrated views, and the harness computes the 3D position by triangulation. No other vision model is involved. In training, the <b>Perceptual reward</b> scores the final picks for recognition, depth and pose. The student never sees the simulator truth. It is used only to compute rewards.</p>
+        <p>The model points at pixels in two calibrated views, and the harness computes the 3D position by triangulation. No other vision model is involved. In training, the <b>Perceptual reward</b> scores the final picks for recognition, depth and pose. The student never sees the simulator ground truth. It is used only to compute rewards.</p>
         <ol class="calls"></ol>
       </div>
     </article>
@@ -325,7 +325,7 @@
       <p class="lede">All results of <span class="nb">Robota-PD-Lite</span>, which is trained from Qwen3.8-27B with RL in simulation.</p>
     </div>
 
-    <div class="sub-head first"><h3>LIBERO three-suite</h3><span class="muted">success (%), 500 episodes per suite, &dagger; official weights at step 148, trained on three suites, &uarr; higher is better, &darr; lower is better</span></div>
+    <div class="sub-head first"><h3>LIBERO three-suite</h3><span class="muted">success (%), 500 episodes per suite, &dagger; official weights at step 148, trained on three suites, &uarr; higher is better, &darr; lower is better, GT: simulator ground truth</span></div>
     <div class="card tablecard">
       <table class="t">
         <thead><tr><th>Model</th><th>Protocol</th><th>Eq. H100 GPU-h &darr;</th><th>Spatial &uarr;</th><th>Object &uarr;</th><th>Goal &uarr;</th><th>Overall &uarr;</th></tr></thead>
@@ -339,7 +339,7 @@
           <tr><td>PEAR LIBERO-only</td><td>Black-box</td><td>20k+</td><td><b>85.8</b></td><td><b>97.0</b></td><td>61.4</td><td><b>81.4</b></td></tr>
           <tr><td>PEAR LIBERO-only</td><td>Harness</td><td>20k+</td><td>7.4</td><td>38.4</td><td>18.0</td><td>21.3</td></tr>
           <tr class="grp"><td colspan="7">Robota-PD-Lite (ours)</td></tr>
-          <tr class="ours"><td>Stage 1, teacher</td><td>Harness + truth</td><td>~0.6k</td><td>73.4</td><td>85.8</td><td>56.8</td><td>72.0</td></tr>
+          <tr class="ours"><td>Stage 1, teacher</td><td>Harness + GT</td><td>~0.6k</td><td>73.4</td><td>85.8</td><td>56.8</td><td>72.0</td></tr>
           <tr class="ours"><td>Stage 1, student</td><td>Harness</td><td>~2k</td><td>49.6</td><td>48.8</td><td>40.6</td><td>46.3</td></tr>
           <tr class="ours"><td><b>Stage 2</b></td><td>Harness</td><td>4k+</td><td>72.8</td><td>81.4</td><td><b>64.0</b></td><td>72.7</td></tr>
         </tbody>
@@ -454,8 +454,8 @@
 <script src="assets/data/cot_training.js?v=21bd8d72" defer></script>
 <script src="assets/data/case.js?v=21b37aab" defer></script>
 <script src="assets/js/engine.js?v=ae16fa5a" defer></script>
-<script src="assets/js/method.js?v=45f1edbb" defer></script>
-<script src="assets/js/figures.js?v=7b124edf" defer></script>
+<script src="assets/js/method.js?v=11fa8076" defer></script>
+<script src="assets/js/figures.js?v=de63aa9e" defer></script>
 <script src="assets/js/case.js?v=5518bbb8" defer></script>
 <script src="assets/js/page.js?v=a97941cc" defer></script>
 </body>
