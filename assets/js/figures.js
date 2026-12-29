@@ -318,7 +318,7 @@
       svg('text', { x: X(0) + 6 - p0[0], y: Y(Math.max(...C.teacher[k])) - 9 - p0[1] }, mark, 'teacher, 0.6k');
       const join = svg('circle', { cx: p1[0], cy: p1[1], r: 6, class: 'join' }, s);
       const xr = svg('g', { class: 'ratio' }, s), xb = X(XEND) + 14, ya = Y(end(E.s2[1])), yb = Y(end(E.pear[1]));
-      svg('path', { d: `M${xb - 5} ${ya + 20}H${xb}V${yb - 16}H${xb - 5}` }, xr); svg('text', { x: xb + 8, y: (ya + yb) / 2 + 8 }, xr, sr ? '2.0\u00d7' : '2.6\u00d7');
+      if (sr) { svg('path', { d: `M${xb - 5} ${ya + 20}H${xb}V${yb - 16}H${xb - 5}` }, xr); svg('text', { x: xb + 8, y: (ya + yb) / 2 + 8 }, xr, '2.0\u00d7'); }   // rewards contain different terms, so no ratio
       // once Robota-PD-Lite is done, its final level is carried on to the label
       const hold = svg('line', { x1: X(XS), x2: X(XS), y1: ya, y2: ya, class: 'hold' }, s);
       const now = svg('line', { y1: m.t, y2: H - m.b, class: 'now' }, s);
@@ -333,7 +333,7 @@
       [XT, 'The Stage 1 teacher passes 74% training success in about 0.6k GPU-hours. The student and PEAR keep running.'],
       [XH, 'Stage 1 of the student ends. The frozen teacher joins, and Stage 2 goes on from the same student.'],
       [XS, 'Robota-PD-Lite is done after about 4.7k GPU-hours, teacher included. The PEAR reproduction runs on to the same total.'],
-      [XEND, 'Training success ends at 70.6% for Robota-PD-Lite and 35.1% for the PEAR reproduction. Mean episode reward ends at 0.91 and 0.35.'],
+      [XEND, 'Training success ends at 70.6% for Robota-PD-Lite and 35.1% for the PEAR reproduction. The reward of Robota-PD-Lite also contains the Perceptual and Trajectory rewards, PEAR has the Task reward only.'],
     ];
     const NAME = { student: 'Student', pear: 'PEAR', teacher: 'Teacher', frozen: 'Teacher' };
     F = player('race', root, {
