@@ -68,7 +68,7 @@
         <div class="hbars">
           <div class="hbar ours"><span class="n">Robota-PD-Lite</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="v">72.7%</span></div>
           <div class="hbar near"><span class="n">PEAR LIBERO-only, reproduced</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="v">33.9%</span></div>
-          <div class="hbar"><span class="n">PEAR LIBERO-only</span><span class="tr"><i></i><b>13k+ H100 GPU-h</b></span><span class="v">73.6%</span></div>
+          <div class="hbar"><span class="n">PEAR LIBERO-only, step 148</span><span class="tr"><i></i><b>13k+ H100 GPU-h</b></span><span class="v">73.6%</span></div>
         </div>
       </section>
     </div>
@@ -91,14 +91,14 @@
 
   <div class="tldr">
     <span class="tl-k">TL;DR</span>
-    <p>Robot-use agents think for a long time at every step, and training them with RL takes more than ten thousand GPU-hours. <span class="nb">Robota-PD</span> reduces both costs with a <b>frozen teacher from the same model family</b>, which thinks longer or sees more than the student. Teacher and student start every task from the same state. If only the teacher succeeds, a <b>Trajectory reward</b> tells the student how close it came to moving the objects as the teacher did. If only the student succeeds, a <b>Boost</b> strengthens its update. The training is pure RL, and the student learns only from its own rollouts.</p>
+    <p>Robot-use agents think for a long time at every step, and training them with RL takes more than ten thousand GPU-hours. <span class="nb">Robota-PD</span> reduces both costs with a <b>frozen teacher from the same model family</b>, which thinks longer or sees more than the student. Teacher and student start every task from the same state. If only the teacher succeeds, a <b>Trajectory reward</b> tells the student how close it came to moving the objects as the teacher did. If only the student succeeds, a <b>Boost</b> strengthens its update. The training is pure RL, and the student learns only from its own rollouts. We compare with <a href="https://arxiv.org/abs/2611.18562" target="_blank" rel="noopener">PEAR</a>, an earlier RL-trained agent with the same base model. PEAR LIBERO-only is its version trained only on LIBERO.</p>
   </div>
 
   <div class="stats" role="group" aria-label="Key results">
     <div><b>46.3%</b><h3>LIBERO success at low effort</h3><p><span class="nb">Robota-PD-Fast</span> on four suites, up from 13.3% for PEAR (low)</p></div>
     <div><b>29.3%</b><h3>Zero-shot on RoboDojo</h3><p><span class="nb">Robota-PD-Fast</span>, up from 17.7%, with 2.7&times; fewer thinking tokens</p></div>
     <div><b>89.0%</b><h3>Text-reasoning average</h3><p><span class="nb">Robota-PD-Lite</span> on four benchmarks, up from 87.2% for the base model</p></div>
-    <div><b>2.85 cm</b><h3>Zero-shot 3D error on real images</h3><p><span class="nb">Robota-PD-Lite</span> on BOP YCB-Video, down from 3.30 cm for PEAR</p></div>
+    <div><b>2.85 cm</b><h3>Zero-shot 3D error on real images</h3><p><span class="nb">Robota-PD-Lite</span> on BOP YCB-Video, down from 3.30 cm for PEAR LIBERO-only</p></div>
   </div>
 </header>
 
@@ -403,7 +403,7 @@
       </table>
     </div>
 
-    <div class="sub-head"><h3>General capabilities</h3><span class="muted">nine text and multimodal benchmarks, accuracy (%)</span></div>
+    <div class="sub-head"><h3>General capabilities</h3><span class="muted">nine benchmarks, accuracy (%), base and PEAR as reported by PEAR</span></div>
     <div class="card tablecard">
       <table class="t">
         <thead><tr><th>Benchmark</th><th>Qwen3.8-27B</th><th>Qwen3.8-27B-PEAR</th><th>Robota-PD-Lite</th></tr></thead>
