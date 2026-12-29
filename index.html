@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/css/site.css?v=2c7b7db1">
+<link rel="stylesheet" href="assets/css/site.css?v=7da937a5">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -112,7 +112,7 @@
 
     <div class="sub-head m-head">
       <span class="num" aria-hidden="true">1</span><h3>The PD algorithm</h3>
-      <p>PD stands for privileged distillation. A student trains next to a frozen teacher that thinks longer or sees more. When only one of them solves a task, the student gets an extra signal.</p>
+      <p>PD stands for privileged distillation. A student trains next to a frozen teacher that thinks longer or sees more. When only one of them solves a task, the student gets an extra signal. Most distillation methods train the student to copy the actions or tokens of the teacher. Here it copies neither, so it can solve a task in its own way and go beyond the teacher.</p>
     </div>
     <div class="card mf" id="fig-pd">
       <div class="mf-steps" role="group" aria-label="Steps of the PD algorithm"></div>
@@ -328,20 +328,20 @@
     <div class="sub-head first"><h3>LIBERO three-suite</h3><span class="muted">success (%), 500 episodes per suite, &dagger; official weights at step 148, trained on three suites</span></div>
     <div class="card tablecard">
       <table class="t">
-        <thead><tr><th>Model</th><th>Perception</th><th>Eq. H100 GPU-h</th><th>Spatial</th><th>Object</th><th>Goal</th><th>Overall</th></tr></thead>
+        <thead><tr><th>Model</th><th>Protocol</th><th>Eq. H100 GPU-h</th><th>Spatial</th><th>Object</th><th>Goal</th><th>Overall</th></tr></thead>
         <tbody>
           <tr class="grp"><td colspan="7">Base model, zero-shot</td></tr>
           <tr><td>Qwen3.8-27B Base</td><td>Black-box</td><td>0</td><td>1.2</td><td>1.8</td><td>2.8</td><td>1.9</td></tr>
-          <tr><td>Qwen3.8-27B Base</td><td>Explicit-self</td><td>0</td><td>6.2</td><td>11.8</td><td>14.4</td><td>10.8</td></tr>
+          <tr><td>Qwen3.8-27B Base</td><td>Harness</td><td>0</td><td>6.2</td><td>11.8</td><td>14.4</td><td>10.8</td></tr>
           <tr class="grp"><td colspan="7">Black-box RL baselines</td></tr>
           <tr><td>PEAR LIBERO-only, reproduced</td><td>Black-box</td><td>4k+</td><td>39.2</td><td>30.0</td><td>32.4</td><td>33.9</td></tr>
           <tr><td>PEAR LIBERO-only<sup>&dagger;</sup></td><td>Black-box</td><td>13k+</td><td>79.6</td><td>87.8</td><td>53.4</td><td>73.6</td></tr>
           <tr><td>PEAR LIBERO-only</td><td>Black-box</td><td>20k+</td><td><b>85.8</b></td><td><b>97.0</b></td><td>61.4</td><td><b>81.4</b></td></tr>
-          <tr><td>PEAR LIBERO-only</td><td>Explicit-self</td><td>20k+</td><td>7.4</td><td>38.4</td><td>18.0</td><td>21.3</td></tr>
+          <tr><td>PEAR LIBERO-only</td><td>Harness</td><td>20k+</td><td>7.4</td><td>38.4</td><td>18.0</td><td>21.3</td></tr>
           <tr class="grp"><td colspan="7">Robota-PD-Lite (ours)</td></tr>
-          <tr class="ours"><td>Stage 1, teacher</td><td>Explicit-self</td><td>~0.6k</td><td>73.4</td><td>85.8</td><td>56.8</td><td>72.0</td></tr>
-          <tr class="ours"><td>Stage 1, student</td><td>Explicit-self</td><td>~2k</td><td>49.6</td><td>48.8</td><td>40.6</td><td>46.3</td></tr>
-          <tr class="ours"><td><b>Stage 2</b></td><td>Explicit-self</td><td>4k+</td><td>72.8</td><td>81.4</td><td><b>64.0</b></td><td>72.7</td></tr>
+          <tr class="ours"><td>Stage 1, teacher</td><td>Harness</td><td>~0.6k</td><td>73.4</td><td>85.8</td><td>56.8</td><td>72.0</td></tr>
+          <tr class="ours"><td>Stage 1, student</td><td>Harness</td><td>~2k</td><td>49.6</td><td>48.8</td><td>40.6</td><td>46.3</td></tr>
+          <tr class="ours"><td><b>Stage 2</b></td><td>Harness</td><td>4k+</td><td>72.8</td><td>81.4</td><td><b>64.0</b></td><td>72.7</td></tr>
         </tbody>
       </table>
     </div>
@@ -349,14 +349,14 @@
     <div class="sub-head"><h3>LIBERO four-suite</h3><span class="muted">success (%), 500 episodes per suite, &dagger; official weights at step 148, trained on three suites</span></div>
     <div class="card tablecard">
       <table class="t">
-        <thead><tr><th>Model</th><th>Perception</th><th>Eq. H100 GPU-h</th><th>Spatial</th><th>Object</th><th>Goal</th><th>Long</th><th>Overall</th></tr></thead>
+        <thead><tr><th>Model</th><th>Protocol</th><th>Eq. H100 GPU-h</th><th>Spatial</th><th>Object</th><th>Goal</th><th>Long</th><th>Overall</th></tr></thead>
         <tbody>
           <tr class="grp"><td colspan="8">Trained on three suites, zero-shot on LIBERO-Long</td></tr>
           <tr><td>PEAR LIBERO-only<sup>&dagger;</sup></td><td>Black-box</td><td>13k+</td><td>79.6</td><td>87.8</td><td>53.4</td><td>38.6</td><td>64.9</td></tr>
-          <tr class="ours"><td>Robota-PD-Lite, three-suite</td><td>Explicit-self</td><td>4k+</td><td>72.8</td><td>81.4</td><td>64.0</td><td>33.4</td><td>62.9</td></tr>
+          <tr class="ours"><td>Robota-PD-Lite, three-suite</td><td>Harness</td><td>4k+</td><td>72.8</td><td>81.4</td><td>64.0</td><td>33.4</td><td>62.9</td></tr>
           <tr class="grp"><td colspan="8">Trained on all four suites</td></tr>
           <tr><td>PEAR LIBERO-only</td><td>Black-box</td><td>20k+</td><td><b>85.8</b></td><td><b>97.0</b></td><td>61.4</td><td><b>53.2</b></td><td><b>74.4</b></td></tr>
-          <tr class="ours"><td><b>Robota-PD-Lite, four-suite</b></td><td>Explicit-self</td><td>6k+</td><td>77.0</td><td>91.0</td><td><b>69.0</b></td><td>48.0</td><td>71.3</td></tr>
+          <tr class="ours"><td><b>Robota-PD-Lite, four-suite</b></td><td>Harness</td><td>6k+</td><td>77.0</td><td>91.0</td><td><b>69.0</b></td><td>48.0</td><td>71.3</td></tr>
         </tbody>
       </table>
     </div>
@@ -366,24 +366,24 @@
       <div class="keyrow"><span class="pe"><i></i>PEAR LIBERO-only, 20k+ GPU-h</span><span class="us"><i></i>Robota-PD-Lite, four-suite, 6k+ GPU-h</span></div>
       <div class="rob-g">
         <div class="rob-c">
-          <h4>Overall <small>and the drop from clean LIBERO</small></h4>
+          <h4>Overall <small>and the change from LIBERO</small></h4>
           <div class="rrow"><span class="n">LIBERO</span><div><span class="rb pe" style="--v:74.4"><i></i><b>74.4</b></span><span class="rb us" style="--v:71.3"><i></i><b>71.3</b></span></div></div>
           <div class="rrow"><span class="n">LIBERO-Plus</span><div><span class="rb pe" style="--v:62.2"><i></i><b>62.2</b><em>&minus;12.2</em></span><span class="rb us" style="--v:61.3"><i></i><b>61.3</b><em>&minus;10.0</em></span></div></div>
           <div class="rrow"><span class="n">LIBERO-Pro</span><div><span class="rb pe" style="--v:62.1"><i></i><b>62.1</b><em>&minus;12.3</em></span><span class="rb us" style="--v:61.7"><i></i><b>61.7</b><em>&minus;9.6</em></span></div></div>
-          <h4>LIBERO-Pro <small>four perturbation types</small></h4>
+          <h4>LIBERO-Pro <small>four types, difference to PEAR in points</small></h4>
           <div class="rrow"><span class="n">Task</span><div><span class="rb pe" style="--v:57.4"><i></i><b>57.4</b></span><span class="rb us" style="--v:62.0"><i></i><b>62.0</b><em>+4.6</em></span></div></div>
           <div class="rrow"><span class="n">Position</span><div><span class="rb pe" style="--v:57.5"><i></i><b>57.5</b></span><span class="rb us" style="--v:58.4"><i></i><b>58.4</b><em>+0.9</em></span></div></div>
-          <div class="rrow"><span class="n">Semantic</span><div><span class="rb pe" style="--v:73.3"><i></i><b>73.3</b></span><span class="rb us" style="--v:70.8"><i></i><b>70.8</b></span></div></div>
-          <div class="rrow"><span class="n">Object</span><div><span class="rb pe" style="--v:60.2"><i></i><b>60.2</b></span><span class="rb us" style="--v:55.7"><i></i><b>55.7</b></span></div></div>
+          <div class="rrow"><span class="n">Semantic</span><div><span class="rb pe" style="--v:73.3"><i></i><b>73.3</b></span><span class="rb us" style="--v:70.8"><i></i><b>70.8</b><em class="lo">&minus;2.5</em></span></div></div>
+          <div class="rrow"><span class="n">Object</span><div><span class="rb pe" style="--v:60.2"><i></i><b>60.2</b></span><span class="rb us" style="--v:55.7"><i></i><b>55.7</b><em class="lo">&minus;4.5</em></span></div></div>
         </div>
         <div class="rob-c">
-          <h4>LIBERO-Plus <small>seven perturbation dimensions</small></h4>
-          <div class="rrow"><span class="n">Background</span><div><span class="rb pe" style="--v:70.8"><i></i><b>70.8</b></span><span class="rb us" style="--v:65.6"><i></i><b>65.6</b></span></div></div>
-          <div class="rrow"><span class="n">Lighting</span><div><span class="rb pe" style="--v:69.8"><i></i><b>69.8</b></span><span class="rb us" style="--v:63.3"><i></i><b>63.3</b></span></div></div>
-          <div class="rrow"><span class="n">Language</span><div><span class="rb pe" style="--v:68.4"><i></i><b>68.4</b></span><span class="rb us" style="--v:65.0"><i></i><b>65.0</b></span></div></div>
-          <div class="rrow"><span class="n">Camera</span><div><span class="rb pe" style="--v:67.5"><i></i><b>67.5</b></span><span class="rb us" style="--v:65.6"><i></i><b>65.6</b></span></div></div>
-          <div class="rrow"><span class="n">Layout</span><div><span class="rb pe" style="--v:65.4"><i></i><b>65.4</b></span><span class="rb us" style="--v:64.2"><i></i><b>64.2</b></span></div></div>
-          <div class="rrow"><span class="n">Noise</span><div><span class="rb pe" style="--v:60.0"><i></i><b>60.0</b></span><span class="rb us" style="--v:46.0"><i></i><b>46.0</b></span></div></div>
+          <h4>LIBERO-Plus <small>seven dimensions, difference to PEAR in points</small></h4>
+          <div class="rrow"><span class="n">Background</span><div><span class="rb pe" style="--v:70.8"><i></i><b>70.8</b></span><span class="rb us" style="--v:65.6"><i></i><b>65.6</b><em class="lo">&minus;5.2</em></span></div></div>
+          <div class="rrow"><span class="n">Lighting</span><div><span class="rb pe" style="--v:69.8"><i></i><b>69.8</b></span><span class="rb us" style="--v:63.3"><i></i><b>63.3</b><em class="lo">&minus;6.5</em></span></div></div>
+          <div class="rrow"><span class="n">Language</span><div><span class="rb pe" style="--v:68.4"><i></i><b>68.4</b></span><span class="rb us" style="--v:65.0"><i></i><b>65.0</b><em class="lo">&minus;3.4</em></span></div></div>
+          <div class="rrow"><span class="n">Camera</span><div><span class="rb pe" style="--v:67.5"><i></i><b>67.5</b></span><span class="rb us" style="--v:65.6"><i></i><b>65.6</b><em class="lo">&minus;1.9</em></span></div></div>
+          <div class="rrow"><span class="n">Layout</span><div><span class="rb pe" style="--v:65.4"><i></i><b>65.4</b></span><span class="rb us" style="--v:64.2"><i></i><b>64.2</b><em class="lo">&minus;1.2</em></span></div></div>
+          <div class="rrow"><span class="n">Noise</span><div><span class="rb pe" style="--v:60.0"><i></i><b>60.0</b></span><span class="rb us" style="--v:46.0"><i></i><b>46.0</b><em class="lo">&minus;14.0</em></span></div></div>
           <div class="rrow"><span class="n">Initial state</span><div><span class="rb pe" style="--v:37.9"><i></i><b>37.9</b></span><span class="rb us" style="--v:61.7"><i></i><b>61.7</b><em>+23.8</em></span></div></div>
         </div>
       </div>
