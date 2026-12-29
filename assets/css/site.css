@@ -602,7 +602,7 @@ table.t{font-size:14px}.t th,.t td{padding:9px 7px}
 
 /* a jump from the bar opens a section at its own top edge; third results table: even columns, our column tinted */
 @media(min-width:901px){
-#idea,#fast,#case,#lite,#training,#results{scroll-margin-top:clamp(-60px,-3vw,-20px)}
+#film,#idea,#fast,#case,#lite,#training,#results{scroll-margin-top:clamp(-60px,-3vw,-20px)}
 .t:not(:has(th:nth-child(5))) th:not(:first-child){width:18%}
 .t:not(:has(th:nth-child(5))) tr:not(.grp) td:last-child{background:color-mix(in srgb,var(--g-soft) 70%,transparent)}
 .t:not(:has(th:nth-child(5))) .grp+tr td:last-child{border-radius:10px 10px 0 0}
@@ -636,3 +636,7 @@ table.t{font-size:14px}.t th,.t td{padding:9px 7px}
 .sub-head+.sub-p{max-width:860px;margin:-6px 0 16px;color:var(--ink-2);font-size:16px}
 #idea .lamcard{margin-bottom:14px}
 .who-pear{margin-top:22px;font-size:14px;color:var(--muted)}.who-pear a{color:var(--g-text)}
+
+/* the film: as wide as the large figures; its first picture stands until it plays, so nothing moves */
+.film{overflow:hidden;background:#000}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
