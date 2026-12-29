@@ -137,7 +137,7 @@ window.RSD = (() => {
 (() => {
   const links = [...document.querySelectorAll('.section-links a')];
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (e.target.dataset.nav || e.target.id)));
   }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('main > section[id]').forEach(s => io.observe(s));
   // wide tables scroll inside their card on small screens; say so while there is more to see

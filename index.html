@@ -15,7 +15,7 @@
 <link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icon.svg" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="stylesheet" href="assets/css/site.css?v=6438d593">
+<link rel="stylesheet" href="assets/css/site.css?v=535bbe54">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -27,11 +27,11 @@
       <img src="assets/img/nvidia.svg" alt="NVIDIA" width="83" height="24"><span class="sep" aria-hidden="true"></span>Robota-PD
     </a>
     <div class="section-links">
-      <a href="#method">Method</a>
-      <a href="#reasoning">Reasoning</a>
-      <a href="#case">Case study</a>
-      <a href="#training">Training</a>
+      <a href="#idea">Idea</a>
+      <a href="#fast">Fast</a>
+      <a href="#lite">Lite</a>
       <a href="#results">Results</a>
+      <a href="#cite">Cite</a>
     </div>
     <span class="pill primary" aria-disabled="true">Tech Report <small>soon</small></span>
     <a class="pill" id="code-link" href="https://github.com/robota-ai/robota" target="_blank" rel="noopener" aria-label="Code on GitHub"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a>
@@ -82,8 +82,8 @@
   <div class="quick">
     <p>Privileged distillation within pure RL, for <span class="nb">robot-use</span> agents.</p>
     <div class="chips">
-      <a class="chip fill" href="#reasoning">See results</a>
-      <a class="chip" href="#method">How it works</a>
+      <a class="chip fill" href="#results">See results</a>
+      <a class="chip" href="#idea">How it works</a>
       <a class="chip" href="#case">Watch the case study</a>
       <a class="chip" href="#cite">Cite</a>
     </div>
@@ -91,37 +91,27 @@
 
   <div class="tldr">
     <span class="tl-k">TL;DR</span>
-    <p>Robot-use agents think for a long time at every step, and training them with RL takes more than ten thousand GPU-hours. <span class="nb">Robota-PD</span> reduces both costs with a <b>frozen teacher from the same model family</b>, which thinks longer or sees more than the student. Teacher and student start every task from the same state. If only the teacher succeeds, a <b>Trajectory reward</b> tells the student how close it came to moving the objects as the teacher did. If only the student succeeds, a <b>beyond-teacher Boost</b> strengthens its update. The training is pure RL, and the student learns only from its own rollouts. We compare with <a href="https://arxiv.org/abs/2611.18562" target="_blank" rel="noopener">PEAR</a>, an earlier RL-trained agent with the same base model. PEAR LIBERO-only is its version trained only on LIBERO.</p>
+    <p>Robot-use agents think for a long time at every step, and training them with RL is expensive. <span class="nb">Robota-PD</span> trains a student next to a <b>frozen teacher from the same model family</b>, which thinks longer or sees more. The student learns only from its own rollouts, and it gets <b>an extra signal where its outcome differs from the teacher&rsquo;s</b>.</p>
   </div>
 
-  <div class="stats" role="group" aria-label="Key results">
-    <div><b>46.3%</b><h3>LIBERO success at low effort</h3><p><span class="nb">Robota-PD-Fast</span> on four suites, up from 13.3% for PEAR (low)</p></div>
-    <div><b>29.3%</b><h3>Zero-shot on RoboDojo</h3><p><span class="nb">Robota-PD-Fast</span>, up from 17.7%, with 2.7&times; fewer thinking tokens</p></div>
-    <div><b>89.0%</b><h3>Text-reasoning average</h3><p><span class="nb">Robota-PD-Lite</span> on four benchmarks, up from 87.2% for the base model</p></div>
-    <div><b>2.85 cm</b><h3>Zero-shot 3D error on real images</h3><p><span class="nb">Robota-PD-Lite</span> on BOP YCB-Video, down from 3.30 cm for PEAR LIBERO-only</p></div>
+  <div class="stats" role="group" aria-label="More results">
+    <div><b>71.3%</b><h3>All four LIBERO suites</h3><p><span class="nb">Robota-PD-Lite</span> in 6k+ GPU-hours, PEAR LIBERO-only 74.4% in 20k+</p></div>
+    <div><b>29.3%</b><h3>Zero-shot on RoboDojo</h3><p><span class="nb">Robota-PD-Fast</span> at low effort, up from 17.7% for PEAR (low)</p></div>
+    <div><b>2.85 cm</b><h3>3D error on real images</h3><p><span class="nb">Robota-PD-Lite</span>, down from 3.30 cm for PEAR LIBERO-only</p></div>
+    <div><b>89.0%</b><h3>Text-reasoning average</h3><p><span class="nb">Robota-PD-Lite</span> on four benchmarks, 87.2% for the base model</p></div>
   </div>
+  <p class="who-pear"><a href="https://arxiv.org/abs/2611.18562" target="_blank" rel="noopener">PEAR</a> is an earlier agent trained with RL from the same base model. PEAR LIBERO-only is its version trained only on LIBERO.</p>
 </header>
 
-<section id="method">
+<section id="idea">
+  <span class="anchor" id="method"></span>
   <div class="wrap">
     <div class="s-head">
-      <span class="eyebrow">Method</span>
-      <h2>One algorithm, <span class="nb">two uses</span></h2>
-      <p class="lede"><span class="nb">Robota-PD-Fast</span> shortens the reasoning of an existing agent. <span class="nb">Robota-PD-Lite</span> trains a new agent with less compute. Both use the same training loop.</p>
+      <span class="eyebrow">Core idea</span>
+      <h2>Extra signals where <span class="nb">the two outcomes differ</span></h2>
+      <p class="lede">Teacher and student attempt the same task from the same start. When only one of them succeeds, the student gets something extra to learn from. When the outcomes agree, only the usual rewards apply.</p>
     </div>
 
-    <div class="sub-head m-head">
-      <span class="num" aria-hidden="true">1</span><h3>The algorithm</h3>
-      <p>A student trains next to a frozen teacher that thinks longer or sees more. When only one of them solves a task, the student gets an extra signal. Most distillation methods train the student to copy the actions or tokens of the teacher. Here it copies neither, so it can solve a task in its own way and go beyond the teacher.</p>
-    </div>
-    <div class="card mf" id="fig-pd">
-      <div class="mf-steps" role="group" aria-label="Steps of the PD algorithm"></div>
-      <div class="mf-cap"></div>
-      <div class="mf-box"><div class="mf-stage" role="img" aria-label="Training loop of privileged distillation. From the same start, a frozen teacher with a privilege and a student without it do eight rollouts each. The rewards of the student rollouts become advantages, and one policy update changes only the student. The Trajectory reward enters at the rewards, the Boost at the advantages."></div></div>
-      <noscript><p>From the same start, a frozen teacher with a privilege and a student without it do 8 rollouts each. A failed student rollout earns a Trajectory reward when a teacher succeeds. A student success earns a Boost when every teacher fails. The rewards become advantages, and one policy update changes only the student. Then the next step begins.</p></noscript>
-    </div>
-
-    <div class="sub-head minor"><h4>Extra signals where the two outcomes differ</h4></div>
     <div class="card lamcard">
       <table class="lam">
         <thead><tr><td></td><th scope="col">Student succeeds</th><th scope="col">Student fails</th></tr></thead>
@@ -147,10 +137,28 @@
       </article>
     </div>
 
-    <div class="sub-head m-head">
-      <span class="num" aria-hidden="true">2</span><h3>Robota-PD-Fast: <span class="nb">shorter reasoning</span></h3>
-      <p>PEAR has a setting for its reasoning effort and was trained only at a high one, xhigh. The teacher keeps xhigh, and the student runs at low effort. A CoT reward penalizes turns with long thinking.</p>
+    <div class="sub-head"><h3>One training step</h3></div>
+    <p class="sub-p">The student copies neither the actions nor the tokens of the teacher, so it can solve a task in its own way and go beyond the teacher.</p>
+    <div class="card mf" id="fig-pd">
+      <div class="mf-steps" role="group" aria-label="Steps of the algorithm"></div>
+      <div class="mf-cap"></div>
+      <div class="mf-box"><div class="mf-stage" role="img" aria-label="Training loop of privileged distillation. From the same start, a frozen teacher with a privilege and a student without it do eight rollouts each. The rewards of the student rollouts become advantages, and one policy update changes only the student. The Trajectory reward enters at the rewards, the Boost at the advantages."></div></div>
+      <noscript><p>From the same start, a frozen teacher with a privilege and a student without it do 8 rollouts each. A failed student rollout earns a Trajectory reward when a teacher succeeds. A student success earns a Boost when every teacher fails. The rewards become advantages, and one policy update changes only the student. Then the next step begins.</p></noscript>
     </div>
+  </div>
+</section>
+
+<section id="fast">
+  <span class="anchor" id="reasoning"></span>
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">Robota-PD-Fast</span>
+      <h2>Shorter reasoning, <span class="nb">higher success</span></h2>
+      <p class="lede"><span class="nb">Robota-PD-Fast</span> starts from PEAR LIBERO-only, called PEAR here, and trains for 40 steps. This takes about 0.2k equivalent H100 GPU-hours. These steps do not use LIBERO-Long or RoboDojo.</p>
+    </div>
+
+    <div class="sub-head first"><h3>Training</h3></div>
+    <p class="sub-p">PEAR has a setting for its reasoning effort and was trained only at a high one, xhigh. The teacher keeps xhigh, and the student runs at low effort. A CoT reward penalizes turns with long thinking.</p>
     <div class="card mf" id="fig-fast">
       <div class="mf-steps" role="group" aria-label="Steps of Robota-PD-Fast"></div>
       <div class="mf-cap"></div>
@@ -168,35 +176,7 @@
       </div>
     </article>
 
-    <div class="sub-head m-head">
-      <span class="num" aria-hidden="true">3</span><h3>Robota-PD-Lite: <span class="nb">two-stage training</span></h3>
-      <p>The teacher sees simulator ground truth and the student only RGB. They first train separately. Then the teacher is frozen, and the student continues against it.</p>
-    </div>
-    <div class="card mf" id="fig-stages">
-      <div class="mf-steps" role="group" aria-label="Steps of the two-stage training"></div>
-      <div class="mf-cap"></div>
-      <div class="mf-box"><div class="mf-stage" role="img" aria-label="Two-stage training of Robota-PD-Lite, from left to right. Stage 1: teacher and student train separately from Qwen3.8-27B, the teacher with simulator ground truth for 158 steps and 0.6k GPU-hours, the student from RGB for 162 steps and 2k GPU-hours. Stage 2: the teacher is frozen and the student trains against it for 219 steps, 4.7k GPU-hours in total. The student then works alone from RGB."></div></div>
-      <noscript><p>Stage 1: teacher and student train separately from Qwen3.8-27B, the teacher with simulator ground truth for 158 steps and 0.6k GPU-hours, the student from RGB for 162 steps and 2k GPU-hours. Stage 2: the teacher is frozen, and the student continues against it for 219 steps. After about 4.7k GPU-hours in total, the student works alone from RGB.</p></noscript>
-    </div>
-
-    <div class="sub-head minor"><h4>Perception harness</h4></div>
-    <article class="card wide2" id="fig-harness">
-      <div class="fig-slot"></div>
-      <div class="w2-side">
-        <p>The model points at pixels in two calibrated views, and the harness computes the 3D position by triangulation. No other vision model is involved. In training, the <b>Perceptual reward</b> scores the final picks for recognition, depth and pose. The student never sees the simulator ground truth. It is used only to compute rewards.</p>
-        <ol class="calls"></ol>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section id="reasoning">
-  <div class="wrap">
-    <div class="s-head">
-      <span class="eyebrow">Robota-PD-Fast</span>
-      <h2>Shorter reasoning, <span class="nb">higher success</span></h2>
-      <p class="lede"><span class="nb">Robota-PD-Fast</span> starts from PEAR LIBERO-only, called PEAR here, and trains for 40 steps. This takes about 0.2k equivalent H100 GPU-hours. These steps do not use LIBERO-Long or RoboDojo.</p>
-    </div>
+    <div class="sub-head"><h3>Results</h3></div>
     <div class="card shrink" id="fig-shrink">
       <div class="sh-l">
         <h4>Thinking tokens per turn during training</h4>
@@ -216,18 +196,10 @@
   </div>
 </section>
 
-<div class="film">
-  <div class="film-wall" aria-hidden="true"></div>
-  <div class="wrap">
-    <p class="film-t">Nine turns.<br>2.1k thinking tokens.</p>
-    <p class="film-s">One LIBERO-Spatial episode, solved by <span class="nb">Robota-PD-Fast</span> at low effort.</p>
-  </div>
-</div>
-
-<section id="case">
+<section id="case" data-nav="fast">
   <div class="wrap">
     <div class="s-head">
-      <span class="eyebrow">Case study</span>
+      <span class="eyebrow">Robota-PD-Fast, case study</span>
       <h2>One episode, <span class="nb">three agents</span></h2>
       <p class="lede">PEAR solves this episode at xhigh effort with 17.3k thinking tokens. At low effort it runs out of steps. <span class="nb">Robota-PD-Fast</span> solves it at low effort with 2.1k tokens, 8.2&times; fewer. Click any turn to read its reasoning.</p>
       <div class="case-task"><span class="muted">Instruction</span><q>pick up the black bowl next to the cookie box and place it on the plate</q></div>
@@ -296,10 +268,38 @@
   </div>
 </section>
 
-<section id="training" class="ink">
+<section id="lite">
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">Robota-PD-Lite</span>
+      <h2>The success of PEAR <span class="nb">with less compute</span></h2>
+      <p class="lede"><span class="nb">Robota-PD-Lite</span> trains a new agent from the base model. On three LIBERO suites it is on par with PEAR LIBERO-only, 72.7% against 73.6%, with over 2.7&times; less compute.</p>
+    </div>
+
+    <div class="sub-head first"><h3>Two-stage training</h3></div>
+    <p class="sub-p">The teacher sees simulator ground truth and the student only RGB. They first train separately. Then the teacher is frozen, and the student continues against it.</p>
+    <div class="card mf" id="fig-stages">
+      <div class="mf-steps" role="group" aria-label="Steps of the two-stage training"></div>
+      <div class="mf-cap"></div>
+      <div class="mf-box"><div class="mf-stage" role="img" aria-label="Two-stage training of Robota-PD-Lite, from left to right. Stage 1: teacher and student train separately from Qwen3.8-27B, the teacher with simulator ground truth for 158 steps and 0.6k GPU-hours, the student from RGB for 162 steps and 2k GPU-hours. Stage 2: the teacher is frozen and the student trains against it for 219 steps, 4.7k GPU-hours in total. The student then works alone from RGB."></div></div>
+      <noscript><p>Stage 1: teacher and student train separately from Qwen3.8-27B, the teacher with simulator ground truth for 158 steps and 0.6k GPU-hours, the student from RGB for 162 steps and 2k GPU-hours. Stage 2: the teacher is frozen, and the student continues against it for 219 steps. After about 4.7k GPU-hours in total, the student works alone from RGB.</p></noscript>
+    </div>
+
+    <div class="sub-head"><h3>Perception harness</h3></div>
+    <article class="card wide2" id="fig-harness">
+      <div class="fig-slot"></div>
+      <div class="w2-side">
+        <p>The model points at pixels in two calibrated views, and the harness computes the 3D position by triangulation. No other vision model is involved. In training, the <b>Perceptual reward</b> scores the final picks for recognition, depth and pose. The student never sees the simulator ground truth. It is used only to compute rewards.</p>
+        <ol class="calls"></ol>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="training" class="ink" data-nav="lite">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="eyebrow">Robota-PD-Lite, training</span>
       <h2>Twice the training success <span class="nb">at the same compute</span></h2>
       <p class="lede">We trained <span class="nb">Robota-PD-Lite</span> and our reproduction of PEAR LIBERO-only on three LIBERO suites, with about 4.7k GPU-hours each. The compute of <span class="nb">Robota-PD-Lite</span> includes its teacher, which is counted first.</p>
     </div>
@@ -320,9 +320,9 @@
 <section id="results">
   <div class="wrap">
     <div class="s-head">
-      <span class="eyebrow">Results</span>
+      <span class="eyebrow">Robota-PD-Lite, results</span>
       <h2>Full results</h2>
-      <p class="lede">All results of <span class="nb">Robota-PD-Lite</span>, which is trained from Qwen3.8-27B with RL in simulation.</p>
+      <p class="lede">Success on LIBERO, robustness to perturbations, 3D perception on real images, and general capabilities.</p>
     </div>
 
     <div class="sub-head first"><h3>LIBERO three-suite</h3><span class="muted">success (%), 500 episodes per suite, &dagger; official weights at step 148, trained on three suites, &uarr; higher is better, &darr; lower is better, GT: simulator ground truth</span></div>
@@ -393,12 +393,12 @@
     <div class="card tablecard">
       <table class="t">
         <thead>
-          <tr><th>Model</th><th>S<sub>perc</sub><sup>BOP</sup> &uarr;</th><th>s<sub>rec</sub> &uarr;</th><th>s<sub>dep</sub> &uarr;</th><th>s<sub>3d</sub> &uarr;</th><th>MaskV1 &uarr;</th><th>MaskBoth &uarr;</th><th>DepMed <small>cm</small> &darr;</th><th>DepMAE <small>cm</small> &darr;</th><th>3DMed <small>cm</small> &darr;</th><th>3DMAE <small>cm</small> &darr;</th><th>&delta;&lt;1.25 &uarr;</th><th>Reproj &darr;</th></tr>
+          <tr><th>Model</th><th>S<sub>perc</sub><sup>BOP</sup> &uarr;</th><th>MaskBoth &uarr;</th><th>DepMAE <small>cm</small> &darr;</th><th>3DMAE <small>cm</small> &darr;</th><th>Reproj &darr;</th></tr>
         </thead>
         <tbody>
-          <tr><td>Qwen3.8-27B Base</td><td>0.7880</td><td>0.8217</td><td>0.8066</td><td>0.7356</td><td>89.8%</td><td>83.8%</td><td><b>0.95</b></td><td>1.72</td><td>1.51</td><td>3.11</td><td>99.8%</td><td>7.94</td></tr>
-          <tr><td>PEAR LIBERO-only</td><td>0.7756</td><td>0.8096</td><td>0.7965</td><td>0.7207</td><td>91.8%</td><td>85.8%</td><td>1.08</td><td>1.89</td><td>1.57</td><td>3.30</td><td>99.8%</td><td>7.84</td></tr>
-          <tr class="ours"><td><b>Robota-PD-Lite</b></td><td><b>0.7938</b></td><td><b>0.8280</b></td><td><b>0.8102</b></td><td><b>0.7432</b></td><td><b>92.0%</b></td><td><b>86.1%</b></td><td>0.97</td><td><b>1.58</b></td><td><b>1.48</b></td><td><b>2.85</b></td><td><b>100.0%</b></td><td><b>6.96</b></td></tr>
+          <tr><td>Qwen3.8-27B Base</td><td>0.7880</td><td>83.8%</td><td>1.72</td><td>3.11</td><td>7.94</td></tr>
+          <tr><td>PEAR LIBERO-only</td><td>0.7756</td><td>85.8%</td><td>1.89</td><td>3.30</td><td>7.84</td></tr>
+          <tr class="ours"><td><b>Robota-PD-Lite</b></td><td><b>0.7938</b></td><td><b>86.1%</b></td><td><b>1.58</b></td><td><b>2.85</b></td><td><b>6.96</b></td></tr>
         </tbody>
       </table>
     </div>
@@ -453,10 +453,10 @@
 <script src="assets/data/curves.js?v=7a08458c" defer></script>
 <script src="assets/data/cot_training.js?v=21bd8d72" defer></script>
 <script src="assets/data/case.js?v=21b37aab" defer></script>
-<script src="assets/js/engine.js?v=ae16fa5a" defer></script>
+<script src="assets/js/engine.js?v=018bbf73" defer></script>
 <script src="assets/js/method.js?v=b8334219" defer></script>
 <script src="assets/js/figures.js?v=83edec77" defer></script>
 <script src="assets/js/case.js?v=5518bbb8" defer></script>
-<script src="assets/js/page.js?v=a97941cc" defer></script>
+<script src="assets/js/page.js?v=7fb67043" defer></script>
 </body>
 </html>
