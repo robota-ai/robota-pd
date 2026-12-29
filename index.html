@@ -55,7 +55,7 @@
     </div>
     <div class="hero-claims">
       <section class="hc" id="fig-hero-infer" aria-label="Thinking tokens per turn">
-        <div class="hc-h"><span>Robota-PD-Fast</span><span>LIBERO four-suite success</span></div>
+        <div class="hc-h"><span>Robota-PD-Fast</span><span>LIBERO four-suite success rate &uarr;</span></div>
         <p class="hc-big"><em>2.5&times;</em> fewer thinking tokens</p>
         <div class="htoks">
           <div class="htok ours"><span class="n">Robota-PD-Fast<small><b>367</b> tokens a turn</small></span><span class="sq"></span><span class="v">46.3%</span></div>
@@ -63,7 +63,7 @@
         </div>
       </section>
       <section class="hc" id="fig-hero-train" aria-label="Training compute and LIBERO success">
-        <div class="hc-h"><span>Robota-PD-Lite</span><span>LIBERO three-suite success</span></div>
+        <div class="hc-h"><span>Robota-PD-Lite</span><span>LIBERO three-suite success rate &uarr;</span></div>
         <p class="hc-big"><em>&gt;2.7&times;</em> less compute than <span class="nb">PEAR LIBERO-only</span></p>
         <div class="hbars">
           <div class="hbar ours"><span class="n">Robota-PD-Lite</span><span class="tr" data-k="4.71"><i></i><b>4k+ H100 GPU-h</b></span><span class="v">72.7%</span></div>
@@ -91,7 +91,7 @@
 
   <div class="tldr">
     <span class="tl-k">TL;DR</span>
-    <p>Robot-use agents think for a long time at every step, and training them with RL takes more than ten thousand GPU-hours. <span class="nb">Robota-PD</span> reduces both costs with a <b>frozen teacher from the same model family</b>, which thinks longer or sees more than the student. Teacher and student start every task from the same state. If only the teacher succeeds, a <b>Trajectory reward</b> tells the student how close it came to moving the objects as the teacher did. If only the student succeeds, a <b>Boost</b> strengthens its update. The training is pure RL, and the student learns only from its own rollouts. We compare with <a href="https://arxiv.org/abs/2611.18562" target="_blank" rel="noopener">PEAR</a>, an earlier RL-trained agent with the same base model. PEAR LIBERO-only is its version trained only on LIBERO.</p>
+    <p>Robot-use agents think for a long time at every step, and training them with RL takes more than ten thousand GPU-hours. <span class="nb">Robota-PD</span> reduces both costs with a <b>frozen teacher from the same model family</b>, which thinks longer or sees more than the student. Teacher and student start every task from the same state. If only the teacher succeeds, a <b>Trajectory reward</b> tells the student how close it came to moving the objects as the teacher did. If only the student succeeds, a <b>beat-teacher Boost</b> strengthens its update. The training is pure RL, and the student learns only from its own rollouts. We compare with <a href="https://arxiv.org/abs/2611.18562" target="_blank" rel="noopener">PEAR</a>, an earlier RL-trained agent with the same base model. PEAR LIBERO-only is its version trained only on LIBERO.</p>
   </div>
 
   <div class="stats" role="group" aria-label="Key results">
@@ -107,7 +107,7 @@
     <div class="s-head">
       <span class="eyebrow">Method</span>
       <h2>One algorithm, <span class="nb">two uses</span></h2>
-      <p class="lede"><span class="nb">Robota-PD-Fast</span> shortens the thinking of an existing agent. <span class="nb">Robota-PD-Lite</span> trains a new agent with less compute. Both use the same training loop.</p>
+      <p class="lede"><span class="nb">Robota-PD-Fast</span> shortens the reasoning of an existing agent. <span class="nb">Robota-PD-Lite</span> trains a new agent with less compute. Both use the same training loop.</p>
     </div>
 
     <div class="sub-head m-head">
@@ -127,7 +127,7 @@
         <thead><tr><td></td><th scope="col">Student fails</th><th scope="col">Student succeeds</th></tr></thead>
         <tbody>
           <tr><th scope="row">A teacher succeeds</th><td class="on"><b>Trajectory reward</b><span>&lambda;<sub>traj</sub> = 0.30</span></td><td>none</td></tr>
-          <tr><th scope="row">Every teacher fails</th><td>none</td><td class="on"><b>Boost</b><span>&times;1.35 on the advantage</span></td></tr>
+          <tr><th scope="row">Every teacher fails</th><td>none</td><td class="on"><b>Beat-teacher Boost</b><span>&times;1.35 on the advantage</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -140,7 +140,7 @@
       </article>
       <article class="card fcard" id="fig-boost">
         <div class="when"><span class="who t">Teachers <i class="no"></i></span><span class="who s">Student <i class="ok"></i></span></div>
-        <h4>Boost</h4>
+        <h4>Beat-teacher Boost</h4>
         <p>As more rollouts in a group succeed, group normalization gives each success a smaller advantage. The Boost raises it when all 8 teacher rollouts finish and none of them solves the task.</p>
         <div class="fig-slot"></div>
         <label class="mrow"><span>Student successes in a group of 8</span><input class="scrub" type="range" min="1" max="7" step="1" value="1" aria-label="Number of successful student rollouts out of 8"><output>1</output></label>
@@ -148,7 +148,7 @@
     </div>
 
     <div class="sub-head m-head">
-      <span class="num" aria-hidden="true">2</span><h3>Robota-PD-Fast: <span class="nb">shorter thinking</span></h3>
+      <span class="num" aria-hidden="true">2</span><h3>Robota-PD-Fast: <span class="nb">shorter reasoning</span></h3>
       <p>PEAR has a setting for its reasoning effort and was trained only at a high one, xhigh. The teacher keeps xhigh, and the student runs at low effort. A CoT reward penalizes turns with long thinking.</p>
     </div>
     <div class="card mf" id="fig-fast">
@@ -194,7 +194,7 @@
   <div class="wrap">
     <div class="s-head">
       <span class="eyebrow">Robota-PD-Fast</span>
-      <h2>Shorter thinking, <span class="nb">higher success</span></h2>
+      <h2>Shorter reasoning, <span class="nb">higher success</span></h2>
       <p class="lede"><span class="nb">Robota-PD-Fast</span> starts from PEAR LIBERO-only, called PEAR here, and trains for 40 steps. This takes about 0.2k equivalent H100 GPU-hours. These steps do not use LIBERO-Long or RoboDojo.</p>
     </div>
     <div class="card shrink" id="fig-shrink">
@@ -210,7 +210,7 @@
 
     <div class="card fly" id="fig-fly">
       <div class="fly-h"><h4>Against PEAR at the same low effort</h4><div class="keyrow"><span class="k ours">Robota-PD-Fast</span><span class="k">PEAR (low)</span></div></div>
-      <div class="fly-ax"><span>Thinking tokens per turn</span><span></span><span>Task success</span></div>
+      <div class="fly-ax"><span>Thinking tokens per turn &darr;</span><span></span><span>Success rate &uarr;</span></div>
       <div class="fly-rows"></div>
     </div>
   </div>
@@ -325,10 +325,10 @@
       <p class="lede">All results of <span class="nb">Robota-PD-Lite</span>, which is trained from Qwen3.8-27B with RL in simulation.</p>
     </div>
 
-    <div class="sub-head first"><h3>LIBERO three-suite</h3><span class="muted">success (%), 500 episodes per suite, &dagger; official weights at step 148, trained on three suites</span></div>
+    <div class="sub-head first"><h3>LIBERO three-suite</h3><span class="muted">success (%), 500 episodes per suite, &dagger; official weights at step 148, trained on three suites, &uarr; higher is better, &darr; lower is better</span></div>
     <div class="card tablecard">
       <table class="t">
-        <thead><tr><th>Model</th><th>Protocol</th><th>Eq. H100 GPU-h</th><th>Spatial</th><th>Object</th><th>Goal</th><th>Overall</th></tr></thead>
+        <thead><tr><th>Model</th><th>Protocol</th><th>Eq. H100 GPU-h &darr;</th><th>Spatial &uarr;</th><th>Object &uarr;</th><th>Goal &uarr;</th><th>Overall &uarr;</th></tr></thead>
         <tbody>
           <tr class="grp"><td colspan="7">Base model, zero-shot</td></tr>
           <tr><td>Qwen3.8-27B Base</td><td>Black-box</td><td>0</td><td>1.2</td><td>1.8</td><td>2.8</td><td>1.9</td></tr>
@@ -339,7 +339,7 @@
           <tr><td>PEAR LIBERO-only</td><td>Black-box</td><td>20k+</td><td><b>85.8</b></td><td><b>97.0</b></td><td>61.4</td><td><b>81.4</b></td></tr>
           <tr><td>PEAR LIBERO-only</td><td>Harness</td><td>20k+</td><td>7.4</td><td>38.4</td><td>18.0</td><td>21.3</td></tr>
           <tr class="grp"><td colspan="7">Robota-PD-Lite (ours)</td></tr>
-          <tr class="ours"><td>Stage 1, teacher</td><td>Harness</td><td>~0.6k</td><td>73.4</td><td>85.8</td><td>56.8</td><td>72.0</td></tr>
+          <tr class="ours"><td>Stage 1, teacher</td><td>Harness + truth</td><td>~0.6k</td><td>73.4</td><td>85.8</td><td>56.8</td><td>72.0</td></tr>
           <tr class="ours"><td>Stage 1, student</td><td>Harness</td><td>~2k</td><td>49.6</td><td>48.8</td><td>40.6</td><td>46.3</td></tr>
           <tr class="ours"><td><b>Stage 2</b></td><td>Harness</td><td>4k+</td><td>72.8</td><td>81.4</td><td><b>64.0</b></td><td>72.7</td></tr>
         </tbody>
@@ -349,7 +349,7 @@
     <div class="sub-head"><h3>LIBERO four-suite</h3><span class="muted">success (%), 500 episodes per suite, &dagger; official weights at step 148, trained on three suites</span></div>
     <div class="card tablecard">
       <table class="t">
-        <thead><tr><th>Model</th><th>Protocol</th><th>Eq. H100 GPU-h</th><th>Spatial</th><th>Object</th><th>Goal</th><th>Long</th><th>Overall</th></tr></thead>
+        <thead><tr><th>Model</th><th>Protocol</th><th>Eq. H100 GPU-h &darr;</th><th>Spatial &uarr;</th><th>Object &uarr;</th><th>Goal &uarr;</th><th>Long &uarr;</th><th>Overall &uarr;</th></tr></thead>
         <tbody>
           <tr class="grp"><td colspan="8">Trained on three suites, zero-shot on LIBERO-Long</td></tr>
           <tr><td>PEAR LIBERO-only<sup>&dagger;</sup></td><td>Black-box</td><td>13k+</td><td>79.6</td><td>87.8</td><td>53.4</td><td>38.6</td><td>64.9</td></tr>
@@ -403,7 +403,7 @@
       </table>
     </div>
 
-    <div class="sub-head"><h3>General capabilities</h3><span class="muted">nine benchmarks, accuracy (%), base and PEAR as reported by PEAR</span></div>
+    <div class="sub-head"><h3>General capabilities</h3><span class="muted">nine benchmarks, accuracy (%) &uarr;, base and PEAR as reported by PEAR</span></div>
     <div class="card tablecard">
       <table class="t">
         <thead><tr><th>Benchmark</th><th>Qwen3.8-27B</th><th>Qwen3.8-27B-PEAR</th><th>Robota-PD-Lite</th></tr></thead>
@@ -455,7 +455,7 @@
 <script src="assets/data/case.js?v=21b37aab" defer></script>
 <script src="assets/js/engine.js?v=ae16fa5a" defer></script>
 <script src="assets/js/method.js?v=45f1edbb" defer></script>
-<script src="assets/js/figures.js?v=3863543d" defer></script>
+<script src="assets/js/figures.js?v=7b124edf" defer></script>
 <script src="assets/js/case.js?v=5518bbb8" defer></script>
 <script src="assets/js/page.js?v=a97941cc" defer></script>
 </body>

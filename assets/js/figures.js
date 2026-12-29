@@ -432,7 +432,7 @@
     // name, PEAR (low) success, Fast success, PEAR (low) tokens (k), Fast tokens (k), summary row
     const R = [
       ['LIBERO four-suite'],
-      ['Spatial', 13.6, 58.0, 0.7518, 0.3091], ['Object', 22.8, 72.4, 0.7796, 0.3027], ['Goal', 15.8, 40.0, 0.9798, 0.4532], ['LIBERO-10', 0.8, 14.8, 1.0354, 0.3708], ['Overall', 13.3, 46.3, 0.9231, 0.3668, 1],
+      ['Spatial', 13.6, 58.0, 0.7518, 0.3091], ['Object', 22.8, 72.4, 0.7796, 0.3027], ['Goal', 15.8, 40.0, 0.9798, 0.4532], ['LIBERO-Long', 0.8, 14.8, 1.0354, 0.3708], ['Overall', 13.3, 46.3, 0.9231, 0.3668, 1],
       ['RoboDojo, zero-shot'],
       ['General Pickup', 28.2, 38.7, 0.8374, 0.3672], ['Align Blocks', 7.3, 20.0, 1.3829, 0.4768], ['Overall', 17.7, 29.3, 1.1226, 0.4178, 1],
     ];
